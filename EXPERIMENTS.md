@@ -318,3 +318,6 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 - **(a) Bracket SL = open × 0,90:** như EXP-26 (vào giá mở, TP = prev_close, giữ tối đa 5 phiên, chạm SL tính trước, mở cửa xuyên mức thì ra ở giá mở), chỉ đổi SL.
 - **(b) Lệnh mua giới hạn = open × 0,90, hiệu lực trong ngày gap (09:30–15:59):** khớp ở giá giới hạn tại nến 1 phút đầu tiên có low ≤ mức đó; giữ tới đóng cửa phiên thứ 5 sau ngày gap, không stop. Báo tỉ lệ khớp.
 - Cùng 1.005 sự kiện, phí 0,15%/chiều, train/test như cũ. Nhãn THĂM DÒ — không dùng làm bằng chứng.
+- **Kết quả** (`exp29_open_minus10.py`, `reports/exp29_open_minus10.json`):
+  - (a) SL −10%: train **+0,56%** · test **+0,36%** (median +1,47 / +2,03; thắng 56%; tệ nhất −12,8 / −21,1% do mở cửa xuyên mức). Thấp hơn giữ 5 phiên không stop (+1,49 / +1,38) về trung bình, nhưng median cao hơn và đuôi lỗ ngắn hơn. ~47% lệnh hết 5 phiên không chạm mức nào; SL chạm 16% (train) / 25% (test). Trung bình theo ngày ≈ 0.
+  - (b) Mua giới hạn −10%: chỉ khớp **12/427 và 17/578 (~3%)** — quá hiếm để kết luận (TB +3,8 / +8,0% trên 29 lệnh là giai thoại; khớp đúng tại đáy nến còn lạc quan vì lệnh chạm giá chưa chắc khớp).
