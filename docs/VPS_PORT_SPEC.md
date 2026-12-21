@@ -288,3 +288,9 @@ Every timestamp handled in ET via zoneinfo; IBKR news times are naive UTC.
   reports/paper_open_book.json (missing -> []) and set watchlist["exits_today"] = exits_due(book, today).
   If the run later fails (status "error"), the error notification body must still contain the EXIT TODAY lines.
   Mode "0925" does not repeat the reminder.
+
+### Round 3c (2026-12-21, from the first real dry run on raits-vps)
+- qualifyContracts returns None for a symbol IBKR no longer knows (KVUE on 2026-12-21). premarket_run and
+  open_scan must skip None entries (never cache them) instead of failing the whole run.
+- premarket_run: "last_trade" is ticker.lastTimestamp only. Never fall back to ticker.time (that is the receipt
+  time, so an untraded name would look fresh and its bid/ask midpoint could show a false gap).
