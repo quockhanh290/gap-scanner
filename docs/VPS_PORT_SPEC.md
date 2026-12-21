@@ -84,7 +84,7 @@ Daily bars via https://query2.finance.yahoo.com/v8/finance/chart/{sym}?period1=.
 (UTC timestamps -> date in America/New_York). Cache per symbol data/yahoo/<SYM>.json, incremental. Pacing
 >= 0.4 s between requests, single thread, retry 3 times with backoff on 429/5xx. Returns (bars, error).
 
-### gapscan/close_run.py  (17:30 ET weekdays)
+### gapscan/close_run.py  (17:50 ET weekdays)
 1. Refresh Yahoo bars for SPY + universe. 2. sessions from SPY; if today is not a session -> exit quietly
 (status not_session). 3. coverage = symbols with a bar today / universe; < 0.90 -> status incomplete, alert,
 no state advance. 4. x2g1 screen_session(today). 5. rebuild_book(start="2026-11-02", end=today) and write
@@ -99,7 +99,7 @@ Authorization: Bearer <token>, timeout 10 s; failures are logged, never raised.
 
 ### deploy/
 systemd --user units: gapscan-open.service/.timer (OnCalendar=Mon..Fri *-*-* 09:40:00 America/New_York),
-gapscan-close.service/.timer (Mon..Fri 17:30 America/New_York), install.sh (venv + enable timers). Not run by code.
+gapscan-close.service/.timer (Mon..Fri 17:50 America/New_York), install.sh (venv + enable timers). Not run by code.
 
 ## Round 2 (2026-12-21, after review)
 
