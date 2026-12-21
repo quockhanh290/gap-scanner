@@ -15,10 +15,26 @@ def at(h, m, day=22):
 
 
 @pytest.mark.parametrize("h,m,blocked", [
-    (9, 20, False), (9, 31, True), (10, 1, True), (11, 0, True), (13, 50, True), (16, 30, False),
-    (23, 30, True), (1, 59, True), (2, 10, False), (9, 0, False), (15, 58, False)])
+    (9, 20, False), (9, 31, True), (10, 1, True), (11, 0, True), (13, 50, True), (16, 30, True),
+    (23, 30, True), (1, 59, True), (2, 10, True), (3, 6, True), (3, 8, False), (9, 0, False),
+    (15, 58, True), (16, 4, True), (16, 34, True), (16, 36, False), (23, 17, False),
+    # every edge: one minute before a start, one inside each end, one after it (winter, 22 Dec 2026)
+    (9, 28, False), (9, 29, True), (9, 36, True), (9, 37, False),
+    (9, 57, False), (9, 58, True), (10, 5, True), (10, 6, False),
+    (10, 17, False), (10, 18, True), (12, 32, True), (12, 33, False),
+    (13, 39, False), (13, 40, True), (14, 0, True),
+    (17, 29, False), (17, 30, True), (17, 45, True), (17, 46, False),
+    (23, 18, True), (3, 7, True), (16, 35, True)])
 def test_track1_windows_are_blocked(h, m, blocked):
     assert (more_news.blocked(at(h, m)) is not None) == blocked
+
+
+@pytest.mark.parametrize("h,m,blocked", [(3, 30, True), (3, 34, True), (3, 35, True), (3, 36, False), (3, 6, True),
+                                         (23, 18, True), (23, 17, False), (16, 35, True), (16, 36, False)])
+def test_summer_night_window_follows_the_tokyo_clock(h, m, blocked):
+    # NKD's last slot is 16:00:30 JST plus its refresh at 16:25 JST: guard until 16:35 JST = 03:35 EDT.
+    summer = dt.datetime(2026, 7, 15, h, m, tzinfo=ET)
+    assert (more_news.blocked(summer) is not None) == blocked
 
 
 class Cfg:

@@ -13,17 +13,22 @@ from .config import load_config
 from . import news
 
 ET = ZoneInfo("America/New_York")
+TOKYO = ZoneInfo("Asia/Tokyo")
 UTC = dt.timezone.utc
 SYMBOL = re.compile(r"^[A-Z][A-Z.]{0,5}$")
 
 
 def blocked(now_et) -> str | None:
-    now = now_et.astimezone(ET).time()
+    now_et = now_et.astimezone(ET)
+    now = now_et.time()
     windows = ((dt.time(9, 29), dt.time(9, 36)), (dt.time(9, 58), dt.time(10, 5)),
-               (dt.time(10, 18), dt.time(12, 32)), (dt.time(13, 43), dt.time(15, 57)))
+               (dt.time(10, 18), dt.time(12, 32)), (dt.time(13, 40), dt.time(16, 35)),
+               (dt.time(17, 30), dt.time(17, 45)))
     if any(start <= now <= end for start, end in windows):
         return "Track 1 window"
-    if now >= dt.time(23, 18) or now <= dt.time(2, 2):
+    tokyo_end = dt.datetime.combine(now_et.date(), dt.time(16, 35), tzinfo=TOKYO).astimezone(ET)
+    overnight_end = max(dt.time(3, 7), tokyo_end.time())
+    if now >= dt.time(23, 18) or now <= overnight_end:
         return "Track 1 overnight window"
     return None
 

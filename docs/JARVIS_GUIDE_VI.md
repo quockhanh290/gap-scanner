@@ -28,8 +28,9 @@ Giới hạn:
   - 09:29–09:36 ET
   - 09:58–10:05 ET
   - 10:18–12:32 ET
-  - 13:43–15:57 ET
-  - 23:18–02:02 ET
+  - 13:40–16:35 ET
+  - 17:30–17:45 ET
+  - từ 23:18 ET tới 03:07 ET mùa đông, tới 03:35 ET mùa hè (slot NKD tính theo giờ Tokyo, chặn tới 16:35 JST)
 - Tối đa 20 lần mỗi ngày; quá thì trả `capped`.
 - Ngoài ra Jarvis tự dừng trước 09:28 ET.
 
