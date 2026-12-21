@@ -1,0 +1,115 @@
+{
+ "events_clean": 1005,
+ "drops": {
+  "open_mismatch_gt1pct": 29,
+  "no_0930_bar": 9,
+  "not_gap_down_3pct_or_px_lt10": 1
+ },
+ "arms": {
+  "N_hold5": {
+   "train": {
+    "n": 426,
+    "dates": 93,
+    "mean": 1.452,
+    "median": 0.399,
+    "win": 52.3,
+    "worst": -26.62,
+    "best": 50.07,
+    "top5_share_of_total": 0.3,
+    "date_mean": 0.258
+   },
+   "test": {
+    "n": 574,
+    "dates": 102,
+    "mean": 1.446,
+    "median": 1.081,
+    "win": 54.0,
+    "worst": -40.35,
+    "best": 42.64,
+    "top5_share_of_total": 0.22,
+    "date_mean": 0.277
+   }
+  },
+  "atr_bracket": {
+   "train": {
+    "n": 426,
+    "dates": 93,
+    "mean": 0.688,
+    "median": -0.844,
+    "win": 48.6,
+    "worst": -11.65,
+    "best": 20.53,
+    "top5_share_of_total": 0.31,
+    "date_mean": 0.024
+   },
+   "test": {
+    "n": 574,
+    "dates": 102,
+    "mean": -0.052,
+    "median": -2.407,
+    "win": 45.6,
+    "worst": -21.11,
+    "best": 19.25,
+    "top5_share_of_total": null,
+    "date_mean": -0.153
+   },
+   "exit_reasons": {
+    "test:sl": 151,
+    "test:sl_d0": 101,
+    "test:sl_gap": 35,
+    "test:time": 77,
+    "test:tp": 115,
+    "test:tp_d0": 46,
+    "test:tp_gap": 49,
+    "train:sl": 74,
+    "train:sl_d0": 102,
+    "train:sl_gap": 19,
+    "train:time": 87,
+    "train:tp": 72,
+    "train:tp_d0": 51,
+    "train:tp_gap": 21
+   }
+  },
+  "mirror_bracket": {
+   "train": {
+    "n": 426,
+    "dates": 93,
+    "mean": 0.731,
+    "median": 1.244,
+    "win": 54.9,
+    "worst": -16.22,
+    "best": 20.53,
+    "top5_share_of_total": 0.29,
+    "date_mean": 0.084
+   },
+   "test": {
+    "n": 574,
+    "dates": 102,
+    "mean": 0.159,
+    "median": 0.034,
+    "win": 50.0,
+    "worst": -21.11,
+    "best": 19.25,
+    "top5_share_of_total": 0.98,
+    "date_mean": 0.094
+   },
+   "exit_reasons": {
+    "test:sl": 120,
+    "test:sl_d0": 60,
+    "test:sl_gap": 18,
+    "test:time": 167,
+    "test:tp": 118,
+    "test:tp_d0": 46,
+    "test:tp_gap": 45,
+    "train:sl": 51,
+    "train:sl_d0": 26,
+    "train:sl_gap": 19,
+    "train:time": 180,
+    "train:tp": 79,
+    "train:tp_d0": 51,
+    "train:tp_gap": 20
+   }
+  }
+ },
+ "atr_over_gap_median": 0.6579800582402103
+}

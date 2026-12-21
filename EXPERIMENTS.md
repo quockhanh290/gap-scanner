@@ -285,7 +285,12 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
   - **Mốc N (mọi gap ≤ −3%, mua giá mở cửa, giữ 5 phiên):** train **+1,49%** / test **+1,38%** ròng (median +0,42/+1,03, thắng 52,5/53,8%); SPY cùng cửa sổ ≈ +0,50/+0,44% → vượt SPY ≈ +1,3/+1,2 điểm mỗi sự kiện ở CẢ hai nửa. **Không phải kết quả đã kiểm**: N là mốc so, không được đăng ký làm luật; đã nhìn số trên chính dữ liệu này nên dữ liệu này không còn dùng để xác nhận được — muốn dùng phải đăng ký riêng và kiểm forward. Ghi chú: 1 năm, thị trường đi lên; trung bình theo ngày thấp hơn hẳn (+0,42 / +0,21) → phụ thuộc vài ngày nhiều sự kiện.
 - **Verdict:** `CHẾT` — luật "vào khi đã hồi ≥ 30–40%, giữ 5 phiên" không có lợi thế, có hay không có bracket. Phần lãi của nhóm mã hồi nằm ở đoạn TRƯỚC tín hiệu.
 
-## EXP-26 — Bracket khi vào ở GIÁ MỞ CỬA (thăm dò) · ĐĂNG KÝ 2026-12-21 trước khi tính · `ĐANG CHẠY`
+## EXP-26 — Bracket khi vào ở GIÁ MỞ CỬA (thăm dò) · ĐĂNG KÝ 2026-12-21 trước khi tính · `THĂM DÒ: bracket làm giảm lãi`
 - **Vì sao:** EXP-25 cho thấy phần lãi nằm trước tín hiệu hồi; Khanh muốn đặt bracket. Nhãn trung thực: **THĂM DÒ** — mốc N (mua mọi gap ở giá mở, giữ 5 phiên) đã được nhìn trên chính dữ liệu này, nên kết quả dưới đây không xác nhận được gì; chỉ dùng để chọn cấu hình cho sổ paper forward.
 - **Luật đóng băng:** cùng 1.005 sự kiện sạch của EXP-25. Vào = open nến 09:30 (giả định khớp lệnh mở cửa). TP = prev_close. **SL chính = open − 1,0×ATR14** (ATR14 như EXP-25). Phụ (mô tả): SL gương = open − (prev_close − open). Giữ tối đa 5 phiên. Ngày vào: duyệt MỌI nến 1 phút 09:30→15:59 (kể cả nến 09:30), chạm SL tính trước. Ngày 1–5 và phí như bracket EXP-25.
 - **Báo:** train/test, mean/median/thắng/tệ nhất/trung bình theo ngày, lý do thoát; so với N (giữ 5 phiên không stop) trên cùng sự kiện.
+- **Kết quả** (`exp26_open_bracket.py`, `reports/exp26_open_bracket.json`; 1.000 sự kiện có đủ ATR14): ATR14 trung vị chỉ bằng **0,66 khoảng gap** → SL theo ATR nằm gần hơn TP.
+  - Giữ 5 phiên không stop (N): train **+1,45%** · test **+1,45%** (median +0,40/+1,08; thắng 52/54%; tệ nhất −26,6/−40,4%; trung bình theo ngày chỉ +0,26/+0,28).
+  - Bracket SL = open − 1×ATR14: train +0,69% · test **−0,05%** (median −0,84/−2,41; ~46–50% lệnh dính SL, 100 lệnh dính ngay trong ngày vào).
+  - Bracket SL gương (open − gap): train +0,73% · test +0,16% (median +1,24/+0,03; tệ nhất −16/−21%).
+  - **Đọc:** mã gap-down thường lún thêm trước khi hồi; stop gần bị quét rồi giá mới đi lên. Bracket cắt đuôi lỗ (tệ nhất −21% thay vì −40%) nhưng trả bằng gần hết lãi trung bình. Nhãn THĂM DÒ — chỉ dùng để chọn cấu hình cho sổ paper forward, không phải bằng chứng.
