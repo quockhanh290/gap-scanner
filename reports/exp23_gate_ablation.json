@@ -1,0 +1,1748 @@
+{
+  "meta": {
+    "experiment": "EXP-23 gate ablation of X2G1: CP / RV / D60 added back one at a time and in combination on top of gap+fill (EXP-22)",
+    "engine": "strategy_v2.py imported unmodified; wiring mirrored from exp22_gap_fill_only.py (exit X2; regime G1; sizing 10%/trade; max 10 positions; daily cap 3; priority gap_filled_pct desc; fee 0.15%/side; init equity $100,000)",
+    "gates": {
+      "CP": "close_position >= 0.6",
+      "RV": "rel_volume is not None and rel_volume <= 1.5",
+      "D60": "distance_from_high60_pct is not None and distance_from_high60_pct <= -10.0"
+    },
+    "design": "8 gate combinations x 2 fill thresholds (30, 60) x 2 phases = 32 portfolio runs; 'none' = EXP-22 arms; 'CP+RV+D60' at fill30 = original strat_signal (X2G1)",
+    "phases": {
+      "A": "events 2018-01-01..2022-12-31, cache data_cache_2018_2022",
+      "B": "events 2025-10-30..2026-10-29, cache data_cache_2025_2026, only events with >=20 forward sessions"
+    },
+    "pnl_convention": "total_net_pnl_trades_usd = sum of per-trade pnl net of fees (EXP-05 published convention); top5 share uses that sum as denominator (can exceed 100%); max DD from the engine equity curve",
+    "phaseB_cache_gap": "16 universe symbols have no file in data_cache_2025_2026; cache-only per instructions — same data as EXP-22, so all comparisons vs the EXP-22 cache-only baseline are apples-to-apples; phase B absolutes sit below the originally published EXP-05 numbers",
+    "B_missing_cache_symbols": [
+      "VYLR",
+      "OXY.WS",
+      "FWONA",
+      "INSM",
+      "OMC",
+      "RGLD",
+      "LPLA",
+      "VTRS",
+      "SW",
+      "THC",
+      "U",
+      "XYL",
+      "LUV",
+      "ONON",
+      "BBY",
+      "EFX"
+    ],
+    "sanity_check": {
+      "signal_equivalent_to_strat_signal": true,
+      "A": {
+        "expected_exp22_baseline": {
+          "n_trades": 362,
+          "mean_net_ret_pct": 0.54,
+          "total_net_pnl_trades_usd": 17710.23,
+          "max_dd_pct": -19.98
+        },
+        "got": {
+          "n_trades": 362,
+          "mean_net_ret_pct": 0.54,
+          "total_net_pnl_trades_usd": 17710.23,
+          "max_dd_pct": -19.98
+        },
+        "match": true
+      },
+      "B": {
+        "expected_exp22_baseline": {
+          "n_trades": 119,
+          "mean_net_ret_pct": 0.84,
+          "total_net_pnl_trades_usd": 9017.0,
+          "max_dd_pct": -13.61
+        },
+        "got": {
+          "n_trades": 119,
+          "mean_net_ret_pct": 0.84,
+          "total_net_pnl_trades_usd": 9017.43,
+          "max_dd_pct": -13.61
+        },
+        "match": true
+      }
+    },
+    "sanity_ok": true
+  },
+  "results": {
+    "A": {
+      "fill30": {
+        "none": {
+          "n_trades": 630,
+          "win_rate_pct": 53.5,
+          "mean_net_ret_pct": 0.28,
+          "median_net_ret_pct": 0.55,
+          "mean_gross_ret_pct": 0.58,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 392,
+            "timeout": 39,
+            "stop": 199
+          },
+          "equity_end": 127432.82,
+          "total_ret_pct": 27.43,
+          "cagr_pct": 4.98,
+          "max_dd_pct": -32.29,
+          "by_year": {
+            "2018": {
+              "n_trades": 110,
+              "mean_net_ret_pct": -0.55,
+              "median_net_ret_pct": -0.03,
+              "equity_start": 100000.0,
+              "equity_end": 94696.14,
+              "equity_ret_pct": -5.3
+            },
+            "2019": {
+              "n_trades": 114,
+              "mean_net_ret_pct": 0.34,
+              "median_net_ret_pct": 1.54,
+              "equity_start": 94696.14,
+              "equity_end": 102501.18,
+              "equity_ret_pct": 8.24
+            },
+            "2020": {
+              "n_trades": 123,
+              "mean_net_ret_pct": 2.37,
+              "median_net_ret_pct": 2.04,
+              "equity_start": 102501.18,
+              "equity_end": 130855.03,
+              "equity_ret_pct": 27.66
+            },
+            "2021": {
+              "n_trades": 133,
+              "mean_net_ret_pct": -0.27,
+              "median_net_ret_pct": 0.3,
+              "equity_start": 130855.03,
+              "equity_end": 143187.23,
+              "equity_ret_pct": 9.42
+            },
+            "2022": {
+              "n_trades": 150,
+              "mean_net_ret_pct": -0.4,
+              "median_net_ret_pct": -1.06,
+              "equity_start": 143187.23,
+              "equity_end": 127432.82,
+              "equity_ret_pct": -11.0
+            }
+          },
+          "total_net_pnl_trades_usd": 10923.41,
+          "top5_pnl_share_of_net_pct": 215.7,
+          "total_pnl_equity_usd": 27432.82,
+          "open_positions_left": 0,
+          "n_signals": 3813
+        },
+        "CP": {
+          "n_trades": 608,
+          "win_rate_pct": 53.9,
+          "mean_net_ret_pct": 0.46,
+          "median_net_ret_pct": 0.6,
+          "mean_gross_ret_pct": 0.76,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 385,
+            "timeout": 34,
+            "stop": 189
+          },
+          "equity_end": 143878.7,
+          "total_ret_pct": 43.88,
+          "cagr_pct": 7.56,
+          "max_dd_pct": -26.65,
+          "by_year": {
+            "2018": {
+              "n_trades": 101,
+              "mean_net_ret_pct": -1.06,
+              "median_net_ret_pct": -0.35,
+              "equity_start": 100000.0,
+              "equity_end": 90225.2,
+              "equity_ret_pct": -9.77
+            },
+            "2019": {
+              "n_trades": 110,
+              "mean_net_ret_pct": 0.35,
+              "median_net_ret_pct": 1.66,
+              "equity_start": 90225.2,
+              "equity_end": 97782.38,
+              "equity_ret_pct": 8.38
+            },
+            "2020": {
+              "n_trades": 122,
+              "mean_net_ret_pct": 2.51,
+              "median_net_ret_pct": 2.04,
+              "equity_start": 97782.38,
+              "equity_end": 126463.54,
+              "equity_ret_pct": 29.33
+            },
+            "2021": {
+              "n_trades": 128,
+              "mean_net_ret_pct": 0.65,
+              "median_net_ret_pct": 0.65,
+              "equity_start": 126463.54,
+              "equity_end": 153897.81,
+              "equity_ret_pct": 21.69
+            },
+            "2022": {
+              "n_trades": 147,
+              "mean_net_ret_pct": -0.26,
+              "median_net_ret_pct": -1.03,
+              "equity_start": 153897.81,
+              "equity_end": 143878.7,
+              "equity_ret_pct": -6.51
+            }
+          },
+          "total_net_pnl_trades_usd": 26723.28,
+          "top5_pnl_share_of_net_pct": 91.7,
+          "total_pnl_equity_usd": 43878.7,
+          "open_positions_left": 0,
+          "n_signals": 3289
+        },
+        "D60": {
+          "n_trades": 500,
+          "win_rate_pct": 51.8,
+          "mean_net_ret_pct": 0.33,
+          "median_net_ret_pct": 0.37,
+          "mean_gross_ret_pct": 0.63,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 287,
+            "timeout": 27,
+            "stop": 186
+          },
+          "equity_end": 126181.61,
+          "total_ret_pct": 26.18,
+          "cagr_pct": 4.77,
+          "max_dd_pct": -22.34,
+          "by_year": {
+            "2018": {
+              "n_trades": 75,
+              "mean_net_ret_pct": -1.31,
+              "median_net_ret_pct": 0.56,
+              "equity_start": 100000.0,
+              "equity_end": 90499.46,
+              "equity_ret_pct": -9.5
+            },
+            "2019": {
+              "n_trades": 74,
+              "mean_net_ret_pct": 1.28,
+              "median_net_ret_pct": 1.35,
+              "equity_start": 90499.46,
+              "equity_end": 102568.48,
+              "equity_ret_pct": 13.34
+            },
+            "2020": {
+              "n_trades": 107,
+              "mean_net_ret_pct": 2.62,
+              "median_net_ret_pct": 2.92,
+              "equity_start": 102568.48,
+              "equity_end": 129071.32,
+              "equity_ret_pct": 25.84
+            },
+            "2021": {
+              "n_trades": 110,
+              "mean_net_ret_pct": -0.22,
+              "median_net_ret_pct": -0.01,
+              "equity_start": 129071.32,
+              "equity_end": 141066.07,
+              "equity_ret_pct": 9.29
+            },
+            "2022": {
+              "n_trades": 134,
+              "mean_net_ret_pct": -0.65,
+              "median_net_ret_pct": -1.62,
+              "equity_start": 141066.07,
+              "equity_end": 126181.61,
+              "equity_ret_pct": -10.55
+            }
+          },
+          "total_net_pnl_trades_usd": 10360.02,
+          "top5_pnl_share_of_net_pct": 217.6,
+          "total_pnl_equity_usd": 26181.61,
+          "open_positions_left": 0,
+          "n_signals": 2650
+        },
+        "RV": {
+          "n_trades": 517,
+          "win_rate_pct": 52.8,
+          "mean_net_ret_pct": 0.73,
+          "median_net_ret_pct": 0.53,
+          "mean_gross_ret_pct": 1.03,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 324,
+            "timeout": 23,
+            "stop": 170
+          },
+          "equity_end": 156421.78,
+          "total_ret_pct": 56.42,
+          "cagr_pct": 9.38,
+          "max_dd_pct": -24.09,
+          "by_year": {
+            "2018": {
+              "n_trades": 78,
+              "mean_net_ret_pct": -1.96,
+              "median_net_ret_pct": -0.97,
+              "equity_start": 100000.0,
+              "equity_end": 86155.26,
+              "equity_ret_pct": -13.84
+            },
+            "2019": {
+              "n_trades": 76,
+              "mean_net_ret_pct": 1.02,
+              "median_net_ret_pct": 1.92,
+              "equity_start": 86155.26,
+              "equity_end": 95964.93,
+              "equity_ret_pct": 11.39
+            },
+            "2020": {
+              "n_trades": 107,
+              "mean_net_ret_pct": 3.73,
+              "median_net_ret_pct": 4.19,
+              "equity_start": 95964.93,
+              "equity_end": 132962.04,
+              "equity_ret_pct": 38.55
+            },
+            "2021": {
+              "n_trades": 116,
+              "mean_net_ret_pct": 0.66,
+              "median_net_ret_pct": 0.42,
+              "equity_start": 132962.04,
+              "equity_end": 161730.58,
+              "equity_ret_pct": 21.64
+            },
+            "2022": {
+              "n_trades": 140,
+              "mean_net_ret_pct": -0.17,
+              "median_net_ret_pct": -1.06,
+              "equity_start": 161730.58,
+              "equity_end": 156421.78,
+              "equity_ret_pct": -3.28
+            }
+          },
+          "total_net_pnl_trades_usd": 40590.9,
+          "top5_pnl_share_of_net_pct": 61.6,
+          "total_pnl_equity_usd": 56421.78,
+          "open_positions_left": 0,
+          "n_signals": 2656
+        },
+        "CP+D60": {
+          "n_trades": 471,
+          "win_rate_pct": 52.4,
+          "mean_net_ret_pct": 0.44,
+          "median_net_ret_pct": 0.43,
+          "mean_gross_ret_pct": 0.74,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 279,
+            "timeout": 21,
+            "stop": 171
+          },
+          "equity_end": 131034.58,
+          "total_ret_pct": 31.03,
+          "cagr_pct": 5.56,
+          "max_dd_pct": -21.33,
+          "by_year": {
+            "2018": {
+              "n_trades": 67,
+              "mean_net_ret_pct": -1.34,
+              "median_net_ret_pct": 0.31,
+              "equity_start": 100000.0,
+              "equity_end": 91033.74,
+              "equity_ret_pct": -8.97
+            },
+            "2019": {
+              "n_trades": 67,
+              "mean_net_ret_pct": 0.59,
+              "median_net_ret_pct": 1.07,
+              "equity_start": 91033.74,
+              "equity_end": 98063.74,
+              "equity_ret_pct": 7.72
+            },
+            "2020": {
+              "n_trades": 103,
+              "mean_net_ret_pct": 2.56,
+              "median_net_ret_pct": 2.08,
+              "equity_start": 98063.74,
+              "equity_end": 121263.51,
+              "equity_ret_pct": 23.66
+            },
+            "2021": {
+              "n_trades": 103,
+              "mean_net_ret_pct": 0.44,
+              "median_net_ret_pct": 0.66,
+              "equity_start": 121263.51,
+              "equity_end": 139781.76,
+              "equity_ret_pct": 15.27
+            },
+            "2022": {
+              "n_trades": 131,
+              "mean_net_ret_pct": -0.4,
+              "median_net_ret_pct": -1.33,
+              "equity_start": 139781.76,
+              "equity_end": 131034.58,
+              "equity_ret_pct": -6.26
+            }
+          },
+          "total_net_pnl_trades_usd": 16444.21,
+          "top5_pnl_share_of_net_pct": 136.4,
+          "total_pnl_equity_usd": 31034.58,
+          "open_positions_left": 0,
+          "n_signals": 2261
+        },
+        "CP+RV": {
+          "n_trades": 493,
+          "win_rate_pct": 53.1,
+          "mean_net_ret_pct": 0.57,
+          "median_net_ret_pct": 0.54,
+          "mean_gross_ret_pct": 0.87,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 313,
+            "timeout": 19,
+            "stop": 161
+          },
+          "equity_end": 142748.75,
+          "total_ret_pct": 42.75,
+          "cagr_pct": 7.39,
+          "max_dd_pct": -23.12,
+          "by_year": {
+            "2018": {
+              "n_trades": 70,
+              "mean_net_ret_pct": -2.66,
+              "median_net_ret_pct": -1.29,
+              "equity_start": 100000.0,
+              "equity_end": 83031.16,
+              "equity_ret_pct": -16.97
+            },
+            "2019": {
+              "n_trades": 70,
+              "mean_net_ret_pct": 0.74,
+              "median_net_ret_pct": 1.98,
+              "equity_start": 83031.16,
+              "equity_end": 90059.69,
+              "equity_ret_pct": 8.46
+            },
+            "2020": {
+              "n_trades": 106,
+              "mean_net_ret_pct": 3.32,
+              "median_net_ret_pct": 3.98,
+              "equity_start": 90059.69,
+              "equity_end": 120027.87,
+              "equity_ret_pct": 33.28
+            },
+            "2021": {
+              "n_trades": 112,
+              "mean_net_ret_pct": 0.43,
+              "median_net_ret_pct": 0.57,
+              "equity_start": 120027.87,
+              "equity_end": 141476.7,
+              "equity_ret_pct": 17.87
+            },
+            "2022": {
+              "n_trades": 135,
+              "mean_net_ret_pct": 0.13,
+              "median_net_ret_pct": -0.8,
+              "equity_start": 141476.7,
+              "equity_end": 142748.75,
+              "equity_ret_pct": 0.9
+            }
+          },
+          "total_net_pnl_trades_usd": 28455.2,
+          "top5_pnl_share_of_net_pct": 76.7,
+          "total_pnl_equity_usd": 42748.75,
+          "open_positions_left": 0,
+          "n_signals": 2260
+        },
+        "RV+D60": {
+          "n_trades": 387,
+          "win_rate_pct": 51.2,
+          "mean_net_ret_pct": 0.57,
+          "median_net_ret_pct": 0.37,
+          "mean_gross_ret_pct": 0.87,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 226,
+            "timeout": 9,
+            "stop": 152
+          },
+          "equity_end": 133127.99,
+          "total_ret_pct": 33.13,
+          "cagr_pct": 5.9,
+          "max_dd_pct": -21.57,
+          "by_year": {
+            "2018": {
+              "n_trades": 49,
+              "mean_net_ret_pct": -2.19,
+              "median_net_ret_pct": 0.27,
+              "equity_start": 100000.0,
+              "equity_end": 89404.67,
+              "equity_ret_pct": -10.6
+            },
+            "2019": {
+              "n_trades": 39,
+              "mean_net_ret_pct": 2.89,
+              "median_net_ret_pct": 2.02,
+              "equity_start": 89404.67,
+              "equity_end": 101764.97,
+              "equity_ret_pct": 13.83
+            },
+            "2020": {
+              "n_trades": 86,
+              "mean_net_ret_pct": 3.4,
+              "median_net_ret_pct": 3.96,
+              "equity_start": 101764.97,
+              "equity_end": 132659.3,
+              "equity_ret_pct": 30.36
+            },
+            "2021": {
+              "n_trades": 87,
+              "mean_net_ret_pct": -0.18,
+              "median_net_ret_pct": -0.36,
+              "equity_start": 132659.3,
+              "equity_end": 142186.64,
+              "equity_ret_pct": 7.18
+            },
+            "2022": {
+              "n_trades": 126,
+              "mean_net_ret_pct": -0.49,
+              "median_net_ret_pct": -1.79,
+              "equity_start": 142186.64,
+              "equity_end": 133127.99,
+              "equity_ret_pct": -6.37
+            }
+          },
+          "total_net_pnl_trades_usd": 19293.81,
+          "top5_pnl_share_of_net_pct": 114.2,
+          "total_pnl_equity_usd": 33127.99,
+          "open_positions_left": 0,
+          "n_signals": 1921
+        },
+        "CP+RV+D60": {
+          "n_trades": 362,
+          "win_rate_pct": 51.7,
+          "mean_net_ret_pct": 0.54,
+          "median_net_ret_pct": 0.44,
+          "mean_gross_ret_pct": 0.84,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 215,
+            "timeout": 9,
+            "stop": 138
+          },
+          "equity_end": 131406.98,
+          "total_ret_pct": 31.41,
+          "cagr_pct": 5.62,
+          "max_dd_pct": -19.98,
+          "by_year": {
+            "2018": {
+              "n_trades": 44,
+              "mean_net_ret_pct": -2.77,
+              "median_net_ret_pct": -1.75,
+              "equity_start": 100000.0,
+              "equity_end": 87992.94,
+              "equity_ret_pct": -12.01
+            },
+            "2019": {
+              "n_trades": 35,
+              "mean_net_ret_pct": 1.94,
+              "median_net_ret_pct": 1.66,
+              "equity_start": 87992.94,
+              "equity_end": 95846.82,
+              "equity_ret_pct": 8.93
+            },
+            "2020": {
+              "n_trades": 86,
+              "mean_net_ret_pct": 2.85,
+              "median_net_ret_pct": 2.77,
+              "equity_start": 95846.82,
+              "equity_end": 119449.65,
+              "equity_ret_pct": 24.63
+            },
+            "2021": {
+              "n_trades": 79,
+              "mean_net_ret_pct": 0.29,
+              "median_net_ret_pct": 0.3,
+              "equity_start": 119449.65,
+              "equity_end": 131037.29,
+              "equity_ret_pct": 9.7
+            },
+            "2022": {
+              "n_trades": 118,
+              "mean_net_ret_pct": -0.15,
+              "median_net_ret_pct": -1.36,
+              "equity_start": 131037.29,
+              "equity_end": 131406.98,
+              "equity_ret_pct": 0.28
+            }
+          },
+          "total_net_pnl_trades_usd": 17710.23,
+          "top5_pnl_share_of_net_pct": 116.9,
+          "total_pnl_equity_usd": 31406.98,
+          "open_positions_left": 0,
+          "n_signals": 1611
+        }
+      },
+      "fill60": {
+        "none": {
+          "n_trades": 536,
+          "win_rate_pct": 54.3,
+          "mean_net_ret_pct": 0.72,
+          "median_net_ret_pct": 0.71,
+          "mean_gross_ret_pct": 1.02,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 347,
+            "timeout": 16,
+            "stop": 173
+          },
+          "equity_end": 155900.7,
+          "total_ret_pct": 55.9,
+          "cagr_pct": 9.3,
+          "max_dd_pct": -25.27,
+          "by_year": {
+            "2018": {
+              "n_trades": 81,
+              "mean_net_ret_pct": -0.54,
+              "median_net_ret_pct": 0.01,
+              "equity_start": 100000.0,
+              "equity_end": 96130.34,
+              "equity_ret_pct": -3.87
+            },
+            "2019": {
+              "n_trades": 82,
+              "mean_net_ret_pct": -0.03,
+              "median_net_ret_pct": 1.53,
+              "equity_start": 96130.34,
+              "equity_end": 98938.84,
+              "equity_ret_pct": 2.92
+            },
+            "2020": {
+              "n_trades": 114,
+              "mean_net_ret_pct": 4.03,
+              "median_net_ret_pct": 3.71,
+              "equity_start": 98938.84,
+              "equity_end": 147397.23,
+              "equity_ret_pct": 48.98
+            },
+            "2021": {
+              "n_trades": 121,
+              "mean_net_ret_pct": -0.13,
+              "median_net_ret_pct": 0.3,
+              "equity_start": 147397.23,
+              "equity_end": 164677.71,
+              "equity_ret_pct": 11.72
+            },
+            "2022": {
+              "n_trades": 138,
+              "mean_net_ret_pct": -0.09,
+              "median_net_ret_pct": -1.08,
+              "equity_start": 164677.71,
+              "equity_end": 155900.7,
+              "equity_ret_pct": -5.33
+            }
+          },
+          "total_net_pnl_trades_usd": 40308.2,
+          "top5_pnl_share_of_net_pct": 66.8,
+          "total_pnl_equity_usd": 55900.7,
+          "open_positions_left": 0,
+          "n_signals": 2367
+        },
+        "CP": {
+          "n_trades": 527,
+          "win_rate_pct": 53.3,
+          "mean_net_ret_pct": 0.58,
+          "median_net_ret_pct": 0.6,
+          "mean_gross_ret_pct": 0.88,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 340,
+            "timeout": 17,
+            "stop": 170
+          },
+          "equity_end": 145058.39,
+          "total_ret_pct": 45.06,
+          "cagr_pct": 7.74,
+          "max_dd_pct": -26.57,
+          "by_year": {
+            "2018": {
+              "n_trades": 80,
+              "mean_net_ret_pct": -0.7,
+              "median_net_ret_pct": -0.12,
+              "equity_start": 100000.0,
+              "equity_end": 94916.54,
+              "equity_ret_pct": -5.08
+            },
+            "2019": {
+              "n_trades": 82,
+              "mean_net_ret_pct": -0.53,
+              "median_net_ret_pct": 1.4,
+              "equity_start": 94916.54,
+              "equity_end": 94028.78,
+              "equity_ret_pct": -0.94
+            },
+            "2020": {
+              "n_trades": 112,
+              "mean_net_ret_pct": 3.92,
+              "median_net_ret_pct": 3.58,
+              "equity_start": 94028.78,
+              "equity_end": 137619.85,
+              "equity_ret_pct": 46.36
+            },
+            "2021": {
+              "n_trades": 118,
+              "mean_net_ret_pct": 0.04,
+              "median_net_ret_pct": 0.28,
+              "equity_start": 137619.85,
+              "equity_end": 156744.19,
+              "equity_ret_pct": 13.9
+            },
+            "2022": {
+              "n_trades": 135,
+              "mean_net_ret_pct": -0.3,
+              "median_net_ret_pct": -1.08,
+              "equity_start": 156744.19,
+              "equity_end": 145058.39,
+              "equity_ret_pct": -7.46
+            }
+          },
+          "total_net_pnl_trades_usd": 29782.93,
+          "top5_pnl_share_of_net_pct": 85.4,
+          "total_pnl_equity_usd": 45058.39,
+          "open_positions_left": 0,
+          "n_signals": 2213
+        },
+        "D60": {
+          "n_trades": 385,
+          "win_rate_pct": 51.4,
+          "mean_net_ret_pct": 0.65,
+          "median_net_ret_pct": 0.31,
+          "mean_gross_ret_pct": 0.95,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 227,
+            "timeout": 7,
+            "stop": 151
+          },
+          "equity_end": 135165.81,
+          "total_ret_pct": 35.17,
+          "cagr_pct": 6.22,
+          "max_dd_pct": -18.81,
+          "by_year": {
+            "2018": {
+              "n_trades": 50,
+              "mean_net_ret_pct": -1.96,
+              "median_net_ret_pct": -0.2,
+              "equity_start": 100000.0,
+              "equity_end": 90253.74,
+              "equity_ret_pct": -9.75
+            },
+            "2019": {
+              "n_trades": 34,
+              "mean_net_ret_pct": 0.73,
+              "median_net_ret_pct": 1.19,
+              "equity_start": 90253.74,
+              "equity_end": 94405.86,
+              "equity_ret_pct": 4.6
+            },
+            "2020": {
+              "n_trades": 94,
+              "mean_net_ret_pct": 3.1,
+              "median_net_ret_pct": 2.5,
+              "equity_start": 94405.86,
+              "equity_end": 119950.8,
+              "equity_ret_pct": 27.06
+            },
+            "2021": {
+              "n_trades": 89,
+              "mean_net_ret_pct": -0.28,
+              "median_net_ret_pct": -0.36,
+              "equity_start": 119950.8,
+              "equity_end": 129358.31,
+              "equity_ret_pct": 7.84
+            },
+            "2022": {
+              "n_trades": 118,
+              "mean_net_ret_pct": 0.5,
+              "median_net_ret_pct": -1.08,
+              "equity_start": 129358.31,
+              "equity_end": 135165.81,
+              "equity_ret_pct": 4.49
+            }
+          },
+          "total_net_pnl_trades_usd": 23372.71,
+          "top5_pnl_share_of_net_pct": 94.8,
+          "total_pnl_equity_usd": 35165.81,
+          "open_positions_left": 0,
+          "n_signals": 1746
+        },
+        "RV": {
+          "n_trades": 424,
+          "win_rate_pct": 52.4,
+          "mean_net_ret_pct": 0.6,
+          "median_net_ret_pct": 0.54,
+          "mean_gross_ret_pct": 0.9,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 273,
+            "timeout": 6,
+            "stop": 145
+          },
+          "equity_end": 138717.8,
+          "total_ret_pct": 38.72,
+          "cagr_pct": 6.78,
+          "max_dd_pct": -24.26,
+          "by_year": {
+            "2018": {
+              "n_trades": 52,
+              "mean_net_ret_pct": -1.45,
+              "median_net_ret_pct": -0.57,
+              "equity_start": 100000.0,
+              "equity_end": 92463.61,
+              "equity_ret_pct": -7.54
+            },
+            "2019": {
+              "n_trades": 51,
+              "mean_net_ret_pct": 0.89,
+              "median_net_ret_pct": 1.9,
+              "equity_start": 92463.61,
+              "equity_end": 99165.26,
+              "equity_ret_pct": 7.25
+            },
+            "2020": {
+              "n_trades": 96,
+              "mean_net_ret_pct": 2.89,
+              "median_net_ret_pct": 1.91,
+              "equity_start": 99165.26,
+              "equity_end": 124382.76,
+              "equity_ret_pct": 25.43
+            },
+            "2021": {
+              "n_trades": 103,
+              "mean_net_ret_pct": 0.18,
+              "median_net_ret_pct": 0.25,
+              "equity_start": 124382.76,
+              "equity_end": 140689.66,
+              "equity_ret_pct": 13.11
+            },
+            "2022": {
+              "n_trades": 122,
+              "mean_net_ret_pct": -0.09,
+              "median_net_ret_pct": -1.33,
+              "equity_start": 140689.66,
+              "equity_end": 138717.8,
+              "equity_ret_pct": -1.4
+            }
+          },
+          "total_net_pnl_trades_usd": 24906.19,
+          "top5_pnl_share_of_net_pct": 87.2,
+          "total_pnl_equity_usd": 38717.8,
+          "open_positions_left": 0,
+          "n_signals": 1662
+        },
+        "CP+D60": {
+          "n_trades": 378,
+          "win_rate_pct": 51.3,
+          "mean_net_ret_pct": 0.62,
+          "median_net_ret_pct": 0.3,
+          "mean_gross_ret_pct": 0.92,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 225,
+            "timeout": 7,
+            "stop": 146
+          },
+          "equity_end": 133195.2,
+          "total_ret_pct": 33.2,
+          "cagr_pct": 5.91,
+          "max_dd_pct": -18.55,
+          "by_year": {
+            "2018": {
+              "n_trades": 50,
+              "mean_net_ret_pct": -1.96,
+              "median_net_ret_pct": -0.2,
+              "equity_start": 100000.0,
+              "equity_end": 90253.74,
+              "equity_ret_pct": -9.75
+            },
+            "2019": {
+              "n_trades": 33,
+              "mean_net_ret_pct": -0.31,
+              "median_net_ret_pct": 1.07,
+              "equity_start": 90253.74,
+              "equity_end": 91291.03,
+              "equity_ret_pct": 1.15
+            },
+            "2020": {
+              "n_trades": 94,
+              "mean_net_ret_pct": 3.14,
+              "median_net_ret_pct": 2.5,
+              "equity_start": 91291.03,
+              "equity_end": 116584.97,
+              "equity_ret_pct": 27.71
+            },
+            "2021": {
+              "n_trades": 85,
+              "mean_net_ret_pct": 0.1,
+              "median_net_ret_pct": 0.25,
+              "equity_start": 116584.97,
+              "equity_end": 129947.53,
+              "equity_ret_pct": 11.46
+            },
+            "2022": {
+              "n_trades": 116,
+              "mean_net_ret_pct": 0.35,
+              "median_net_ret_pct": -1.08,
+              "equity_start": 129947.53,
+              "equity_end": 133195.2,
+              "equity_ret_pct": 2.5
+            }
+          },
+          "total_net_pnl_trades_usd": 21770.32,
+          "top5_pnl_share_of_net_pct": 101.2,
+          "total_pnl_equity_usd": 33195.2,
+          "open_positions_left": 0,
+          "n_signals": 1625
+        },
+        "CP+RV": {
+          "n_trades": 414,
+          "win_rate_pct": 53.4,
+          "mean_net_ret_pct": 0.6,
+          "median_net_ret_pct": 0.64,
+          "mean_gross_ret_pct": 0.9,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 269,
+            "timeout": 4,
+            "stop": 141
+          },
+          "equity_end": 137995.33,
+          "total_ret_pct": 38.0,
+          "cagr_pct": 6.67,
+          "max_dd_pct": -23.91,
+          "by_year": {
+            "2018": {
+              "n_trades": 52,
+              "mean_net_ret_pct": -1.45,
+              "median_net_ret_pct": -0.57,
+              "equity_start": 100000.0,
+              "equity_end": 92463.61,
+              "equity_ret_pct": -7.54
+            },
+            "2019": {
+              "n_trades": 51,
+              "mean_net_ret_pct": 0.32,
+              "median_net_ret_pct": 1.9,
+              "equity_start": 92463.61,
+              "equity_end": 96515.57,
+              "equity_ret_pct": 4.38
+            },
+            "2020": {
+              "n_trades": 95,
+              "mean_net_ret_pct": 2.85,
+              "median_net_ret_pct": 2.08,
+              "equity_start": 96515.57,
+              "equity_end": 120250.33,
+              "equity_ret_pct": 24.59
+            },
+            "2021": {
+              "n_trades": 99,
+              "mean_net_ret_pct": 0.25,
+              "median_net_ret_pct": 0.3,
+              "equity_start": 120250.33,
+              "equity_end": 136707.9,
+              "equity_ret_pct": 13.69
+            },
+            "2022": {
+              "n_trades": 117,
+              "mean_net_ret_pct": 0.08,
+              "median_net_ret_pct": -0.8,
+              "equity_start": 136707.9,
+              "equity_end": 137995.33,
+              "equity_ret_pct": 0.94
+            }
+          },
+          "total_net_pnl_trades_usd": 24236.28,
+          "top5_pnl_share_of_net_pct": 87.4,
+          "total_pnl_equity_usd": 37995.33,
+          "open_positions_left": 0,
+          "n_signals": 1549
+        },
+        "RV+D60": {
+          "n_trades": 307,
+          "win_rate_pct": 51.5,
+          "mean_net_ret_pct": 0.63,
+          "median_net_ret_pct": 0.56,
+          "mean_gross_ret_pct": 0.93,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 184,
+            "timeout": 1,
+            "stop": 122
+          },
+          "equity_end": 128790.87,
+          "total_ret_pct": 28.79,
+          "cagr_pct": 5.2,
+          "max_dd_pct": -17.76,
+          "by_year": {
+            "2018": {
+              "n_trades": 34,
+              "mean_net_ret_pct": -2.18,
+              "median_net_ret_pct": -1.85,
+              "equity_start": 100000.0,
+              "equity_end": 92088.16,
+              "equity_ret_pct": -7.91
+            },
+            "2019": {
+              "n_trades": 24,
+              "mean_net_ret_pct": 2.35,
+              "median_net_ret_pct": 1.48,
+              "equity_start": 92088.16,
+              "equity_end": 98794.75,
+              "equity_ret_pct": 7.28
+            },
+            "2020": {
+              "n_trades": 75,
+              "mean_net_ret_pct": 3.25,
+              "median_net_ret_pct": 3.09,
+              "equity_start": 98794.75,
+              "equity_end": 122909.93,
+              "equity_ret_pct": 24.41
+            },
+            "2021": {
+              "n_trades": 68,
+              "mean_net_ret_pct": -0.38,
+              "median_net_ret_pct": -0.43,
+              "equity_start": 122909.93,
+              "equity_end": 128428.36,
+              "equity_ret_pct": 4.49
+            },
+            "2022": {
+              "n_trades": 106,
+              "mean_net_ret_pct": -0.07,
+              "median_net_ret_pct": -1.45,
+              "equity_start": 128428.36,
+              "equity_end": 128790.87,
+              "equity_ret_pct": 0.28
+            }
+          },
+          "total_net_pnl_trades_usd": 18097.58,
+          "top5_pnl_share_of_net_pct": 117.0,
+          "total_pnl_equity_usd": 28790.87,
+          "open_positions_left": 0,
+          "n_signals": 1258
+        },
+        "CP+RV+D60": {
+          "n_trades": 298,
+          "win_rate_pct": 52.3,
+          "mean_net_ret_pct": 0.73,
+          "median_net_ret_pct": 0.67,
+          "mean_gross_ret_pct": 1.03,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 181,
+            "timeout": 1,
+            "stop": 116
+          },
+          "equity_end": 131790.17,
+          "total_ret_pct": 31.79,
+          "cagr_pct": 5.69,
+          "max_dd_pct": -16.71,
+          "by_year": {
+            "2018": {
+              "n_trades": 34,
+              "mean_net_ret_pct": -2.18,
+              "median_net_ret_pct": -1.85,
+              "equity_start": 100000.0,
+              "equity_end": 92088.16,
+              "equity_ret_pct": -7.91
+            },
+            "2019": {
+              "n_trades": 23,
+              "mean_net_ret_pct": 0.93,
+              "median_net_ret_pct": 1.31,
+              "equity_start": 92088.16,
+              "equity_end": 95520.16,
+              "equity_ret_pct": 3.73
+            },
+            "2020": {
+              "n_trades": 75,
+              "mean_net_ret_pct": 3.11,
+              "median_net_ret_pct": 3.09,
+              "equity_start": 95520.16,
+              "equity_end": 117697.36,
+              "equity_ret_pct": 23.22
+            },
+            "2021": {
+              "n_trades": 65,
+              "mean_net_ret_pct": -0.06,
+              "median_net_ret_pct": -0.07,
+              "equity_start": 117697.36,
+              "equity_end": 125594.15,
+              "equity_ret_pct": 6.71
+            },
+            "2022": {
+              "n_trades": 101,
+              "mean_net_ret_pct": 0.39,
+              "median_net_ret_pct": -1.09,
+              "equity_start": 125594.15,
+              "equity_end": 131790.17,
+              "equity_ret_pct": 4.93
+            }
+          },
+          "total_net_pnl_trades_usd": 21624.38,
+          "top5_pnl_share_of_net_pct": 95.4,
+          "total_pnl_equity_usd": 31790.17,
+          "open_positions_left": 0,
+          "n_signals": 1162
+        }
+      }
+    },
+    "B": {
+      "fill30": {
+        "none": {
+          "n_trades": 143,
+          "win_rate_pct": 51.0,
+          "mean_net_ret_pct": 1.05,
+          "median_net_ret_pct": 0.22,
+          "mean_gross_ret_pct": 1.35,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 82,
+            "timeout": 8,
+            "stop": 53
+          },
+          "equity_end": 119715.08,
+          "total_ret_pct": 19.72,
+          "cagr_pct": 19.79,
+          "max_dd_pct": -11.96,
+          "by_year": {
+            "2025": {
+              "n_trades": 28,
+              "mean_net_ret_pct": 0.35,
+              "median_net_ret_pct": -1.54,
+              "equity_start": 100000.0,
+              "equity_end": 99018.66,
+              "equity_ret_pct": -0.98
+            },
+            "2026": {
+              "n_trades": 115,
+              "mean_net_ret_pct": 1.23,
+              "median_net_ret_pct": 0.43,
+              "equity_start": 99018.66,
+              "equity_end": 119715.08,
+              "equity_ret_pct": 20.9
+            }
+          },
+          "total_net_pnl_trades_usd": 15062.04,
+          "top5_pnl_share_of_net_pct": 112.9,
+          "total_pnl_equity_usd": 19715.08,
+          "open_positions_left": 0,
+          "n_signals": 1046
+        },
+        "CP": {
+          "n_trades": 144,
+          "win_rate_pct": 50.7,
+          "mean_net_ret_pct": 1.49,
+          "median_net_ret_pct": 0.21,
+          "mean_gross_ret_pct": 1.79,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 84,
+            "timeout": 4,
+            "stop": 56
+          },
+          "equity_end": 127508.6,
+          "total_ret_pct": 27.51,
+          "cagr_pct": 27.62,
+          "max_dd_pct": -9.69,
+          "by_year": {
+            "2025": {
+              "n_trades": 30,
+              "mean_net_ret_pct": -0.64,
+              "median_net_ret_pct": -2.88,
+              "equity_start": 100000.0,
+              "equity_end": 95906.95,
+              "equity_ret_pct": -4.09
+            },
+            "2026": {
+              "n_trades": 114,
+              "mean_net_ret_pct": 2.06,
+              "median_net_ret_pct": 0.57,
+              "equity_start": 95906.95,
+              "equity_end": 127508.6,
+              "equity_ret_pct": 32.95
+            }
+          },
+          "total_net_pnl_trades_usd": 22766.5,
+          "top5_pnl_share_of_net_pct": 76.6,
+          "total_pnl_equity_usd": 27508.6,
+          "open_positions_left": 0,
+          "n_signals": 907
+        },
+        "D60": {
+          "n_trades": 134,
+          "win_rate_pct": 50.7,
+          "mean_net_ret_pct": 1.26,
+          "median_net_ret_pct": 0.25,
+          "mean_gross_ret_pct": 1.56,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 75,
+            "timeout": 7,
+            "stop": 52
+          },
+          "equity_end": 121176.68,
+          "total_ret_pct": 21.18,
+          "cagr_pct": 21.26,
+          "max_dd_pct": -11.0,
+          "by_year": {
+            "2025": {
+              "n_trades": 31,
+              "mean_net_ret_pct": 1.27,
+              "median_net_ret_pct": -2.12,
+              "equity_start": 100000.0,
+              "equity_end": 94316.57,
+              "equity_ret_pct": -5.68
+            },
+            "2026": {
+              "n_trades": 103,
+              "mean_net_ret_pct": 1.26,
+              "median_net_ret_pct": 0.43,
+              "equity_start": 94316.57,
+              "equity_end": 121176.68,
+              "equity_ret_pct": 28.48
+            }
+          },
+          "total_net_pnl_trades_usd": 16863.29,
+          "top5_pnl_share_of_net_pct": 94.5,
+          "total_pnl_equity_usd": 21176.68,
+          "open_positions_left": 0,
+          "n_signals": 640
+        },
+        "RV": {
+          "n_trades": 137,
+          "win_rate_pct": 54.0,
+          "mean_net_ret_pct": 1.79,
+          "median_net_ret_pct": 0.96,
+          "mean_gross_ret_pct": 2.09,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 79,
+            "timeout": 5,
+            "stop": 53
+          },
+          "equity_end": 130945.23,
+          "total_ret_pct": 30.95,
+          "cagr_pct": 31.07,
+          "max_dd_pct": -9.02,
+          "by_year": {
+            "2025": {
+              "n_trades": 30,
+              "mean_net_ret_pct": 0.41,
+              "median_net_ret_pct": -1.83,
+              "equity_start": 100000.0,
+              "equity_end": 98015.09,
+              "equity_ret_pct": -1.98
+            },
+            "2026": {
+              "n_trades": 107,
+              "mean_net_ret_pct": 2.17,
+              "median_net_ret_pct": 1.07,
+              "equity_start": 98015.09,
+              "equity_end": 130945.23,
+              "equity_ret_pct": 33.6
+            }
+          },
+          "total_net_pnl_trades_usd": 26401.36,
+          "top5_pnl_share_of_net_pct": 62.8,
+          "total_pnl_equity_usd": 30945.23,
+          "open_positions_left": 0,
+          "n_signals": 783
+        },
+        "CP+D60": {
+          "n_trades": 134,
+          "win_rate_pct": 47.0,
+          "mean_net_ret_pct": 0.79,
+          "median_net_ret_pct": -0.81,
+          "mean_gross_ret_pct": 1.09,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 70,
+            "timeout": 7,
+            "stop": 57
+          },
+          "equity_end": 114123.66,
+          "total_ret_pct": 14.12,
+          "cagr_pct": 14.18,
+          "max_dd_pct": -10.41,
+          "by_year": {
+            "2025": {
+              "n_trades": 25,
+              "mean_net_ret_pct": -1.35,
+              "median_net_ret_pct": -2.61,
+              "equity_start": 100000.0,
+              "equity_end": 96181.5,
+              "equity_ret_pct": -3.82
+            },
+            "2026": {
+              "n_trades": 109,
+              "mean_net_ret_pct": 1.28,
+              "median_net_ret_pct": -0.35,
+              "equity_start": 96181.5,
+              "equity_end": 114123.66,
+              "equity_ret_pct": 18.65
+            }
+          },
+          "total_net_pnl_trades_usd": 9951.38,
+          "top5_pnl_share_of_net_pct": 140.0,
+          "total_pnl_equity_usd": 14123.66,
+          "open_positions_left": 0,
+          "n_signals": 553
+        },
+        "CP+RV": {
+          "n_trades": 135,
+          "win_rate_pct": 49.6,
+          "mean_net_ret_pct": 1.33,
+          "median_net_ret_pct": -0.41,
+          "mean_gross_ret_pct": 1.63,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 73,
+            "timeout": 4,
+            "stop": 58
+          },
+          "equity_end": 122909.32,
+          "total_ret_pct": 22.91,
+          "cagr_pct": 23.0,
+          "max_dd_pct": -10.8,
+          "by_year": {
+            "2025": {
+              "n_trades": 25,
+              "mean_net_ret_pct": -0.58,
+              "median_net_ret_pct": -3.63,
+              "equity_start": 100000.0,
+              "equity_end": 97298.99,
+              "equity_ret_pct": -2.7
+            },
+            "2026": {
+              "n_trades": 110,
+              "mean_net_ret_pct": 1.77,
+              "median_net_ret_pct": 0.49,
+              "equity_start": 97298.99,
+              "equity_end": 122909.32,
+              "equity_ret_pct": 26.32
+            }
+          },
+          "total_net_pnl_trades_usd": 18566.72,
+          "top5_pnl_share_of_net_pct": 87.6,
+          "total_pnl_equity_usd": 22909.32,
+          "open_positions_left": 0,
+          "n_signals": 669
+        },
+        "RV+D60": {
+          "n_trades": 125,
+          "win_rate_pct": 48.8,
+          "mean_net_ret_pct": 1.62,
+          "median_net_ret_pct": -0.92,
+          "mean_gross_ret_pct": 1.92,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 68,
+            "timeout": 4,
+            "stop": 53
+          },
+          "equity_end": 124456.89,
+          "total_ret_pct": 24.46,
+          "cagr_pct": 24.55,
+          "max_dd_pct": -10.33,
+          "by_year": {
+            "2025": {
+              "n_trades": 25,
+              "mean_net_ret_pct": 2.16,
+              "median_net_ret_pct": -2.67,
+              "equity_start": 100000.0,
+              "equity_end": 94947.21,
+              "equity_ret_pct": -5.05
+            },
+            "2026": {
+              "n_trades": 100,
+              "mean_net_ret_pct": 1.49,
+              "median_net_ret_pct": -0.05,
+              "equity_start": 94947.21,
+              "equity_end": 124456.89,
+              "equity_ret_pct": 31.08
+            }
+          },
+          "total_net_pnl_trades_usd": 20371.93,
+          "top5_pnl_share_of_net_pct": 84.1,
+          "total_pnl_equity_usd": 24456.89,
+          "open_positions_left": 0,
+          "n_signals": 520
+        },
+        "CP+RV+D60": {
+          "n_trades": 119,
+          "win_rate_pct": 47.1,
+          "mean_net_ret_pct": 0.84,
+          "median_net_ret_pct": -1.18,
+          "mean_gross_ret_pct": 1.14,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 63,
+            "timeout": 3,
+            "stop": 53
+          },
+          "equity_end": 112672.84,
+          "total_ret_pct": 12.67,
+          "cagr_pct": 12.72,
+          "max_dd_pct": -13.61,
+          "by_year": {
+            "2025": {
+              "n_trades": 19,
+              "mean_net_ret_pct": -1.67,
+              "median_net_ret_pct": -3.63,
+              "equity_start": 100000.0,
+              "equity_end": 95929.73,
+              "equity_ret_pct": -4.07
+            },
+            "2026": {
+              "n_trades": 100,
+              "mean_net_ret_pct": 1.32,
+              "median_net_ret_pct": -0.67,
+              "equity_start": 95929.73,
+              "equity_end": 112672.84,
+              "equity_ret_pct": 17.45
+            }
+          },
+          "total_net_pnl_trades_usd": 9017.43,
+          "top5_pnl_share_of_net_pct": 155.2,
+          "total_pnl_equity_usd": 12672.84,
+          "open_positions_left": 0,
+          "n_signals": 446
+        }
+      },
+      "fill60": {
+        "none": {
+          "n_trades": 139,
+          "win_rate_pct": 45.3,
+          "mean_net_ret_pct": 0.46,
+          "median_net_ret_pct": -1.08,
+          "mean_gross_ret_pct": 0.76,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 76,
+            "timeout": 7,
+            "stop": 56
+          },
+          "equity_end": 109989.43,
+          "total_ret_pct": 9.99,
+          "cagr_pct": 10.03,
+          "max_dd_pct": -10.96,
+          "by_year": {
+            "2025": {
+              "n_trades": 29,
+              "mean_net_ret_pct": -1.56,
+              "median_net_ret_pct": -2.12,
+              "equity_start": 100000.0,
+              "equity_end": 95404.67,
+              "equity_ret_pct": -4.6
+            },
+            "2026": {
+              "n_trades": 110,
+              "mean_net_ret_pct": 1.0,
+              "median_net_ret_pct": -0.95,
+              "equity_start": 95404.67,
+              "equity_end": 109989.43,
+              "equity_ret_pct": 15.29
+            }
+          },
+          "total_net_pnl_trades_usd": 5638.38,
+          "top5_pnl_share_of_net_pct": 296.8,
+          "total_pnl_equity_usd": 9989.43,
+          "open_positions_left": 0,
+          "n_signals": 610
+        },
+        "CP": {
+          "n_trades": 140,
+          "win_rate_pct": 46.4,
+          "mean_net_ret_pct": 0.39,
+          "median_net_ret_pct": -1.02,
+          "mean_gross_ret_pct": 0.69,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 77,
+            "timeout": 6,
+            "stop": 57
+          },
+          "equity_end": 109073.89,
+          "total_ret_pct": 9.07,
+          "cagr_pct": 9.11,
+          "max_dd_pct": -10.36,
+          "by_year": {
+            "2025": {
+              "n_trades": 29,
+              "mean_net_ret_pct": -1.72,
+              "median_net_ret_pct": -2.12,
+              "equity_start": 100000.0,
+              "equity_end": 94976.21,
+              "equity_ret_pct": -5.02
+            },
+            "2026": {
+              "n_trades": 111,
+              "mean_net_ret_pct": 0.94,
+              "median_net_ret_pct": -0.41,
+              "equity_start": 94976.21,
+              "equity_end": 109073.89,
+              "equity_ret_pct": 14.84
+            }
+          },
+          "total_net_pnl_trades_usd": 4702.11,
+          "top5_pnl_share_of_net_pct": 355.8,
+          "total_pnl_equity_usd": 9073.89,
+          "open_positions_left": 0,
+          "n_signals": 573
+        },
+        "D60": {
+          "n_trades": 123,
+          "win_rate_pct": 45.5,
+          "mean_net_ret_pct": 1.02,
+          "median_net_ret_pct": -1.78,
+          "mean_gross_ret_pct": 1.32,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 62,
+            "timeout": 2,
+            "stop": 59
+          },
+          "equity_end": 115773.24,
+          "total_ret_pct": 15.77,
+          "cagr_pct": 15.83,
+          "max_dd_pct": -9.94,
+          "by_year": {
+            "2025": {
+              "n_trades": 22,
+              "mean_net_ret_pct": -2.55,
+              "median_net_ret_pct": -3.72,
+              "equity_start": 100000.0,
+              "equity_end": 94501.71,
+              "equity_ret_pct": -5.5
+            },
+            "2026": {
+              "n_trades": 101,
+              "mean_net_ret_pct": 1.8,
+              "median_net_ret_pct": -0.92,
+              "equity_start": 94501.71,
+              "equity_end": 115773.24,
+              "equity_ret_pct": 22.51
+            }
+          },
+          "total_net_pnl_trades_usd": 11961.38,
+          "top5_pnl_share_of_net_pct": 128.3,
+          "total_pnl_equity_usd": 15773.24,
+          "open_positions_left": 0,
+          "n_signals": 407
+        },
+        "RV": {
+          "n_trades": 125,
+          "win_rate_pct": 46.4,
+          "mean_net_ret_pct": 1.02,
+          "median_net_ret_pct": -1.13,
+          "mean_gross_ret_pct": 1.32,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 66,
+            "timeout": 3,
+            "stop": 56
+          },
+          "equity_end": 116356.04,
+          "total_ret_pct": 16.36,
+          "cagr_pct": 16.42,
+          "max_dd_pct": -11.43,
+          "by_year": {
+            "2025": {
+              "n_trades": 18,
+              "mean_net_ret_pct": -0.72,
+              "median_net_ret_pct": -3.72,
+              "equity_start": 100000.0,
+              "equity_end": 98221.49,
+              "equity_ret_pct": -1.78
+            },
+            "2026": {
+              "n_trades": 107,
+              "mean_net_ret_pct": 1.31,
+              "median_net_ret_pct": -1.08,
+              "equity_start": 98221.49,
+              "equity_end": 116356.04,
+              "equity_ret_pct": 18.46
+            }
+          },
+          "total_net_pnl_trades_usd": 12301.5,
+          "top5_pnl_share_of_net_pct": 137.2,
+          "total_pnl_equity_usd": 16356.04,
+          "open_positions_left": 0,
+          "n_signals": 476
+        },
+        "CP+D60": {
+          "n_trades": 120,
+          "win_rate_pct": 45.8,
+          "mean_net_ret_pct": 1.25,
+          "median_net_ret_pct": -1.39,
+          "mean_gross_ret_pct": 1.55,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 62,
+            "timeout": 2,
+            "stop": 56
+          },
+          "equity_end": 118477.72,
+          "total_ret_pct": 18.48,
+          "cagr_pct": 18.55,
+          "max_dd_pct": -7.57,
+          "by_year": {
+            "2025": {
+              "n_trades": 22,
+              "mean_net_ret_pct": -2.69,
+              "median_net_ret_pct": -3.72,
+              "equity_start": 100000.0,
+              "equity_end": 94215.54,
+              "equity_ret_pct": -5.78
+            },
+            "2026": {
+              "n_trades": 98,
+              "mean_net_ret_pct": 2.13,
+              "median_net_ret_pct": -0.37,
+              "equity_start": 94215.54,
+              "equity_end": 118477.72,
+              "equity_ret_pct": 25.75
+            }
+          },
+          "total_net_pnl_trades_usd": 14713.68,
+          "top5_pnl_share_of_net_pct": 105.8,
+          "total_pnl_equity_usd": 18477.72,
+          "open_positions_left": 0,
+          "n_signals": 381
+        },
+        "CP+RV": {
+          "n_trades": 122,
+          "win_rate_pct": 45.1,
+          "mean_net_ret_pct": 0.69,
+          "median_net_ret_pct": -1.92,
+          "mean_gross_ret_pct": 0.99,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 64,
+            "timeout": 2,
+            "stop": 56
+          },
+          "equity_end": 111441.22,
+          "total_ret_pct": 11.44,
+          "cagr_pct": 11.48,
+          "max_dd_pct": -10.37,
+          "by_year": {
+            "2025": {
+              "n_trades": 18,
+              "mean_net_ret_pct": -1.18,
+              "median_net_ret_pct": -3.72,
+              "equity_start": 100000.0,
+              "equity_end": 97442.67,
+              "equity_ret_pct": -2.56
+            },
+            "2026": {
+              "n_trades": 104,
+              "mean_net_ret_pct": 1.01,
+              "median_net_ret_pct": -1.46,
+              "equity_start": 97442.67,
+              "equity_end": 111441.22,
+              "equity_ret_pct": 14.37
+            }
+          },
+          "total_net_pnl_trades_usd": 7629.67,
+          "top5_pnl_share_of_net_pct": 211.4,
+          "total_pnl_equity_usd": 11441.22,
+          "open_positions_left": 0,
+          "n_signals": 443
+        },
+        "RV+D60": {
+          "n_trades": 105,
+          "win_rate_pct": 42.9,
+          "mean_net_ret_pct": 0.96,
+          "median_net_ret_pct": -2.06,
+          "mean_gross_ret_pct": 1.26,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 50,
+            "timeout": 3,
+            "stop": 52
+          },
+          "equity_end": 112259.57,
+          "total_ret_pct": 12.26,
+          "cagr_pct": 12.3,
+          "max_dd_pct": -12.1,
+          "by_year": {
+            "2025": {
+              "n_trades": 14,
+              "mean_net_ret_pct": -1.27,
+              "median_net_ret_pct": -3.9,
+              "equity_start": 100000.0,
+              "equity_end": 97783.07,
+              "equity_ret_pct": -2.22
+            },
+            "2026": {
+              "n_trades": 91,
+              "mean_net_ret_pct": 1.3,
+              "median_net_ret_pct": -1.57,
+              "equity_start": 97783.07,
+              "equity_end": 112259.57,
+              "equity_ret_pct": 14.8
+            }
+          },
+          "total_net_pnl_trades_usd": 9022.63,
+          "top5_pnl_share_of_net_pct": 161.0,
+          "total_pnl_equity_usd": 12259.57,
+          "open_positions_left": 0,
+          "n_signals": 345
+        },
+        "CP+RV+D60": {
+          "n_trades": 102,
+          "win_rate_pct": 43.1,
+          "mean_net_ret_pct": 0.93,
+          "median_net_ret_pct": -2.13,
+          "mean_gross_ret_pct": 1.23,
+          "exit_reasons": {
+            "recovered": 0,
+            "recovered_half+timeout": 50,
+            "timeout": 3,
+            "stop": 49
+          },
+          "equity_end": 111450.07,
+          "total_ret_pct": 11.45,
+          "cagr_pct": 11.49,
+          "max_dd_pct": -12.25,
+          "by_year": {
+            "2025": {
+              "n_trades": 14,
+              "mean_net_ret_pct": -1.86,
+              "median_net_ret_pct": -4.28,
+              "equity_start": 100000.0,
+              "equity_end": 97007.87,
+              "equity_ret_pct": -2.99
+            },
+            "2026": {
+              "n_trades": 88,
+              "mean_net_ret_pct": 1.37,
+              "median_net_ret_pct": -1.89,
+              "equity_start": 97007.87,
+              "equity_end": 111450.07,
+              "equity_ret_pct": 14.89
+            }
+          },
+          "total_net_pnl_trades_usd": 8327.84,
+          "top5_pnl_share_of_net_pct": 173.3,
+          "total_pnl_equity_usd": 11450.07,
+          "open_positions_left": 0,
+          "n_signals": 321
+        }
+      }
+    }
+  }
+}

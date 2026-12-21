@@ -1,0 +1,4114 @@
+[
+ {
+  "symbol": "AJG",
+  "day1_date": "2025-11-03"
+ },
+ {
+  "symbol": "MPWR",
+  "day1_date": "2025-11-03"
+ },
+ {
+  "symbol": "DXCM",
+  "day1_date": "2025-11-03"
+ },
+ {
+  "symbol": "KMB",
+  "day1_date": "2025-11-04"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "PLTR",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "SHOP",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "ETN",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "UBER",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "MPC",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "P",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "CCL",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "ADM",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "ZTS",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "GH",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2025-11-05"
+ },
+ {
+  "symbol": "ANET",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "EMR",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "HUM",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "LYV",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "AXON",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "CPNG",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "GH",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2025-11-06"
+ },
+ {
+  "symbol": "FTNT",
+  "day1_date": "2025-11-07"
+ },
+ {
+  "symbol": "DASH",
+  "day1_date": "2025-11-07"
+ },
+ {
+  "symbol": "BDX",
+  "day1_date": "2025-11-07"
+ },
+ {
+  "symbol": "DEO",
+  "day1_date": "2025-11-07"
+ },
+ {
+  "symbol": "TPR",
+  "day1_date": "2025-11-07"
+ },
+ {
+  "symbol": "KKR",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "NTRA",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "XYZ",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "MCHP",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "ONC",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "RPRX",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "TTWO",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "UI",
+  "day1_date": "2025-11-10"
+ },
+ {
+  "symbol": "CNC",
+  "day1_date": "2025-11-11"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2025-11-12"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2025-11-14"
+ },
+ {
+  "symbol": "DIS",
+  "day1_date": "2025-11-14"
+ },
+ {
+  "symbol": "BNTX",
+  "day1_date": "2025-11-14"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "BAP",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "KGC",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2025-11-17"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2025-11-18"
+ },
+ {
+  "symbol": "HD",
+  "day1_date": "2025-11-19"
+ },
+ {
+  "symbol": "NET",
+  "day1_date": "2025-11-19"
+ },
+ {
+  "symbol": "ES",
+  "day1_date": "2025-11-20"
+ },
+ {
+  "symbol": "VEEV",
+  "day1_date": "2025-11-24"
+ },
+ {
+  "symbol": "NVO",
+  "day1_date": "2025-11-25"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2025-11-26"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2025-11-28"
+ },
+ {
+  "symbol": "ZS",
+  "day1_date": "2025-11-28"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2025-12-01"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2025-12-02"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2025-12-02"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2025-12-03"
+ },
+ {
+  "symbol": "P",
+  "day1_date": "2025-12-04"
+ },
+ {
+  "symbol": "OKTA",
+  "day1_date": "2025-12-04"
+ },
+ {
+  "symbol": "SNOW",
+  "day1_date": "2025-12-05"
+ },
+ {
+  "symbol": "PHG",
+  "day1_date": "2025-12-05"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2025-12-05"
+ },
+ {
+  "symbol": "HPE",
+  "day1_date": "2025-12-08"
+ },
+ {
+  "symbol": "SOFI",
+  "day1_date": "2025-12-08"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2025-12-09"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2025-12-09"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2025-12-10"
+ },
+ {
+  "symbol": "FERG",
+  "day1_date": "2025-12-10"
+ },
+ {
+  "symbol": "ORCL",
+  "day1_date": "2025-12-12"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2025-12-12"
+ },
+ {
+  "symbol": "AVGO",
+  "day1_date": "2025-12-15"
+ },
+ {
+  "symbol": "VEEV",
+  "day1_date": "2025-12-15"
+ },
+ {
+  "symbol": "NOW",
+  "day1_date": "2025-12-16"
+ },
+ {
+  "symbol": "ARGX",
+  "day1_date": "2025-12-16"
+ },
+ {
+  "symbol": "MDLN",
+  "day1_date": "2025-12-19"
+ },
+ {
+  "symbol": "FDX",
+  "day1_date": "2025-12-22"
+ },
+ {
+  "symbol": "NKE",
+  "day1_date": "2025-12-22"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2025-12-30"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2025-12-30"
+ },
+ {
+  "symbol": "PGR",
+  "day1_date": "2026-01-05"
+ },
+ {
+  "symbol": "TT",
+  "day1_date": "2026-01-07"
+ },
+ {
+  "symbol": "JCI",
+  "day1_date": "2026-01-07"
+ },
+ {
+  "symbol": "AIG",
+  "day1_date": "2026-01-07"
+ },
+ {
+  "symbol": "RVMD",
+  "day1_date": "2026-01-09"
+ },
+ {
+  "symbol": "COF",
+  "day1_date": "2026-01-13"
+ },
+ {
+  "symbol": "ALNY",
+  "day1_date": "2026-01-13"
+ },
+ {
+  "symbol": "SYF",
+  "day1_date": "2026-01-13"
+ },
+ {
+  "symbol": "PDD",
+  "day1_date": "2026-01-14"
+ },
+ {
+  "symbol": "TCOM",
+  "day1_date": "2026-01-15"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-01-16"
+ },
+ {
+  "symbol": "CEG",
+  "day1_date": "2026-01-20"
+ },
+ {
+  "symbol": "VST",
+  "day1_date": "2026-01-20"
+ },
+ {
+  "symbol": "AZN",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "NTAP",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "RKT",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "AFRM",
+  "day1_date": "2026-01-21"
+ },
+ {
+  "symbol": "NFLX",
+  "day1_date": "2026-01-22"
+ },
+ {
+  "symbol": "KHC",
+  "day1_date": "2026-01-22"
+ },
+ {
+  "symbol": "ABT",
+  "day1_date": "2026-01-23"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-01-26"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-01-26"
+ },
+ {
+  "symbol": "FCNCA",
+  "day1_date": "2026-01-26"
+ },
+ {
+  "symbol": "TEVA",
+  "day1_date": "2026-01-27"
+ },
+ {
+  "symbol": "RVMD",
+  "day1_date": "2026-01-27"
+ },
+ {
+  "symbol": "UNH",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "CVS",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "ELV",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "BRKRP",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "HUM",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "ROP",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "BRO",
+  "day1_date": "2026-01-28"
+ },
+ {
+  "symbol": "APH",
+  "day1_date": "2026-01-29"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-01-29"
+ },
+ {
+  "symbol": "OTIS",
+  "day1_date": "2026-01-29"
+ },
+ {
+  "symbol": "MSFT",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "SAP",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "NOW",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "URI",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "LVS",
+  "day1_date": "2026-01-30"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "NEM",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "AEM",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "WPM",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "FNV",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "RKT",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "KGC",
+  "day1_date": "2026-02-02"
+ },
+ {
+  "symbol": "DIS",
+  "day1_date": "2026-02-03"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-02-03"
+ },
+ {
+  "symbol": "ACN",
+  "day1_date": "2026-02-04"
+ },
+ {
+  "symbol": "RELX",
+  "day1_date": "2026-02-04"
+ },
+ {
+  "symbol": "TRI",
+  "day1_date": "2026-02-04"
+ },
+ {
+  "symbol": "PYPL",
+  "day1_date": "2026-02-04"
+ },
+ {
+  "symbol": "ADM",
+  "day1_date": "2026-02-04"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-02-05"
+ },
+ {
+  "symbol": "ABBV",
+  "day1_date": "2026-02-05"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-02-05"
+ },
+ {
+  "symbol": "APP",
+  "day1_date": "2026-02-05"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-02-05"
+ },
+ {
+  "symbol": "GOOGL",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "GOOG",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "QCOM",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "BBVA",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "CMI",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "NWG",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "ROK",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "EL",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "CCI",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "VOD",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "CPNG",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "RL",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "STE",
+  "day1_date": "2026-02-06"
+ },
+ {
+  "symbol": "AMZN",
+  "day1_date": "2026-02-09"
+ },
+ {
+  "symbol": "ILMN",
+  "day1_date": "2026-02-09"
+ },
+ {
+  "symbol": "CNC",
+  "day1_date": "2026-02-09"
+ },
+ {
+  "symbol": "NVT",
+  "day1_date": "2026-02-09"
+ },
+ {
+  "symbol": "NWG",
+  "day1_date": "2026-02-10"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-02-10"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-02-10"
+ },
+ {
+  "symbol": "WAT",
+  "day1_date": "2026-02-10"
+ },
+ {
+  "symbol": "BP",
+  "day1_date": "2026-02-11"
+ },
+ {
+  "symbol": "SPGI",
+  "day1_date": "2026-02-11"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-02-11"
+ },
+ {
+  "symbol": "MCO",
+  "day1_date": "2026-02-11"
+ },
+ {
+  "symbol": "INCY",
+  "day1_date": "2026-02-11"
+ },
+ {
+  "symbol": "MRNA",
+  "day1_date": "2026-02-12"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2026-02-12"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-02-12"
+ },
+ {
+  "symbol": "HUM",
+  "day1_date": "2026-02-12"
+ },
+ {
+  "symbol": "CSCO",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "APP",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "BRKRP",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "IQV",
+  "day1_date": "2026-02-13"
+ },
+ {
+  "symbol": "STLD",
+  "day1_date": "2026-02-17"
+ },
+ {
+  "symbol": "EXPE",
+  "day1_date": "2026-02-17"
+ },
+ {
+  "symbol": "DHR",
+  "day1_date": "2026-02-18"
+ },
+ {
+  "symbol": "SMFG",
+  "day1_date": "2026-02-18"
+ },
+ {
+  "symbol": "VMC",
+  "day1_date": "2026-02-18"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-02-18"
+ },
+ {
+  "symbol": "PANW",
+  "day1_date": "2026-02-19"
+ },
+ {
+  "symbol": "CVNA",
+  "day1_date": "2026-02-20"
+ },
+ {
+  "symbol": "CPRT",
+  "day1_date": "2026-02-23"
+ },
+ {
+  "symbol": "NVO",
+  "day1_date": "2026-02-24"
+ },
+ {
+  "symbol": "PKG",
+  "day1_date": "2026-02-24"
+ },
+ {
+  "symbol": "MELI",
+  "day1_date": "2026-02-26"
+ },
+ {
+  "symbol": "DEO",
+  "day1_date": "2026-02-26"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-02-26"
+ },
+ {
+  "symbol": "HLN",
+  "day1_date": "2026-02-26"
+ },
+ {
+  "symbol": "MDLN",
+  "day1_date": "2026-02-26"
+ },
+ {
+  "symbol": "HEI",
+  "day1_date": "2026-02-27"
+ },
+ {
+  "symbol": "ONC",
+  "day1_date": "2026-02-27"
+ },
+ {
+  "symbol": "RVMD",
+  "day1_date": "2026-02-27"
+ },
+ {
+  "symbol": "ZM",
+  "day1_date": "2026-02-27"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-03-02"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-03-02"
+ },
+ {
+  "symbol": "ZS",
+  "day1_date": "2026-03-02"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-03-02"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-03-02"
+ },
+ {
+  "symbol": "RCL",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "BCS",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "XYZ",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "VIK",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "CCL",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "SUNB",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "UAL",
+  "day1_date": "2026-03-03"
+ },
+ {
+  "symbol": "TSM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "HSBC",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "MUFG",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "TM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "BHP",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SAN",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SCCO",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SMFG",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SONY",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "UBS",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "BBVA",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "NEM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "RIO",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "ING",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "AEM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "BX",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "BCS",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "DB",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "WPM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "AZO",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "VALE",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "FNV",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "SE",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "MT",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "MDLN",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "KB",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "ARES",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "IX",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "FER",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "CCL",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "CCJ",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "GMAB",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "MDB",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "Q",
+  "day1_date": "2026-03-04"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-03-06"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-03-06"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-03-06"
+ },
+ {
+  "symbol": "ASML",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-03-09"
+ },
+ {
+  "symbol": "CCL",
+  "day1_date": "2026-03-10"
+ },
+ {
+  "symbol": "BNTX",
+  "day1_date": "2026-03-11"
+ },
+ {
+  "symbol": "DB",
+  "day1_date": "2026-03-13"
+ },
+ {
+  "symbol": "HMC",
+  "day1_date": "2026-03-13"
+ },
+ {
+  "symbol": "DG",
+  "day1_date": "2026-03-13"
+ },
+ {
+  "symbol": "ADBE",
+  "day1_date": "2026-03-16"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-03-16"
+ },
+ {
+  "symbol": "ULTA",
+  "day1_date": "2026-03-16"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-03-18"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-03-19"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-03-19"
+ },
+ {
+  "symbol": "PUK",
+  "day1_date": "2026-03-19"
+ },
+ {
+  "symbol": "JBL",
+  "day1_date": "2026-03-19"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "BABA",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "SCCO",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "NEM",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "AEM",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "WPM",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "FNV",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "MT",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "KGC",
+  "day1_date": "2026-03-20"
+ },
+ {
+  "symbol": "NWG",
+  "day1_date": "2026-03-23"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2026-03-23"
+ },
+ {
+  "symbol": "EQNR",
+  "day1_date": "2026-03-24"
+ },
+ {
+  "symbol": "EC",
+  "day1_date": "2026-03-24"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-03-26"
+ },
+ {
+  "symbol": "APP",
+  "day1_date": "2026-03-27"
+ },
+ {
+  "symbol": "PANW",
+  "day1_date": "2026-03-30"
+ },
+ {
+  "symbol": "CRWD",
+  "day1_date": "2026-03-30"
+ },
+ {
+  "symbol": "ZS",
+  "day1_date": "2026-03-30"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-03-31"
+ },
+ {
+  "symbol": "SYY",
+  "day1_date": "2026-03-31"
+ },
+ {
+  "symbol": "CEG",
+  "day1_date": "2026-04-01"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-04-01"
+ },
+ {
+  "symbol": "NKE",
+  "day1_date": "2026-04-02"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "UAL",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "KGC",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2026-04-06"
+ },
+ {
+  "symbol": "XOM",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "CVX",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "COP",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "PBR",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "BP",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "MPC",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "EQNR",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "CNQ",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "VLO",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "E",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "SU",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "EOG",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "TRGP",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "IMO",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "OXY",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "LNG",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "CVE",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "OKE",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "FANG",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "DVN",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "WDS",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "EC",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "NTR",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "HAL",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "DOW",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "LYB",
+  "day1_date": "2026-04-09"
+ },
+ {
+  "symbol": "NFLX",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "PBR",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "BP",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "EQNR",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "VLO",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "E",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "EOG",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "OXY",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "FANG",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "DVN",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "EC",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "HAL",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "DOW",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "LYB",
+  "day1_date": "2026-04-20"
+ },
+ {
+  "symbol": "TEL",
+  "day1_date": "2026-04-23"
+ },
+ {
+  "symbol": "TMO",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "IBM",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "CRM",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "NOW",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "INTU",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "HON",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "BRKRP",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "INFY",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "LVS",
+  "day1_date": "2026-04-24"
+ },
+ {
+  "symbol": "HCA",
+  "day1_date": "2026-04-27"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-04-28"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "ORCL",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "SPOT",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-04-29"
+ },
+ {
+  "symbol": "BKNG",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "GSK",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "HUM",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "GEHC",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "SOFI",
+  "day1_date": "2026-04-30"
+ },
+ {
+  "symbol": "META",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "PH",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "ITW",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "F",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "WTW",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "HUBB",
+  "day1_date": "2026-05-01"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-05-04"
+ },
+ {
+  "symbol": "RBLX",
+  "day1_date": "2026-05-04"
+ },
+ {
+  "symbol": "SNY",
+  "day1_date": "2026-05-05"
+ },
+ {
+  "symbol": "SHOP",
+  "day1_date": "2026-05-06"
+ },
+ {
+  "symbol": "ETN",
+  "day1_date": "2026-05-06"
+ },
+ {
+  "symbol": "PYPL",
+  "day1_date": "2026-05-06"
+ },
+ {
+  "symbol": "FISV",
+  "day1_date": "2026-05-06"
+ },
+ {
+  "symbol": "ANET",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "EQNR",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "OXY",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "COR",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "DVN",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "MDLN",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "ALC",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "CPNG",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "DOW",
+  "day1_date": "2026-05-07"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "LNG",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "ZTS",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "TS",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "TPR",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "USFD",
+  "day1_date": "2026-05-08"
+ },
+ {
+  "symbol": "NET",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "MELI",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "UI",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "GMAB",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "MTD",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "EXPE",
+  "day1_date": "2026-05-11"
+ },
+ {
+  "symbol": "VOD",
+  "day1_date": "2026-05-13"
+ },
+ {
+  "symbol": "PHG",
+  "day1_date": "2026-05-14"
+ },
+ {
+  "symbol": "MFC",
+  "day1_date": "2026-05-15"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "BHP",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "RIO",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "NGG",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "NU",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-05-18"
+ },
+ {
+  "symbol": "REGN",
+  "day1_date": "2026-05-19"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-05-20"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-05-20"
+ },
+ {
+  "symbol": "ADI",
+  "day1_date": "2026-05-21"
+ },
+ {
+  "symbol": "TGT",
+  "day1_date": "2026-05-21"
+ },
+ {
+  "symbol": "INTU",
+  "day1_date": "2026-05-22"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-05-22"
+ },
+ {
+  "symbol": "AZO",
+  "day1_date": "2026-05-27"
+ },
+ {
+  "symbol": "PDD",
+  "day1_date": "2026-05-28"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-05-28"
+ },
+ {
+  "symbol": "ZS",
+  "day1_date": "2026-05-28"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-05-28"
+ },
+ {
+  "symbol": "P",
+  "day1_date": "2026-05-29"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2026-05-29"
+ },
+ {
+  "symbol": "ADSK",
+  "day1_date": "2026-06-01"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-06-01"
+ },
+ {
+  "symbol": "QCOM",
+  "day1_date": "2026-06-02"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-06-02"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-06-02"
+ },
+ {
+  "symbol": "COIN",
+  "day1_date": "2026-06-02"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-06-02"
+ },
+ {
+  "symbol": "SNOW",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "INTU",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "NU",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "OKTA",
+  "day1_date": "2026-06-03"
+ },
+ {
+  "symbol": "KKR",
+  "day1_date": "2026-06-04"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-06-04"
+ },
+ {
+  "symbol": "ARES",
+  "day1_date": "2026-06-04"
+ },
+ {
+  "symbol": "AVGO",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "CRWD",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "ANET",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "NOK",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "PUK",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-06-05"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "BRKRP",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "NOK",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-06-08"
+ },
+ {
+  "symbol": "KB",
+  "day1_date": "2026-06-09"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-06-11"
+ },
+ {
+  "symbol": "ODFL",
+  "day1_date": "2026-06-11"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-06-11"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2026-06-11"
+ },
+ {
+  "symbol": "ORCL",
+  "day1_date": "2026-06-12"
+ },
+ {
+  "symbol": "ADBE",
+  "day1_date": "2026-06-15"
+ },
+ {
+  "symbol": "COP",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "EQNR",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "VLO",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "OXY",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "DVN",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "WDS",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "FOXA",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "FISV",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "FOX",
+  "day1_date": "2026-06-16"
+ },
+ {
+  "symbol": "ACN",
+  "day1_date": "2026-06-22"
+ },
+ {
+  "symbol": "INFY",
+  "day1_date": "2026-06-22"
+ },
+ {
+  "symbol": "CTSH",
+  "day1_date": "2026-06-22"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-06-23"
+ },
+ {
+  "symbol": "RBLX",
+  "day1_date": "2026-06-23"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-06-23"
+ },
+ {
+  "symbol": "TSM",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ASML",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "TXN",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ANET",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "GEV",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "QCOM",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "SCCO",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "VRT",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "RCL",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "MPWR",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "NOK",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "FIX",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "P",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "MCHP",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "CCL",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "SUNB",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ON",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "Q",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "NVT",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-06-24"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-06-25"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-06-25"
+ },
+ {
+  "symbol": "CBRS",
+  "day1_date": "2026-06-25"
+ },
+ {
+  "symbol": "TCOM",
+  "day1_date": "2026-06-26"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "MPWR",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "ON",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-06-29"
+ },
+ {
+  "symbol": "HON",
+  "day1_date": "2026-06-30"
+ },
+ {
+  "symbol": "MLM",
+  "day1_date": "2026-06-30"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-07-01"
+ },
+ {
+  "symbol": "CBRS",
+  "day1_date": "2026-07-01"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-07-02"
+ },
+ {
+  "symbol": "RBLX",
+  "day1_date": "2026-07-06"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-07-07"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "MPWR",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-07-08"
+ },
+ {
+  "symbol": "AZN",
+  "day1_date": "2026-07-10"
+ },
+ {
+  "symbol": "IBM",
+  "day1_date": "2026-07-10"
+ },
+ {
+  "symbol": "NOW",
+  "day1_date": "2026-07-10"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-07-14"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-07-14"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-07-14"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-07-14"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-07-14"
+ },
+ {
+  "symbol": "IBM",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "CRM",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "ACN",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "NOW",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "HCA",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "INTU",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "INFY",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "ERIC",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "CTSH",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "LH",
+  "day1_date": "2026-07-15"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-07-16"
+ },
+ {
+  "symbol": "PGR",
+  "day1_date": "2026-07-16"
+ },
+ {
+  "symbol": "ELV",
+  "day1_date": "2026-07-16"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-07-17"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-07-17"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-07-17"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-07-17"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-07-17"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "NFLX",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "ISRG",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "CDNS",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "VRT",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "FIX",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-07-20"
+ },
+ {
+  "symbol": "HDB",
+  "day1_date": "2026-07-21"
+ },
+ {
+  "symbol": "DHR",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "ADBE",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "NOC",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "TEVA",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "MSCI",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "HAL",
+  "day1_date": "2026-07-22"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-07-23"
+ },
+ {
+  "symbol": "GEV",
+  "day1_date": "2026-07-23"
+ },
+ {
+  "symbol": "RDDT",
+  "day1_date": "2026-07-23"
+ },
+ {
+  "symbol": "GOOGL",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "GOOG",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "TSLA",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "TXN",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "TMUS",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "DOV",
+  "day1_date": "2026-07-24"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "VRT",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "BCS",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "FLEX",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "CNC",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-07-29"
+ },
+ {
+  "symbol": "PG",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "VRT",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "FLEX",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "SOFI",
+  "day1_date": "2026-07-30"
+ },
+ {
+  "symbol": "META",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "QCOM",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "MO",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "SNY",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "CVNA",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "TEAM",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "WDAY",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "LHX",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "ALNY",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "TW",
+  "day1_date": "2026-07-31"
+ },
+ {
+  "symbol": "AAPL",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "LIN",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "NVO",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "SYK",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "COIN",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "BTSGU",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "RBLX",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "IR",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "RDDT",
+  "day1_date": "2026-08-03"
+ },
+ {
+  "symbol": "AZN",
+  "day1_date": "2026-08-04"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-08-04"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-08-04"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-08-04"
+ },
+ {
+  "symbol": "CMI",
+  "day1_date": "2026-08-05"
+ },
+ {
+  "symbol": "BRKRP",
+  "day1_date": "2026-08-05"
+ },
+ {
+  "symbol": "GWW",
+  "day1_date": "2026-08-05"
+ },
+ {
+  "symbol": "ROK",
+  "day1_date": "2026-08-05"
+ },
+ {
+  "symbol": "SPCX",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "CVS",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "MDLN",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "PUK",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-08-06"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "ACN",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "DDOG",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "APP",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "MELI",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "HONA",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "FISV",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "SYM",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "STE",
+  "day1_date": "2026-08-07"
+ },
+ {
+  "symbol": "RMD",
+  "day1_date": "2026-08-10"
+ },
+ {
+  "symbol": "AMRZ",
+  "day1_date": "2026-08-10"
+ },
+ {
+  "symbol": "B",
+  "day1_date": "2026-08-11"
+ },
+ {
+  "symbol": "VRSK",
+  "day1_date": "2026-08-11"
+ },
+ {
+  "symbol": "ESLT",
+  "day1_date": "2026-08-12"
+ },
+ {
+  "symbol": "VG",
+  "day1_date": "2026-08-12"
+ },
+ {
+  "symbol": "BSP",
+  "day1_date": "2026-08-13"
+ },
+ {
+  "symbol": "CSCO",
+  "day1_date": "2026-08-14"
+ },
+ {
+  "symbol": "CBRS",
+  "day1_date": "2026-08-14"
+ },
+ {
+  "symbol": "TPR",
+  "day1_date": "2026-08-14"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-08-17"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "BIDU",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-08-19"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-08-20"
+ },
+ {
+  "symbol": "WMT",
+  "day1_date": "2026-08-21"
+ },
+ {
+  "symbol": "MRNA",
+  "day1_date": "2026-08-21"
+ },
+ {
+  "symbol": "NTES",
+  "day1_date": "2026-08-21"
+ },
+ {
+  "symbol": "MT",
+  "day1_date": "2026-08-21"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-08-25"
+ },
+ {
+  "symbol": "INTU",
+  "day1_date": "2026-08-27"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-08-27"
+ },
+ {
+  "symbol": "ZM",
+  "day1_date": "2026-08-27"
+ },
+ {
+  "symbol": "HPQ",
+  "day1_date": "2026-08-28"
+ },
+ {
+  "symbol": "DLTR",
+  "day1_date": "2026-08-28"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-08-31"
+ },
+ {
+  "symbol": "PYPL",
+  "day1_date": "2026-08-31"
+ },
+ {
+  "symbol": "ALNY",
+  "day1_date": "2026-08-31"
+ },
+ {
+  "symbol": "RBRK",
+  "day1_date": "2026-08-31"
+ },
+ {
+  "symbol": "BNTX",
+  "day1_date": "2026-08-31"
+ },
+ {
+  "symbol": "HWM",
+  "day1_date": "2026-09-01"
+ },
+ {
+  "symbol": "SRE",
+  "day1_date": "2026-09-01"
+ },
+ {
+  "symbol": "BTSGU",
+  "day1_date": "2026-09-01"
+ },
+ {
+  "symbol": "PCG",
+  "day1_date": "2026-09-01"
+ },
+ {
+  "symbol": "EIX",
+  "day1_date": "2026-09-01"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-09-03"
+ },
+ {
+  "symbol": "MDB",
+  "day1_date": "2026-09-03"
+ },
+ {
+  "symbol": "HPE",
+  "day1_date": "2026-09-04"
+ },
+ {
+  "symbol": "NTAP",
+  "day1_date": "2026-09-04"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-09-08"
+ },
+ {
+  "symbol": "ZS",
+  "day1_date": "2026-09-08"
+ },
+ {
+  "symbol": "NVS",
+  "day1_date": "2026-09-09"
+ },
+ {
+  "symbol": "AMGN",
+  "day1_date": "2026-09-09"
+ },
+ {
+  "symbol": "HWM",
+  "day1_date": "2026-09-09"
+ },
+ {
+  "symbol": "RPRX",
+  "day1_date": "2026-09-09"
+ },
+ {
+  "symbol": "BIDU",
+  "day1_date": "2026-09-09"
+ },
+ {
+  "symbol": "CASY",
+  "day1_date": "2026-09-10"
+ },
+ {
+  "symbol": "SCCO",
+  "day1_date": "2026-09-11"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-09-11"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-09-11"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-09-11"
+ },
+ {
+  "symbol": "TECK",
+  "day1_date": "2026-09-11"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ASML",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ORCL",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ARM",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "GEV",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "QCOM",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ETN",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "GLW",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "FCX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "VRT",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "PWR",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "HPE",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "CIEN",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "FIX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "CLS",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "FLEX",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "EME",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "CBRS",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "GFS",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "Q",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "SMCI",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "NVT",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-09-15"
+ },
+ {
+  "symbol": "FANG",
+  "day1_date": "2026-09-17"
+ },
+ {
+  "symbol": "NFLX",
+  "day1_date": "2026-09-21"
+ },
+ {
+  "symbol": "NVO",
+  "day1_date": "2026-09-22"
+ },
+ {
+  "symbol": "LH",
+  "day1_date": "2026-09-23"
+ },
+ {
+  "symbol": "DGX",
+  "day1_date": "2026-09-23"
+ },
+ {
+  "symbol": "ORCL",
+  "day1_date": "2026-09-25"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-09-25"
+ },
+ {
+  "symbol": "KGC",
+  "day1_date": "2026-09-25"
+ },
+ {
+  "symbol": "AEM",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "NU",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "AU",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "RBLX",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "GFI",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "MDB",
+  "day1_date": "2026-09-29"
+ },
+ {
+  "symbol": "MRNA",
+  "day1_date": "2026-10-01"
+ },
+ {
+  "symbol": "CBRS",
+  "day1_date": "2026-10-01"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-10-05"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-10-05"
+ },
+ {
+  "symbol": "NKE",
+  "day1_date": "2026-10-05"
+ },
+ {
+  "symbol": "UMC",
+  "day1_date": "2026-10-06"
+ },
+ {
+  "symbol": "DB",
+  "day1_date": "2026-10-08"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-10-08"
+ },
+ {
+  "symbol": "ARGX",
+  "day1_date": "2026-10-09"
+ },
+ {
+  "symbol": "VZ",
+  "day1_date": "2026-10-12"
+ },
+ {
+  "symbol": "TMUS",
+  "day1_date": "2026-10-12"
+ },
+ {
+  "symbol": "T",
+  "day1_date": "2026-10-12"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-10-14"
+ },
+ {
+  "symbol": "MU",
+  "day1_date": "2026-10-14"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-10-14"
+ },
+ {
+  "symbol": "STX",
+  "day1_date": "2026-10-14"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-10-14"
+ },
+ {
+  "symbol": "BAC",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "PGR",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "HPE",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "FAST",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "STT",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-10-15"
+ },
+ {
+  "symbol": "SKHY",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "SNDK",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "WDC",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "HPE",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "NBIS",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "STM",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "RKLB",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "NVT",
+  "day1_date": "2026-10-16"
+ },
+ {
+  "symbol": "CRWV",
+  "day1_date": "2026-10-19"
+ },
+ {
+  "symbol": "GM",
+  "day1_date": "2026-10-21"
+ },
+ {
+  "symbol": "STLD",
+  "day1_date": "2026-10-21"
+ },
+ {
+  "symbol": "PM",
+  "day1_date": "2026-10-22"
+ },
+ {
+  "symbol": "NFLX",
+  "day1_date": "2026-10-22"
+ },
+ {
+  "symbol": "ISRG",
+  "day1_date": "2026-10-22"
+ },
+ {
+  "symbol": "T",
+  "day1_date": "2026-10-22"
+ },
+ {
+  "symbol": "AMD",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "INTC",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "AMAT",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "LRCX",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "DELL",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "MRVL",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "KLAC",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "ASX",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "LITE",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "NTES",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "MSTR",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "ALAB",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "COHR",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "DGX",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "ENTG",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "ATI",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "TSEM",
+  "day1_date": "2026-10-23"
+ },
+ {
+  "symbol": "TMUS",
+  "day1_date": "2026-10-26"
+ },
+ {
+  "symbol": "BE",
+  "day1_date": "2026-10-26"
+ },
+ {
+  "symbol": "FIX",
+  "day1_date": "2026-10-26"
+ },
+ {
+  "symbol": "CRDO",
+  "day1_date": "2026-10-26"
+ },
+ {
+  "symbol": "PBR",
+  "day1_date": "2026-10-27"
+ },
+ {
+  "symbol": "MRNA",
+  "day1_date": "2026-10-27"
+ },
+ {
+  "symbol": "MELI",
+  "day1_date": "2026-10-27"
+ },
+ {
+  "symbol": "NU",
+  "day1_date": "2026-10-27"
+ },
+ {
+  "symbol": "EQT",
+  "day1_date": "2026-10-27"
+ },
+ {
+  "symbol": "HSBC",
+  "day1_date": "2026-10-28"
+ },
+ {
+  "symbol": "SHW",
+  "day1_date": "2026-10-28"
+ },
+ {
+  "symbol": "HUBB",
+  "day1_date": "2026-10-28"
+ },
+ {
+  "symbol": "GSK",
+  "day1_date": "2026-10-29"
+ },
+ {
+  "symbol": "HOOD",
+  "day1_date": "2026-10-29"
+ },
+ {
+  "symbol": "NXPI",
+  "day1_date": "2026-10-29"
+ },
+ {
+  "symbol": "BSX",
+  "day1_date": "2026-10-29"
+ },
+ {
+  "symbol": "TER",
+  "day1_date": "2026-10-29"
+ }
+]
