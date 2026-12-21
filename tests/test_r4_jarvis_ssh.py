@@ -119,7 +119,8 @@ def test_reason_ids_cannot_escape_or_be_malformed(tmp_path, bad_id):
 
 @pytest.mark.parametrize("payload", [b"{not json", b"\xff\xfe", b"", json.dumps([]).encode(),
                                      json.dumps([GOOD] * 21).encode(), json.dumps("x").encode(),
-                                     b" " * 65537])
+                                     b" " * 65537],
+                         ids=["bad-json", "bad-utf8", "empty", "empty-list", "21-items", "string", "too-big"])
 def test_bad_reason_payloads_are_invalid(tmp_path, payload):
     code, out = run(tmp_path, "write", "reason", payload)
     assert (code, out["status"]) == (2, "invalid") and files(tmp_path) == []
