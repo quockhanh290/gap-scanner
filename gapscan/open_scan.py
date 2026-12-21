@@ -20,6 +20,11 @@ from .yahoo import spy_traded_today
 ET = ZoneInfo("America/New_York")
 
 
+def _valid_last(value: object) -> bool:
+    return (isinstance(value, (int, float)) and not isinstance(value, bool)
+            and math.isfinite(value) and value > 0)
+
+
 def evaluate_open(
     ticks: dict[str, dict], universe: list[str], now_et: dt.datetime,
     min_price: float = 10.0, down: float = -3.0, up: float = 3.0,
@@ -52,9 +57,12 @@ def evaluate_open(
     hits, up_hits = [], []
     for symbol, tick in fresh.items():
         previous, open_ = tick["prev_close"], tick["open"]
+        last = tick.get("last")
         gap_pct = (open_ / previous - 1) * 100
+        gap_filled_pct = ((last - open_) / (previous - open_) * 100
+                          if _valid_last(last) and open_ != previous else None)
         item = {"symbol": symbol, "open": open_, "prev_close": previous,
-                "last": tick.get("last"), "gap_pct": gap_pct}
+                "last": last, "gap_pct": gap_pct, "gap_filled_pct": gap_filled_pct}
         if previous >= min_price and gap_pct <= down:
             hits.append(item)
         if previous >= min_price and gap_pct >= up:
@@ -76,7 +84,13 @@ def _write_report(home: Path, result: dict) -> None:
              f"Status: {result['status']}",
              f"Coverage: {result['fresh']}/{result['universe_n']} ({result['coverage']:.1%})", "",
              "## Gap-down hits", ""]
-    lines.extend(f"- {item['symbol']}: {item['gap_pct']:.2f}%" for item in result["hits"])
+    lines.extend(
+        f"- {item['symbol']}: {item['gap_pct']:.2f}% | fill "
+        f"{item['gap_filled_pct']:.0f}%"
+        if item["gap_filled_pct"] is not None
+        else f"- {item['symbol']}: {item['gap_pct']:.2f}% | fill n/a"
+        for item in result["hits"]
+    )
     if not result["hits"]:
         lines.append("- None")
     lines.extend(["", "## Gap-up hits", ""])
@@ -165,7 +179,16 @@ def run_open_scan(
                 order = suggest_order(hit["open"], hit["prev_close"], result["date"],
                                       getattr(cfg, "account_usd", 40000.0),
                                       getattr(cfg, "alloc", 0.15), getattr(cfg, "stop_frac", 0.10))
-                lines.append(f"{hit['symbol']} real gap {hit['gap_pct']:.2f}%: {render_order(order)}")
+                last = f"{hit['last']:.2f}" if _valid_last(hit["last"]) else "n/a"
+                fill = (f"{hit['gap_filled_pct']:.0f}%"
+                        if hit["gap_filled_pct"] is not None else "n/a")
+                lines.append(
+                    f"{hit['symbol']} real gap {hit['gap_pct']:.2f}% | last {last} | "
+                    f"fill {fill} (info): {render_order(order)}")
+            if lines:
+                lines.append(
+                    "fill = reference only, not a signal "
+                    "(EXP-25: no edge at 30/40% retrace)")
             body = ("\n".join(lines) if lines else "No opening gap-downs")
             send(cfg, "confirm", "Opening entries to confirm", body, now_et, payload=result)
         elif result["status"] == "incomplete":
