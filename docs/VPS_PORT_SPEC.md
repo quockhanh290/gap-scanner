@@ -275,3 +275,16 @@ Every timestamp handled in ET via zoneinfo; IBKR news times are naive UTC.
 - `yahoo.pm_dollar_volume(symbol, today)`: Yahoo chart 1m includePrePost=true range=1d, sum of close*volume for
   bars 04:00–09:29 ET of today; None on failure. Default for yahoo_pm_dollar_volume.
 - Default yahoo_daily(symbol) = fetch_bars(symbol, today-120 days, yesterday, cfg.home) bars (errors -> []).
+
+### Round 3b (2026-12-21) — day-5 exit reminder in the 09:00 message
+- `paper_open.exits_due(book, today) -> list`: entries whose `calendar.nth_session_after(entry["date"], 5) == today`,
+  each {"id","symbol","date","entry","picked","B_status": entry["B"]["status"]}, sorted picked first, then symbol.
+  book may be {"entries":[...]} or a list. Empty book -> [].
+- `premarket.render(watchlist, mode)`: when watchlist.get("exits_today") is non-empty, right after the first line
+  print a line containing "EXIT TODAY" and then one line per exit containing the symbol, the entry date, the entry
+  price with two decimals, the word "PICKED" when picked, and "bracket already closed" when B_status == "closed".
+  This section is printed even when there are no gap-down items (the "no gap-downs" line still follows).
+- `run_premarket` mode "0900" only: after the session-day check and before connecting, load
+  reports/paper_open_book.json (missing -> []) and set watchlist["exits_today"] = exits_due(book, today).
+  If the run later fails (status "error"), the error notification body must still contain the EXIT TODAY lines.
+  Mode "0925" does not repeat the reminder.
