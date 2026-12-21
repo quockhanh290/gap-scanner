@@ -322,3 +322,6 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
   - (a) SL −10%: train **+0,56%** · test **+0,36%** (median +1,47 / +2,03; thắng 56%; tệ nhất −12,8 / −21,1% do mở cửa xuyên mức). Thấp hơn giữ 5 phiên không stop (+1,49 / +1,38) về trung bình, nhưng median cao hơn và đuôi lỗ ngắn hơn. ~47% lệnh hết 5 phiên không chạm mức nào; SL chạm 16% (train) / 25% (test). Trung bình theo ngày ≈ 0.
   - (b) Mua giới hạn −10%: chỉ khớp **12/427 và 17/578 (~3%)** — quá hiếm để kết luận (TB +3,8 / +8,0% trên 29 lệnh là giai thoại; khớp đúng tại đáy nến còn lạc quan vì lệnh chạm giá chưa chắc khớp).
 - **Bổ sung (2026-12-21, đăng ký trước khi tính, lần quét mức stop thứ 3 trên cùng dữ liệu — rủi ro chọn-theo-may tăng):** lặp (a) và (b) với 5% thay cho 10%.
+- **Kết quả 5%** (`reports/exp29_open_minus5.json`, script = exp29_open_minus10.py với 0,95):
+  - (a) SL −5%: train +0,53% · test **+0,005%** (median −0,31 / **−4,35**; thắng 49,6 / 43,8%). SL bị chạm 41% / 50% lệnh, phần lớn ngay ngày vào. Tệ hơn cả −10% lẫn không stop — stop càng gần càng bị quét trước cú hồi.
+  - (b) Mua giới hạn −5%: khớp 80/427 (19%) · 118/578 (20%). TB +1,10% / +3,47% (median +1,98 / +0,43; thắng 60 / 52%; tệ nhất −18 / −25%). Train thấp hơn mua tất cả ở giá mở (+1,49), test cao hơn (+1,38) nhưng trung bình theo ngày chỉ +0,03 → dồn vào vài ngày. Không nhất quán.
