@@ -8,10 +8,11 @@ from zoneinfo import ZoneInfo
 from .config import load_config
 from .g0b import rebuild_book
 from .notify import send
+from .paper_open import settle_from_disk
 from .sessions import sessions_from_bars
 from .universe import load_universe
 from .x2g1 import screen_session
-from .yahoo import fetch_bars
+from .yahoo import fetch_bars, minute_bars
 
 ET = ZoneInfo("America/New_York")
 
@@ -92,10 +93,17 @@ def _run_close(cfg, now_et: dt.datetime) -> dict:
     reports.mkdir(parents=True, exist_ok=True)
     (reports / f"g0b_book_{today}.json").write_text(
         json.dumps(book, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    paper_book = settle_from_disk(
+        cfg.home, today,
+        lambda symbol, date: minute_bars(symbol, date),
+        lambda symbol: bars_by_sym.get(symbol, []),
+    )
     result = {"status": "ok", "date": today, "coverage": coverage, "covered": covered,
               "universe_n": len(universe), "fetch_errors": errors, "x2g1": screen,
               "g0b": {"open": len(book["open"]), "closed": len(book["closed"]),
-                       "reconciliation": book["reconciliation"]}}
+                       "reconciliation": book["reconciliation"]},
+              "paper_open_entries": len(paper_book.get("entries", []) if isinstance(paper_book, dict)
+                                        else paper_book)}
     _write_close_reports(Path(cfg.home), result)
     (reports / ".gapscan_last_close").write_text(today + "\n", encoding="utf-8")
     send(cfg, "info", "Close scan complete",

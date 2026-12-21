@@ -15,6 +15,99 @@ LOG = logging.getLogger(__name__)
 _last_request_at = 0.0
 
 
+def _raw(value):
+    return value.get("raw") if isinstance(value, dict) else value
+
+
+def pm_dollar_volume(symbol: str, today: str | dt.date, http=requests) -> float | None:
+    """Sum pre-market one-minute dollar volume for an ET date."""
+    try:
+        day = dt.date.fromisoformat(today) if isinstance(today, str) else today
+        url = f"https://query2.finance.yahoo.com/v8/finance/chart/{quote(symbol.replace('.', '-'))}"
+        response = http.get(url, params={"range": "1d", "interval": "1m", "includePrePost": "true"},
+                            headers={"User-Agent": "gap-scanner/1.0"}, timeout=20)
+        response.raise_for_status()
+        result = ((response.json().get("chart") or {}).get("result") or [None])[0]
+        timestamps = result.get("timestamp") if isinstance(result, dict) else None
+        data = (((result.get("indicators") or {}).get("quote") or [{}])[0]) if result else {}
+        if not timestamps:
+            return None
+        closes, volumes = data.get("close") or [], data.get("volume") or []
+        total = 0.0
+        for index, stamp in enumerate(timestamps):
+            when = dt.datetime.fromtimestamp(stamp, ET)
+            if when.date() == day and dt.time(4) <= when.time() <= dt.time(9, 29):
+                close, volume = closes[index], volumes[index]
+                if close is not None and volume is not None:
+                    total += close * volume
+        return total
+    except Exception:
+        return None
+
+
+def consensus(symbol: str, http=requests) -> dict | None:
+    """Return Yahoo analyst consensus, or None when its unofficial API changes."""
+    try:
+        session = http.Session() if hasattr(http, "Session") else http
+        headers = {"User-Agent": "Mozilla/5.0 gap-scanner/1.0"}
+        cookie_response = session.get("https://fc.yahoo.com", headers=headers, timeout=10)
+        cookie_response.raise_for_status()
+        crumb_response = session.get("https://query1.finance.yahoo.com/v1/test/getcrumb",
+                                     headers=headers, timeout=10)
+        crumb_response.raise_for_status()
+        crumb = crumb_response.text.strip()
+        if not crumb:
+            return None
+        url = f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{quote(symbol.replace('.', '-'))}"
+        response = session.get(url, params={"modules": "recommendationTrend,financialData", "crumb": crumb},
+                               headers=headers, timeout=15)
+        response.raise_for_status()
+        result = (((response.json().get("quoteSummary") or {}).get("result") or [None])[0])
+        if not isinstance(result, dict):
+            return None
+        financial = result.get("financialData") or {}
+        trends = (result.get("recommendationTrend") or {}).get("trend") or []
+        by_period = {row.get("period"): {key: row.get(key) for key in
+                     ("strongBuy", "buy", "hold", "sell", "strongSell")} for row in trends}
+        return {"key": _raw(financial.get("recommendationKey")),
+                "mean": _raw(financial.get("recommendationMean")),
+                "n": _raw(financial.get("numberOfAnalystOpinions")),
+                "target_mean": _raw(financial.get("targetMeanPrice")),
+                "now": by_period.get("0m", {}), "prev": by_period.get("-1m", {})}
+    except Exception:
+        return None
+
+
+def minute_bars(symbol: str, date: str, http=requests) -> list[dict] | None:
+    """Fetch regular-session one-minute Yahoo bars for paper settlement."""
+    try:
+        day = dt.date.fromisoformat(date)
+        url = f"https://query2.finance.yahoo.com/v8/finance/chart/{quote(symbol.replace('.', '-'))}"
+        response = http.get(url, params={"period1": _epoch(day), "period2": _epoch(day + dt.timedelta(days=1)),
+                                         "interval": "1m", "includePrePost": "false"},
+                            headers={"User-Agent": "gap-scanner/1.0"}, timeout=30)
+        response.raise_for_status()
+        result = ((response.json().get("chart") or {}).get("result") or [None])[0]
+        if not result:
+            return None
+        timestamps = result.get("timestamp") or []
+        data = (((result.get("indicators") or {}).get("quote") or [{}])[0])
+        bars = []
+        for index, stamp in enumerate(timestamps):
+            when = dt.datetime.fromtimestamp(stamp, ET)
+            if when.date() != day or not (dt.time(9, 30) <= when.time() <= dt.time(15, 59)):
+                continue
+            try:
+                high, low, close = (data[key][index] for key in ("high", "low", "close"))
+            except (KeyError, IndexError):
+                continue
+            if None not in (high, low, close):
+                bars.append({"time": when, "high": high, "low": low, "close": close})
+        return bars or None
+    except Exception:
+        return None
+
+
 def spy_traded_today(now_et: dt.datetime, http=requests) -> bool | None:
     """Confirm the current US trading session from Yahoo's SPY minute chart."""
     try:

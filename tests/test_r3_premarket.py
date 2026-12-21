@@ -85,7 +85,7 @@ def test_enrich_with_short_history_and_a_wide_spread():
     cons = {"key": "hold", "mean": 2.5, "n": 24, "target_mean": 64.1, "now": {}, "prev": {}}
     e = premarket.enrich(item, ext, _bars(20), None, "2026-12-21", consensus=cons)
     assert e["dist_high60_pct"] is None
-    assert e["flags"] == ["WIDE_SPREAD"]
+    assert e["flags"] == ["HIGH_PREV_VOLUME", "WIDE_SPREAD"]
     assert e["consensus"] == cons
 
 

@@ -12,6 +12,8 @@ from ib_async import IB, Stock
 
 from .config import load_config
 from .notify import send
+from .orders import render_order, suggest_order
+from .paper_open import record_entries
 from .universe import load_universe
 from .yahoo import spy_traded_today
 
@@ -100,8 +102,8 @@ def run_open_scan(
     ib_factory=IB, session_check=spy_traded_today, sleep=time.sleep,
 ) -> dict:
     now_et = (now_et or dt.datetime.now(ET)).astimezone(ET)
-    if not force and not (dt.time(9, 36) <= now_et.time() <= dt.time(9, 55)):
-        raise RuntimeError("Open scan is allowed only from 09:36 through 09:55 ET (use --force to override)")
+    if not force and not (dt.time(9, 31) <= now_et.time() <= dt.time(9, 55)):
+        raise RuntimeError("Open scan is allowed only from 09:31 through 09:55 ET (use --force to override)")
     try:
         is_session = session_check(now_et)
     except Exception as exc:
@@ -153,10 +155,17 @@ def run_open_scan(
         result = evaluate_open(ticks, universe, now_et)
         _write_report(Path(cfg.home), result)
         if result["status"] == "ok":
+            record_entries(Path(cfg.home), result)
             (Path(cfg.home) / "reports" / ".gapscan_last_open").write_text(
                 result["date"] + "\n", encoding="utf-8")
-            send(cfg, "info", "Opening gap scan complete",
-                 f"{len(result['hits'])} gap-down hits; coverage {result['coverage']:.1%}", now_et)
+            lines = []
+            for hit in result["hits"]:
+                order = suggest_order(hit["open"], hit["prev_close"], result["date"],
+                                      getattr(cfg, "account_usd", 40000.0),
+                                      getattr(cfg, "alloc", 0.15), getattr(cfg, "stop_frac", 0.10))
+                lines.append(f"{hit['symbol']} real gap {hit['gap_pct']:.2f}%: {render_order(order)}")
+            body = ("\n".join(lines) if lines else "No opening gap-downs")
+            send(cfg, "confirm", "Opening entries to confirm", body, now_et, payload=result)
         elif result["status"] == "incomplete":
             send(cfg, "error", "Open scan incomplete", f"coverage {result['coverage']:.1%}", now_et)
         return result

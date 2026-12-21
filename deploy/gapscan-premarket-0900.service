@@ -1,0 +1,9 @@
+[Unit]
+Description=Gap scanner 09:00 pre-market watchlist
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/raits/gap-scanner
+Environment=GAPSCAN_HOME=/home/raits/gap-scanner
+ExecStart=/home/raits/gap-scanner/.venv/bin/python -m gapscan.premarket_run 0900

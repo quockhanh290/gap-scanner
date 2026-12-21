@@ -14,6 +14,11 @@ class Config:
     home: Path = Path(__file__).resolve().parents[1]
     jarvis_url: str | None = None
     jarvis_token: str | None = None
+    account_usd: float = 40000.0
+    alloc: float = 0.15
+    stop_frac: float = 0.10
+    more_news_client_id: int = 558
+    sec_contact: str | None = None
 
 
 def _dotenv(path: Path) -> dict[str, str]:
@@ -50,5 +55,9 @@ def load_config(env: Mapping[str, str] = os.environ) -> Config:
         home=configured_home,
         jarvis_url=values.get("JARVIS_URL") or None,
         jarvis_token=values.get("JARVIS_TOKEN") or None,
+        account_usd=float(values.get("ACCOUNT_USD", "40000.0")),
+        alloc=float(values.get("ALLOC", "0.15")),
+        stop_frac=float(values.get("STOP_FRAC", "0.10")),
+        more_news_client_id=int(values.get("MORE_NEWS_CLIENT_ID", "558")),
+        sec_contact=values.get("SEC_CONTACT") or None,
     )
-

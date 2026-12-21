@@ -13,6 +13,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 mkdir -p "$HOME/.config/systemd/user"
 cp deploy/gapscan-open.service deploy/gapscan-open.timer \
-   deploy/gapscan-close.service deploy/gapscan-close.timer "$HOME/.config/systemd/user/"
+   deploy/gapscan-close.service deploy/gapscan-close.timer \
+   deploy/gapscan-premarket-0900.service deploy/gapscan-premarket-0900.timer \
+   deploy/gapscan-premarket-0925.service deploy/gapscan-premarket-0925.timer \
+   "$HOME/.config/systemd/user/"
 systemctl --user daemon-reload
-systemctl --user enable --now gapscan-open.timer gapscan-close.timer
+systemctl --user enable --now gapscan-premarket-0900.timer gapscan-premarket-0925.timer \
+    gapscan-open.timer gapscan-close.timer

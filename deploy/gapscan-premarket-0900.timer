@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the 09:00 ET pre-market watchlist
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:00:00 America/New_York
+Persistent=false
+Unit=gapscan-premarket-0900.service
+
+[Install]
+WantedBy=timers.target
