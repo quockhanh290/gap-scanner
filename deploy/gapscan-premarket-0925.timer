@@ -2,7 +2,7 @@
 Description=Run the 09:25 ET pre-market watchlist
 
 [Timer]
-OnCalendar=Mon..Fri *-*-* 09:25:00 America/New_York
+OnCalendar=Mon..Fri *-*-* 09:21:00 America/New_York
 Persistent=false
 Unit=gapscan-premarket-0925.service
 

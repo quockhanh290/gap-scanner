@@ -71,7 +71,13 @@ class FakeIB:
         return [_T(c, *table[c.symbol]) for c in cs if c.symbol in table]
 
     def reqMktData(self, *a):
-        return _Stream()
+        self.stream = _Stream()
+        return self.stream
+
+    def sleep(self, seconds):
+        # ib_async delivers streamed ticks only while its own loop runs
+        if getattr(self, "stream", None) is not None:
+            self.stream.high52week, self.stream.low52week = 120.0, 60.0
 
     def cancelMktData(self, *a):
         pass
@@ -105,3 +111,13 @@ def test_the_0925_run_stops_enriching_at_0928_and_says_what_it_skipped(tmp_path)
     from gapscan import premarket
     text = premarket.render(res, "0925")
     assert "not checked (time)" in text and "AAA" in text and "EEE" in text
+
+
+def test_without_an_injected_sleep_the_scan_waits_with_ib_sleep_so_streamed_ranges_arrive(tmp_path):
+    (tmp_path / "universe_2025_2026.txt").write_text(
+        "\n".join(["AAA"] + [f"F{i:03d}" for i in range(100)]) + "\n", encoding="utf-8")
+    res = premarket_run.run_premarket(Cfg(tmp_path), "0900", now_et=NOW, ib_factory=FakeIB,
+                                      yahoo_daily=lambda s: [], yahoo_pm_dollar_volume=lambda s, d: None,
+                                      consensus_fn=lambda s: None)
+    assert res["status"] == "ok", res
+    assert res["items"][0]["range"]["high52"] == 120.0 and res["items"][0]["range"]["low52"] == 60.0

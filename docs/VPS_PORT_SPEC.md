@@ -300,3 +300,12 @@ Every timestamp handled in ET via zoneinfo; IBKR news times are naive UTC.
   clock() >= 09:28:00 ET of today it stops enriching. Items not enriched are dropped from "items" and listed in
   watchlist["skipped_for_time"] (symbols, gap order). The run still writes and sends (status "ok"), and render
   prints a line containing "not checked (time)" followed by those symbols. The connection is closed before 09:29.
+
+### Round 3d (2026-12-21, second real dry run as user gapscan, 06:26 ET)
+- yahoo.consensus: fc.yahoo.com answers HTTP 404 while setting the cookie (measured from raits-vps); its status
+  must be ignored. Only the crumb and quoteSummary responses are checked.
+- run_premarket: every wait for streamed IBKR data must let ib_async process ticks. Default `sleep=None` means
+  `ib.sleep` of the connected IB object (time.sleep blocks the event loop: measured, tick 165 fields stayed None
+  in the run but were filled after 3 s with ib.sleep). An injected sleep is still used when given.
+- Snapshots measured at 13.0 s per 50 symbols (156 s for the universe): the 09:25 timer moves to 09:21 ET
+  (window 09:20–09:29 unchanged; the 09:28 stop still applies).
