@@ -265,3 +265,10 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 
 ---
 *Cập nhật sổ mỗi khi một thí nghiệm chạy xong — kể cả kết quả âm. Strategy chỉ được đề xuất từ các mục `SỐNG-CÓ ĐIỀU KIỆN`/`LỚP TÍN HIỆU` có số kiểm chứng ngoài mẫu.*
+
+## EXP-25 — Luật thật của Khanh: vào TRONG PHIÊN khi mã gap-down đã hồi ≥40%, giữ 5 phiên, không cắt lỗ · ĐĂNG KÝ TRƯỚC 2026-12-21 · `CHỜ DỮ LIỆU`
+- **Vì sao:** EXP-15/17/18 chỉ đo vào trong phiên rồi THOÁT CÙNG NGÀY (12/12 chết); X2G1 vào ở giá đóng cửa. Tổ hợp "vào trong phiên + giữ nhiều ngày" — cách Khanh đang giao dịch — chưa ai đo.
+- **Luật đóng băng (không quét tham số):** sự kiện = gap ≤ −3% lúc mở cửa, prev_close ≥ $10. fill(t) = (giá(t) − open)/(prev_close − open). Vào tại giá đóng của nến 1 phút ĐẦU TIÊN trong 09:31–15:30 ET có fill ≥ 40%. Ra tại giá đóng cửa phiên thứ 5 sau ngày vào (lịch phiên thật). Không stop. Phí 0,15%/chiều.
+- **Mốc so:** (M) cùng các sự kiện được chọn, mua giá mở cửa, cùng ngày ra = giá phải trả cho việc chờ xác nhận; (N) mọi sự kiện gap ≤ −3% cùng thời kỳ, mua giá mở cửa, ra T+5.
+- **Data:** `data_cache_premarket/` (nến 1 phút, 1.033 sự kiện, 2025-10-31→2026-10-29) + nến ngày cho T+5. Train ≤ 2026-04-30 / test ≥ 2026-05-01 (cùng EXP-09/15). Không kéo thêm nến 1 phút từ IBKR (hạn mức dùng chung với RAITS).
+- **Chuẩn phán ghi trước:** `ỨNG VIÊN` chỉ khi lãi ròng TB > 0 ở CẢ train và test, VÀ test thắng mốc (N). Báo kèm: median, % thắng, lệnh tệ nhất, phân bổ top-5. Chỉ 1 năm dữ liệu → cấp tối đa là ỨNG VIÊN chờ forward paper. Mô tả phụ (không dùng để phán): ra T+3 và T+10.

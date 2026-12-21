@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the gap scanner after the US market closes
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 17:30:00 America/New_York
+Persistent=true
+Unit=gapscan-close.service
+
+[Install]
+WantedBy=timers.target
+
