@@ -60,6 +60,7 @@ def _write_close_reports(home: Path, result: dict) -> None:
 def _run_close(cfg, now_et: dt.datetime) -> dict:
     today = now_et.date().isoformat()
     universe = load_universe(Path(cfg.home) / "universe_2025_2026.txt")
+    universe = [symbol for symbol in universe if symbol != "SPY"]
     start = "2025-01-01"
     bars_by_sym: dict[str, list[dict]] = {}
     errors: dict[str, str] = {}
