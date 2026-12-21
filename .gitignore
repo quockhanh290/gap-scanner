@@ -1,0 +1,7 @@
+# Derived data — regenerable from Nasdaq / IBKR / Yahoo, never committed
+data_cache_*/
+.venv/
+__pycache__/
+*.log
+*.bak*
+*.bak-*
