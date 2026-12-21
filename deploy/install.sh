@@ -7,7 +7,7 @@ if [ "$linger" != "Linger=yes" ]; then
     exit 1
 fi
 
-cd /home/raits/gap-scanner
+cd /home/gapscan/gap-scanner
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt

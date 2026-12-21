@@ -4,6 +4,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=/home/raits/gap-scanner
-Environment=GAPSCAN_HOME=/home/raits/gap-scanner
-ExecStart=/home/raits/gap-scanner/.venv/bin/python -m gapscan.premarket_run 0900
+WorkingDirectory=/home/gapscan/gap-scanner
+Environment=GAPSCAN_HOME=/home/gapscan/gap-scanner
+ExecStart=/home/gapscan/gap-scanner/.venv/bin/python -m gapscan.premarket_run 0900
