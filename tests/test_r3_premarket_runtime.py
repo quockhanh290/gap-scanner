@@ -65,7 +65,9 @@ class FakeIB:
         fresh = NOW.astimezone(UTC) - dt.timedelta(minutes=3)
         table = {"SPY": (725.0, 730.0, 724.9, 725.1, fresh),
                  "AAA": (90.0, 100.0, 89.9, 90.1, fresh),
-                 "CCC": (None, 100.0, 70.0, 90.0, None)}       # no trade today, wide quote: mid = -20%
+                 "CCC": (None, 100.0, 70.0, 90.0, None),
+                 "DDD": (80.0, 100.0, 79.9, 80.1, fresh),
+                 "EEE": (94.0, 100.0, 93.9, 94.1, fresh)}       # no trade today, wide quote: mid = -20%
         return [_T(c, *table[c.symbol]) for c in cs if c.symbol in table]
 
     def reqMktData(self, *a):
@@ -87,3 +89,19 @@ def test_a_delisted_symbol_is_skipped_and_an_untraded_quote_is_not_a_gap(tmp_pat
     assert [i["symbol"] for i in res["items"]] == ["AAA"]
     saved = json.loads((tmp_path / "reports" / "premarket_2026-12-22_0900.json").read_text(encoding="utf-8"))
     assert [i["symbol"] for i in saved["items"]] == ["AAA"]
+
+
+def test_the_0925_run_stops_enriching_at_0928_and_says_what_it_skipped(tmp_path):
+    (tmp_path / "universe_2025_2026.txt").write_text(
+        "\n".join(["DDD", "AAA", "EEE"] + [f"F{i:03d}" for i in range(100)]) + "\n", encoding="utf-8")
+    now = NOW.replace(minute=25)
+    ticks = iter([now.replace(minute=25), now.replace(minute=28, second=1)] + [now.replace(minute=28, second=30)] * 10)
+    res = premarket_run.run_premarket(Cfg(tmp_path), "0925", now_et=now, ib_factory=FakeIB,
+                                      yahoo_daily=lambda s: [], yahoo_pm_dollar_volume=lambda s, d: None,
+                                      consensus_fn=lambda s: None, sleep=lambda s: None, clock=lambda: next(ticks))
+    assert res["status"] == "ok", res
+    assert [i["symbol"] for i in res["items"]] == ["DDD"]          # deepest gap first, then the clock ran out
+    assert res["skipped_for_time"] == ["AAA", "EEE"]
+    from gapscan import premarket
+    text = premarket.render(res, "0925")
+    assert "not checked (time)" in text and "AAA" in text and "EEE" in text

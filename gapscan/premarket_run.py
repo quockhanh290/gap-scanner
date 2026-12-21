@@ -43,6 +43,8 @@ def _contracts(ib, symbols, home: Path) -> dict:
             else:
                 uncached.append(contract)
         for contract in (ib.qualifyContracts(*uncached) if uncached else []):
+            if contract is None:
+                continue
             contracts[contract.symbol] = contract
             conids[contract.symbol] = contract.conId
     cache_path.write_text(json.dumps(conids, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -81,7 +83,8 @@ def _error(cfg, now_et, exc, exits_today=None):
 
 def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                   yahoo_pm_dollar_volume=yahoo.pm_dollar_volume,
-                  consensus_fn=yahoo.consensus, sleep=time.sleep) -> dict:
+                  consensus_fn=yahoo.consensus, sleep=time.sleep,
+                  clock=lambda: dt.datetime.now(ET)) -> dict:
     now_et = (now_et or dt.datetime.now(ET)).astimezone(ET)
     windows = {"0900": (dt.time(8, 55), dt.time(9, 20)),
                "0925": (dt.time(9, 20), dt.time(9, 29))}
@@ -121,8 +124,7 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                 snaps[symbol] = {"last": _last(ticker), "bid": getattr(ticker, "bid", None),
                                  "ask": getattr(ticker, "ask", None),
                                  "prev_close": getattr(ticker, "close", None),
-                                 "last_trade": (getattr(ticker, "lastTimestamp", None)
-                                                or getattr(ticker, "time", None))}
+                                 "last_trade": getattr(ticker, "lastTimestamp", None)}
             if offset + 50 < len(ordered):
                 sleep(1.5)
         watchlist = premarket.build_watchlist(snaps, universe, now_et)
@@ -131,10 +133,16 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
         if watchlist["spy_pm_gap_pct"] is None:
             return _error(cfg, now_et, "no pre-market trading seen", exits_today)
         enriched = []
+        watchlist["skipped_for_time"] = []
         previous = _previous_session(now_et.date())
         since = dt.datetime.combine(previous, dt.time(16), tzinfo=ET).astimezone(UTC)
         before = now_et.astimezone(UTC)
-        for item in watchlist["items"]:
+        cutoff = dt.datetime.combine(now_et.date(), dt.time(9, 28), tzinfo=ET)
+        pending = watchlist["items"]
+        for index, item in enumerate(pending):
+            if clock().astimezone(ET) >= cutoff:
+                watchlist["skipped_for_time"] = [value["symbol"] for value in pending[index:]]
+                break
             contract = contracts[item["symbol"]]
             stream = ib.reqMktData(contract, "165,236,456", False, False)
             sleep(3)

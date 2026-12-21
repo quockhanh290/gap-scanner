@@ -93,6 +93,9 @@ def render(watchlist, mode) -> str:
             if exit_entry["B_status"] == "closed":
                 details.append("bracket already closed")
             lines.append(" ".join(details))
+    skipped_for_time = watchlist.get("skipped_for_time") or []
+    if skipped_for_time:
+        lines.append("not checked (time): " + " ".join(skipped_for_time))
     if not watchlist["items"]:
         lines.append("no gap-downs")
         return "\n".join(lines)

@@ -294,3 +294,9 @@ Every timestamp handled in ET via zoneinfo; IBKR news times are naive UTC.
   open_scan must skip None entries (never cache them) instead of failing the whole run.
 - premarket_run: "last_trade" is ticker.lastTimestamp only. Never fall back to ticker.time (that is the receipt
   time, so an untraded name would look fresh and its bid/ask midpoint could show a false gap).
+- Open scan window becomes 09:33–09:55 ET and its timer fires at 09:34 (09:31 is a RAITS MAX_HOLD slot on the
+  same Gateway).
+- run_premarket gains `clock=lambda: dt.datetime.now(ET)`. Before enriching each item it calls clock(); once
+  clock() >= 09:28:00 ET of today it stops enriching. Items not enriched are dropped from "items" and listed in
+  watchlist["skipped_for_time"] (symbols, gap order). The run still writes and sends (status "ok"), and render
+  prints a line containing "not checked (time)" followed by those symbols. The connection is closed before 09:29.

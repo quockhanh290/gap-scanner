@@ -102,8 +102,8 @@ def run_open_scan(
     ib_factory=IB, session_check=spy_traded_today, sleep=time.sleep,
 ) -> dict:
     now_et = (now_et or dt.datetime.now(ET)).astimezone(ET)
-    if not force and not (dt.time(9, 31) <= now_et.time() <= dt.time(9, 55)):
-        raise RuntimeError("Open scan is allowed only from 09:31 through 09:55 ET (use --force to override)")
+    if not force and not (dt.time(9, 33) <= now_et.time() <= dt.time(9, 55)):
+        raise RuntimeError("Open scan is allowed only from 09:33 through 09:55 ET (use --force to override)")
     try:
         is_session = session_check(now_et)
     except Exception as exc:
@@ -139,6 +139,8 @@ def run_open_scan(
                     uncached.append(contract)
             qualified = ib.qualifyContracts(*uncached) if uncached else []
             for contract in qualified:
+                if contract is None:
+                    continue
                 contracts[contract.symbol] = contract
                 conids[contract.symbol] = contract.conId
         cache_path.write_text(json.dumps(conids, indent=2, sort_keys=True) + "\n", encoding="utf-8")
