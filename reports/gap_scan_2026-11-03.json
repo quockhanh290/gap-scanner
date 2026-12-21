@@ -1,0 +1,162 @@
+{
+  "date": "11/03/2026",
+  "checked": 592,
+  "hits": [
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc. Class A Subordinate Voting Shares",
+      "market_cap": 184743777834.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 156.22,
+      "open": 136.43,
+      "high": 149.34,
+      "low": 135.65,
+      "close": 142.57,
+      "gap_pct": -12.67,
+      "day_change_pct": -8.74,
+      "gap_filled_pct": 31.0,
+      "volume": 24768670.0,
+      "rel_volume": 3.35,
+      "tier": "EXTREME",
+      "earnings": {
+        "eps_forecast": "$0.33",
+        "eps_actual": "$0.42",
+        "surprise_pct": "27.27"
+      }
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies Inc. Class A Common Stock",
+      "market_cap": 421320180392.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 178.34,
+      "open": 168.18,
+      "high": 176.54,
+      "low": 165.25,
+      "close": 175.4,
+      "gap_pct": -5.7,
+      "day_change_pct": -1.65,
+      "gap_filled_pct": 71.1,
+      "volume": 53062480.0,
+      "rel_volume": 2.43,
+      "tier": "STRONG",
+      "earnings": {
+        "eps_forecast": "$0.32",
+        "eps_actual": "$0.32",
+        "surprise_pct": "N/A"
+      }
+    },
+    {
+      "symbol": "SYY",
+      "name": "Sysco Corporation Common Stock",
+      "market_cap": 36456740577.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 81.74,
+      "open": 77.61,
+      "high": 78.4,
+      "low": 73.72,
+      "close": 74.11,
+      "gap_pct": -5.05,
+      "day_change_pct": -9.33,
+      "gap_filled_pct": -84.7,
+      "volume": 9476065.0,
+      "rel_volume": 3.32,
+      "tier": "STRONG",
+      "earnings": {
+        "eps_forecast": "$1.17",
+        "eps_actual": "$1.19",
+        "surprise_pct": "1.71"
+      }
+    },
+    {
+      "symbol": "TRI",
+      "name": "Thomson Reuters Corporation Common Shares",
+      "market_cap": 47729976000.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 122.24,
+      "open": 116.1,
+      "high": 116.11,
+      "low": 107.3504,
+      "close": 110.18,
+      "gap_pct": -5.02,
+      "day_change_pct": -9.87,
+      "gap_filled_pct": -96.4,
+      "volume": 3022535.0,
+      "rel_volume": 1.62,
+      "tier": "STRONG",
+      "earnings": {
+        "eps_forecast": "$0.89",
+        "eps_actual": "$0.81",
+        "surprise_pct": "-8.99"
+      }
+    },
+    {
+      "symbol": "KDP",
+      "name": "Keurig Dr Pepper Inc. Common Stock",
+      "market_cap": 47275096560.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 36.82,
+      "open": 35.311,
+      "high": 35.8,
+      "low": 34.365,
+      "close": 34.74,
+      "gap_pct": -4.1,
+      "day_change_pct": -5.65,
+      "gap_filled_pct": -37.8,
+      "volume": 33290440.0,
+      "rel_volume": 1.8,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "$0.63",
+        "eps_actual": "$0.66",
+        "surprise_pct": "4.76"
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc. Common Stock",
+      "market_cap": 4843808342000.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 338.32,
+      "open": 325.58,
+      "high": 334.5,
+      "low": 325.33,
+      "close": 331.9,
+      "gap_pct": -3.77,
+      "day_change_pct": -1.9,
+      "gap_filled_pct": 49.6,
+      "volume": 63160030.0,
+      "rel_volume": 1.4,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "$1.98",
+        "eps_actual": "$2.05",
+        "surprise_pct": "3.54"
+      }
+    },
+    {
+      "symbol": "ONC",
+      "name": "BeOne Medicines Ltd. American Depositary Shares",
+      "market_cap": 40364166335.0,
+      "sector": "",
+      "date": "11/03/2026",
+      "prev_close": 361.27,
+      "open": 349.99,
+      "high": 357.535,
+      "low": 347.61,
+      "close": 355.0,
+      "gap_pct": -3.12,
+      "day_change_pct": -1.74,
+      "gap_filled_pct": 44.4,
+      "volume": 475204.0,
+      "rel_volume": 1.28,
+      "tier": "WATCH"
+    }
+  ]
+}

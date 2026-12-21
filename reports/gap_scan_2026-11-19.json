@@ -1,0 +1,52 @@
+{
+  "date": "11/19/2026",
+  "checked": 590,
+  "hits": [
+    {
+      "symbol": "WSM",
+      "name": "Williams-Sonoma, Inc. Common Stock (DE)",
+      "market_cap": 26002108023.0,
+      "sector": "",
+      "date": "11/19/2026",
+      "prev_close": 260.09,
+      "open": 243.19,
+      "high": 247.22,
+      "low": 217.11,
+      "close": 220.66,
+      "gap_pct": -6.5,
+      "day_change_pct": -15.16,
+      "gap_filled_pct": -133.3,
+      "volume": 4464332.0,
+      "rel_volume": 4.3,
+      "tier": "STRONG",
+      "earnings": {
+        "eps_forecast": "$2.18",
+        "eps_actual": "$2.19",
+        "surprise_pct": "0.46"
+      }
+    },
+    {
+      "symbol": "NTES",
+      "name": "NetEase, Inc. American Depositary Shares",
+      "market_cap": 66965163339.0,
+      "sector": "",
+      "date": "11/19/2026",
+      "prev_close": 118.43,
+      "open": 111.87,
+      "high": 113.3412,
+      "low": 104.63,
+      "close": 104.94,
+      "gap_pct": -5.54,
+      "day_change_pct": -11.39,
+      "gap_filled_pct": -105.6,
+      "volume": 2714636.0,
+      "rel_volume": 2.65,
+      "tier": "STRONG",
+      "earnings": {
+        "eps_forecast": "$2.37",
+        "eps_actual": "$1.94",
+        "surprise_pct": "-18.14"
+      }
+    }
+  ]
+}

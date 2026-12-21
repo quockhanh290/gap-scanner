@@ -1,0 +1,290 @@
+[
+  {
+    "symbol": "MDB",
+    "gap": -0.12080357142857134,
+    "fill": -0.6043360433604347,
+    "pos": 0.018666666666666533,
+    "relvol": 5.852485991348024,
+    "dist60": -0.38401364411597505,
+    "close": 270.88,
+    "prev_close": 336.0,
+    "pass": false,
+    "gates": {
+      "gap": false,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "ALAB",
+    "gap": -0.09344762073079138,
+    "fill": 0.11158392434988107,
+    "pos": 0.6525096525096516,
+    "relvol": 1.7080379828905268,
+    "dist60": -0.4833972220839349,
+    "close": 207.54,
+    "prev_close": 226.33,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "NTAP",
+    "gap": -0.05980861244019142,
+    "fill": -0.1339534883720928,
+    "pos": 0.2888283378746603,
+    "relvol": 1.7692917179219734,
+    "dist60": -0.3043965624610786,
+    "close": 167.55,
+    "prev_close": 179.74,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "CRDO",
+    "gap": -0.06716800546915058,
+    "fill": 0.49109414758269715,
+    "pos": 0.789,
+    "relvol": 2.1288113386796073,
+    "dist60": -0.5119823826590095,
+    "close": 113.02,
+    "prev_close": 117.02,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "MRVL",
+    "gap": -0.05837183575193594,
+    "fill": 1.0278706800445931,
+    "pos": 0.8865058087578186,
+    "relvol": 1.5578710774302829,
+    "dist60": -0.48909615959106445,
+    "close": 153.92,
+    "prev_close": 153.67,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "LITE",
+    "gap": -0.052347721202722464,
+    "fill": 1.2294272547728777,
+    "pos": 0.8365957446808522,
+    "relvol": 0.8902480279980478,
+    "dist60": -0.48615923009623796,
+    "close": 587.32,
+    "prev_close": 580.35,
+    "pass": true,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "SNDK",
+    "gap": -0.051773729626078624,
+    "fill": 0.21810699588477123,
+    "pos": 0.5979381443298959,
+    "relvol": 1.0182290658132231,
+    "dist60": -0.6226486237379028,
+    "close": 90.07,
+    "prev_close": 93.87,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "TCOM",
+    "gap": -0.046235778261922156,
+    "fill": 1.1570680628272234,
+    "pos": 0.7673611111111107,
+    "relvol": 1.4519202077692435,
+    "dist60": -0.07327394209354121,
+    "close": 41.61,
+    "prev_close": 41.31,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "UMC",
+    "gap": -0.04582763337893292,
+    "fill": 0.014925373134330693,
+    "pos": 0.5526315789473695,
+    "relvol": 0.5826109348825605,
+    "dist60": -0.47051014602692953,
+    "close": 13.96,
+    "prev_close": 14.62,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "NBIS",
+    "gap": -0.04264762639907371,
+    "fill": 0.7013574660633468,
+    "pos": 0.5662299854439581,
+    "relvol": 0.5899957671081297,
+    "dist60": -0.5989023912191298,
+    "close": 102.32,
+    "prev_close": 103.64,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "BE",
+    "gap": -0.03547222955725726,
+    "fill": 0.8225806451612895,
+    "pos": 0.7419141914191417,
+    "relvol": 0.8020808068814224,
+    "dist60": -0.2532411694668607,
+    "close": 225.79,
+    "prev_close": 227.22,
+    "pass": true,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "CRWV",
+    "gap": -0.03801685283166756,
+    "fill": 1.5567010309278349,
+    "pos": 0.6339468302658489,
+    "relvol": 0.6616556755427344,
+    "dist60": -0.4819564569042648,
+    "close": 52.11,
+    "prev_close": 51.03,
+    "pass": true,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "ANT",
+    "gap": -0.0356626941133984,
+    "fill": 1.2582278481012645,
+    "pos": 0.6465721040189129,
+    "relvol": 0.3692410745657065,
+    "dist60": -0.02884448305821019,
+    "close": 111.78,
+    "prev_close": 110.76,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "COHR",
+    "gap": -0.03708718874595662,
+    "fill": 0.4705882352941156,
+    "pos": 0.3804054054054048,
+    "relvol": 0.6140159647997929,
+    "dist60": -0.2373595505617978,
+    "close": 260.64,
+    "prev_close": 265.86,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "ARM",
+    "gap": -0.034767104969912976,
+    "fill": 0.09294871794871569,
+    "pos": 0.13109756097560746,
+    "relvol": 0.6993424483894607,
+    "dist60": -0.4841830375689953,
+    "close": 173.82,
+    "prev_close": 179.48,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "CLS",
+    "gap": -0.02496851795562116,
+    "fill": 0.9286956521739136,
+    "pos": 0.6617238183503236,
+    "relvol": 0.48810106522922925,
+    "dist60": -0.4161332926953165,
+    "close": 229.88,
+    "prev_close": 230.29,
+    "pass": false,
+    "gates": {
+      "gap": false,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]

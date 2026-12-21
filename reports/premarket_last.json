@@ -1,0 +1,28 @@
+{
+  "hits": [
+    {
+      "symbol": "AMZN",
+      "prev_close": 243.79,
+      "pre_last": 227.47,
+      "pre_gap_pct": -6.69,
+      "pre_volume": 1606344.0,
+      "pre_high": "$232.9 (04:00:00 AM)",
+      "pre_low": "$225.01 (04:03:47 AM)",
+      "name": "",
+      "market_cap": 0,
+      "tier": "STRONG"
+    },
+    {
+      "symbol": "MRVL",
+      "prev_close": 218.34,
+      "pre_last": 206.2,
+      "pre_gap_pct": -5.56,
+      "pre_volume": 475764.0,
+      "pre_high": "$210.6 (04:01:45 AM)",
+      "pre_low": "$204.81 (06:51:53 AM)",
+      "name": "",
+      "market_cap": 0,
+      "tier": "STRONG"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "symbol": "LITE",
+    "gap": -0.046140121327465256,
+    "fill": -3.0293890177880836,
+    "pos": 0.0437070012140832,
+    "relvol": 2.7288801038769392,
+    "dist60": -0.4012248468941383,
+    "close": 684.4,
+    "prev_close": 840.7,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "EQNR",
+    "gap": -0.05046153846153845,
+    "fill": -0.36178861788617894,
+    "pos": 0.13768115942028794,
+    "relvol": 1.3958886105803745,
+    "dist60": -0.0749796251018745,
+    "close": 45.4,
+    "prev_close": 48.75,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "VG",
+    "gap": -0.04259634888438124,
+    "fill": -2.0476190476190523,
+    "pos": 0.019480519480519053,
+    "relvol": 2.1544564548762914,
+    "dist60": -0.21042944785276085,
+    "close": 12.87,
+    "prev_close": 14.79,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "LNG",
+    "gap": -0.03887139743279233,
+    "fill": -0.4524922118380073,
+    "pos": 0.14674556213017878,
+    "relvol": 1.487492564667299,
+    "dist60": -0.057630091010794304,
+    "close": 311.67,
+    "prev_close": 330.32,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "LYB",
+    "gap": -0.03685897435897434,
+    "fill": 0.3043478260869548,
+    "pos": 0.7924528301886794,
+    "relvol": 1.2017784144612476,
+    "dist60": -0.03254737451178935,
+    "close": 66.88,
+    "prev_close": 68.64,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "ORCL",
+    "gap": -0.03665722813193539,
+    "fill": -1.390396659707726,
+    "pos": 0.09789343246592228,
+    "relvol": 1.6921069706947205,
+    "dist60": -0.30158172231985936,
+    "close": 119.22,
+    "prev_close": 130.67,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "CVE",
+    "gap": -0.030247479376718567,
+    "fill": -1.0707070707070712,
+    "pos": 0.01550507791301619,
+    "relvol": 1.4583257417507194,
+    "dist60": -0.1018735362997657,
+    "close": 30.68,
+    "prev_close": 32.73,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]

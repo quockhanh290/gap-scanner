@@ -1,0 +1,93 @@
+{
+  "date": "11/11/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "HMC",
+      "name": "Honda Motor Company, Ltd. Common Stock",
+      "market_cap": 43272519247.0,
+      "sector": "",
+      "date": "11/11/2026",
+      "prev_close": 34.88,
+      "open": 33.38,
+      "high": 33.56,
+      "low": 32.96,
+      "close": 33.35,
+      "gap_pct": -4.3,
+      "day_change_pct": -4.39,
+      "gap_filled_pct": -2.0,
+      "volume": 1601612.0,
+      "rel_volume": 1.88,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "",
+        "eps_actual": "$0.32",
+        "surprise_pct": "N/A"
+      }
+    },
+    {
+      "symbol": "PBR",
+      "name": "Petroleo Brasileiro S.A. Petrobras ADS",
+      "market_cap": 114870830741.0,
+      "sector": "",
+      "date": "11/11/2026",
+      "prev_close": 18.28,
+      "open": 17.6,
+      "high": 18.165,
+      "low": 17.55,
+      "close": 17.82,
+      "gap_pct": -3.72,
+      "day_change_pct": -2.52,
+      "gap_filled_pct": 32.4,
+      "volume": 24896610.0,
+      "rel_volume": 0.96,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "$1.38",
+        "eps_actual": "$1.44",
+        "surprise_pct": "4.35"
+      }
+    },
+    {
+      "symbol": "NTES",
+      "name": "NetEase, Inc. American Depositary Shares",
+      "market_cap": 77934585464.0,
+      "sector": "",
+      "date": "11/11/2026",
+      "prev_close": 128.03,
+      "open": 123.6,
+      "high": 124.04,
+      "low": 121.64,
+      "close": 122.13,
+      "gap_pct": -3.46,
+      "day_change_pct": -4.61,
+      "gap_filled_pct": -33.2,
+      "volume": 1541082.0,
+      "rel_volume": 1.64,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "ALC",
+      "name": "Alcon Inc. Ordinary Shares",
+      "market_cap": 36203265000.0,
+      "sector": "",
+      "date": "11/11/2026",
+      "prev_close": 74.06,
+      "open": 71.7,
+      "high": 72.535,
+      "low": 70.34,
+      "close": 72.46,
+      "gap_pct": -3.19,
+      "day_change_pct": -2.16,
+      "gap_filled_pct": 32.2,
+      "volume": 4865245.0,
+      "rel_volume": 1.89,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "$0.89",
+        "eps_actual": "$0.91",
+        "surprise_pct": "2.25"
+      }
+    }
+  ]
+}

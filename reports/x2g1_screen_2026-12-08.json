@@ -1,0 +1,56 @@
+[
+  {
+    "symbol": "T",
+    "gap": -0.04830287206266315,
+    "fill": 0.918918918918919,
+    "pos": 0.9741379310344818,
+    "relvol": 1.7890945459804526,
+    "dist60": -0.15001856665428892,
+    "close": 22.89,
+    "prev_close": 22.98,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "MELI",
+    "gap": -0.03211096721423212,
+    "fill": 1.2553597962216139,
+    "pos": 0.95728011825573,
+    "relvol": 0.9412622887082739,
+    "dist60": -0.23146108282240452,
+    "close": 1479.13,
+    "prev_close": 1467.1,
+    "pass": true,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "DASH",
+    "gap": -0.03089872085940537,
+    "fill": -0.1738351254480281,
+    "pos": 0.673333333333332,
+    "relvol": 1.4105763399530216,
+    "dist60": -0.14610931213816114,
+    "close": 174.04,
+    "prev_close": 180.59,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]

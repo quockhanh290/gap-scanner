@@ -1,0 +1,60 @@
+{
+ "A_2018_2022": {
+  "n_cohorts": 1353,
+  "raw": {
+   "observed_mean": 1.373,
+   "mean_of_means": 1.375,
+   "ci95": [
+    0.831,
+    1.934
+   ],
+   "p_le_zero": 0.0
+  },
+  "excess": {
+   "observed_mean": 0.536,
+   "mean_of_means": 0.538,
+   "ci95": [
+    0.078,
+    1.0
+   ],
+   "p_le_zero": 1.1
+  },
+  "paper60_raw": {
+   "ci95": [
+    -1.278,
+    4.064
+   ],
+   "median": 1.364,
+   "p_le_zero": 15.49
+  }
+ },
+ "B_2025_2026": {
+  "n_cohorts": 369,
+  "raw": {
+   "observed_mean": 4.862,
+   "mean_of_means": 4.865,
+   "ci95": [
+    3.789,
+    5.964
+   ],
+   "p_le_zero": 0.0
+  },
+  "excess": {
+   "observed_mean": 2.785,
+   "mean_of_means": 2.783,
+   "ci95": [
+    1.759,
+    3.81
+   ],
+   "p_le_zero": 0.0
+  },
+  "paper60_raw": {
+   "ci95": [
+    2.218,
+    7.651
+   ],
+   "median": 4.846,
+   "p_le_zero": 0.02
+  }
+ }
+}

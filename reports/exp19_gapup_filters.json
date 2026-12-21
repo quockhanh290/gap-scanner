@@ -1,0 +1,74 @@
+{
+ "A_2018_2022": {
+  "baseline": {
+   "n": 768906,
+   "mean": 0.845,
+   "median": 0.846,
+   "win": 54.8
+  },
+  "G0b_base": {
+   "n": 14021,
+   "mean": 2.695,
+   "median": 1.777,
+   "win": 57.0,
+   "excess": 1.85
+  },
+  "F1_closepos": {
+   "n": 6325,
+   "mean": 2.339,
+   "median": 1.618,
+   "win": 56.3,
+   "excess": 1.494
+  },
+  "F2_+nearhigh": {
+   "n": 3200,
+   "mean": 0.633,
+   "median": 0.265,
+   "win": 51.4,
+   "excess": -0.212
+  },
+  "F3_+relvol": {
+   "n": 3314,
+   "mean": 1.277,
+   "median": 0.754,
+   "win": 53.2,
+   "excess": 0.432
+  }
+ },
+ "B_2025_2026": {
+  "baseline": {
+   "n": 216128,
+   "mean": 2.088,
+   "median": 1.116,
+   "win": 55.9
+  },
+  "G0b_base": {
+   "n": 5591,
+   "mean": 5.271,
+   "median": 3.018,
+   "win": 59.7,
+   "excess": 3.183
+  },
+  "F1_closepos": {
+   "n": 2051,
+   "mean": 3.165,
+   "median": 0.985,
+   "win": 54.2,
+   "excess": 1.077
+  },
+  "F2_+nearhigh": {
+   "n": 1574,
+   "mean": 3.798,
+   "median": 1.632,
+   "win": 56.6,
+   "excess": 1.71
+  },
+  "F3_+relvol": {
+   "n": 1282,
+   "mean": 3.513,
+   "median": 1.01,
+   "win": 55.2,
+   "excess": 1.425
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+  "date": "11/30/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc Common Stock Class A",
+      "market_cap": 33598308987.0,
+      "sector": "",
+      "date": "11/30/2026",
+      "prev_close": 81.62,
+      "open": 77.875,
+      "high": 82.18,
+      "low": 77.26,
+      "close": 79.55,
+      "gap_pct": -4.59,
+      "day_change_pct": -2.54,
+      "gap_filled_pct": 44.7,
+      "volume": 51313500.0,
+      "rel_volume": 2.08,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "SHOP",
+      "name": "Shopify Inc. Class A Subordinate Voting Shares",
+      "market_cap": 176073402699.0,
+      "sector": "",
+      "date": "11/30/2026",
+      "prev_close": 141.78,
+      "open": 136.75,
+      "high": 138.19,
+      "low": 131.846,
+      "close": 136.86,
+      "gap_pct": -3.55,
+      "day_change_pct": -3.47,
+      "gap_filled_pct": 2.2,
+      "volume": 12559100.0,
+      "rel_volume": 1.81,
+      "tier": "WATCH"
+    }
+  ]
+}

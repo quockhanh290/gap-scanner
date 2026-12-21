@@ -1,0 +1,66 @@
+{
+ "A_2018_2022": {
+  "500": {
+   "final": 19780.0,
+   "ret_pct": 97.8,
+   "maxdd_pct": -24.3,
+   "underwater_sessions": 305
+  },
+  "375": {
+   "final": 17335.0,
+   "ret_pct": 73.3,
+   "maxdd_pct": -19.7,
+   "underwater_sessions": 305
+  },
+  "300": {
+   "final": 15868.0,
+   "ret_pct": 58.7,
+   "maxdd_pct": -16.6,
+   "underwater_sessions": 305
+  },
+  "250": {
+   "final": 14890.0,
+   "ret_pct": 48.9,
+   "maxdd_pct": -14.3,
+   "underwater_sessions": 305
+  },
+  "200": {
+   "final": 13912.0,
+   "ret_pct": 39.1,
+   "maxdd_pct": -11.9,
+   "underwater_sessions": 305
+  }
+ },
+ "B_2025_2026": {
+  "500": {
+   "final": 18932.0,
+   "ret_pct": 89.3,
+   "maxdd_pct": -8.0,
+   "underwater_sessions": 104
+  },
+  "375": {
+   "final": 16703.0,
+   "ret_pct": 67.0,
+   "maxdd_pct": -6.8,
+   "underwater_sessions": 104
+  },
+  "300": {
+   "final": 15362.0,
+   "ret_pct": 53.6,
+   "maxdd_pct": -6.0,
+   "underwater_sessions": 104
+  },
+  "250": {
+   "final": 14469.0,
+   "ret_pct": 44.7,
+   "maxdd_pct": -5.3,
+   "underwater_sessions": 104
+  },
+  "200": {
+   "final": 13575.0,
+   "ret_pct": 35.7,
+   "maxdd_pct": -4.5,
+   "underwater_sessions": 104
+  }
+ }
+}

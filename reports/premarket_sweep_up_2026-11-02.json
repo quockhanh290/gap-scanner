@@ -1,0 +1,115 @@
+{
+  "checked": 581,
+  "hits": [
+    {
+      "symbol": "IDXX",
+      "name": "IDEXX Laboratories, Inc. Common Stock",
+      "market_cap": 43424938950.0,
+      "sector": "",
+      "prev_close": 551.21,
+      "pre_last": 588.0,
+      "pre_gap_pct": 6.67,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "FOX",
+      "name": "Fox Corporation Class B Common Stock",
+      "market_cap": 23698057556.0,
+      "sector": "",
+      "prev_close": 56.2,
+      "pre_last": 59.0,
+      "pre_gap_pct": 4.98,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "ECHO",
+      "name": "EchoStar  Corporation Common Stock",
+      "market_cap": 28191687917.0,
+      "sector": "",
+      "prev_close": 96.94,
+      "pre_last": 101.46,
+      "pre_gap_pct": 4.66,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International Class A Common Stock",
+      "market_cap": 104123978798.0,
+      "sector": "",
+      "prev_close": 399.3,
+      "pre_last": 417.0,
+      "pre_gap_pct": 4.43,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "ODFL",
+      "name": "Old Dominion Freight Line, Inc. Common Stock",
+      "market_cap": 35781458692.0,
+      "sector": "",
+      "prev_close": 172.56,
+      "pre_last": 179.96,
+      "pre_gap_pct": 4.29,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "FOXA",
+      "name": "Fox Corporation Class A Common Stock",
+      "market_cap": 26666639855.0,
+      "sector": "",
+      "prev_close": 63.24,
+      "pre_last": 65.7,
+      "pre_gap_pct": 3.89,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "ENTG",
+      "name": "Entegris, Inc. Common Stock",
+      "market_cap": 23590792000.0,
+      "sector": "",
+      "prev_close": 154.39,
+      "pre_last": 160.0,
+      "pre_gap_pct": 3.63,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "GFI",
+      "name": "Gold Fields Limited American Depositary Shares",
+      "market_cap": 29464198211.0,
+      "sector": "",
+      "prev_close": 32.92,
+      "pre_last": 34.02,
+      "pre_gap_pct": 3.34,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "BABA",
+      "name": "Alibaba Group Holding Limited American Depositary Shares each representing eight Ordinary share",
+      "market_cap": 237500529205.0,
+      "sector": "",
+      "prev_close": 98.04,
+      "pre_last": 101.21,
+      "pre_gap_pct": 3.23,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "FER",
+      "name": "Ferrovial N.V. Ordinary Shares",
+      "market_cap": 39778819108.0,
+      "sector": "",
+      "prev_close": 55.29,
+      "pre_last": 57.06,
+      "pre_gap_pct": 3.2,
+      "tier": "GAP-UP"
+    },
+    {
+      "symbol": "SKHY",
+      "name": "SK hynix Inc. American Depositary Shares",
+      "market_cap": 1087540212550.0,
+      "sector": "",
+      "prev_close": 149.21,
+      "pre_last": 153.97,
+      "pre_gap_pct": 3.19,
+      "tier": "GAP-UP"
+    }
+  ]
+}

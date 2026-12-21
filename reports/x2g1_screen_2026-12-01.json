@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "RBRK",
+    "gap": -0.15385933350466896,
+    "fill": 0.11581291759465465,
+    "pos": 0.4574638844301754,
+    "relvol": 4.3138913025847785,
+    "dist60": -0.27923098913664945,
+    "close": 100.85,
+    "prev_close": 116.73,
+    "pass": false,
+    "gates": {
+      "gap": false,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "CPRT",
+    "gap": -0.04945226917057899,
+    "fill": -0.08860759493670932,
+    "pos": 0.20149253731343253,
+    "relvol": 2.0432121715830043,
+    "dist60": -0.09895678092399396,
+    "close": 30.23,
+    "prev_close": 31.95,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": false
+    }
+  }
+]

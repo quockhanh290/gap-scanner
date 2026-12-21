@@ -1,0 +1,60 @@
+{
+ "A_2018_2022": {
+  "nights_all": {
+   "n": 1353,
+   "raw_mean": 1.373,
+   "raw_win": 56.2,
+   "excess_mean": 0.536
+  },
+  "nights_gated": {
+   "n": 1093,
+   "raw_mean": 0.904,
+   "raw_win": 54.2,
+   "excess_mean": 0.456
+  },
+  "nights_blocked": 260,
+  "top_decile_nights_kept": "92/135",
+  "worst_night_2020-02-13_gated": true,
+  "sim_base": {
+   "final": 19780.0,
+   "ret_pct": 97.8,
+   "maxdd_pct": -24.3,
+   "underwater": 305
+  },
+  "sim_gated": {
+   "final": 15444.0,
+   "ret_pct": 54.4,
+   "maxdd_pct": -20.8,
+   "underwater": 432
+  }
+ },
+ "B_2025_2026": {
+  "nights_all": {
+   "n": 369,
+   "raw_mean": 4.862,
+   "raw_win": 70.2,
+   "excess_mean": 2.785
+  },
+  "nights_gated": {
+   "n": 343,
+   "raw_mean": 4.59,
+   "raw_win": 68.8,
+   "excess_mean": 2.96
+  },
+  "nights_blocked": 26,
+  "top_decile_nights_kept": "33/36",
+  "worst_night_2020-02-13_gated": null,
+  "sim_base": {
+   "final": 18932.0,
+   "ret_pct": 89.3,
+   "maxdd_pct": -8.0,
+   "underwater": 104
+  },
+  "sim_gated": {
+   "final": 17843.0,
+   "ret_pct": 78.4,
+   "maxdd_pct": -8.4,
+   "underwater": 104
+  }
+ }
+}

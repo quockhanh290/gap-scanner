@@ -1,0 +1,74 @@
+[
+  {
+    "symbol": "HMC",
+    "gap": -0.043004587155963336,
+    "fill": -0.020000000000000757,
+    "pos": 0.6499999999999994,
+    "relvol": 1.87833144982813,
+    "dist60": -0.0957158351409979,
+    "close": 33.35,
+    "prev_close": 34.88,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "PBR",
+    "gap": -0.03610503282275712,
+    "fill": 0.3030303030303019,
+    "pos": 0.43548387096774055,
+    "relvol": 0.950908626284906,
+    "dist60": -0.3247442212959455,
+    "close": 17.82,
+    "prev_close": 18.28,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "NTES",
+    "gap": -0.03678825275326103,
+    "fill": -0.2526539278131626,
+    "pos": 0.21585903083700253,
+    "relvol": 1.607023831045227,
+    "dist60": -0.06485451761102601,
+    "close": 122.13,
+    "prev_close": 128.03,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "ALC",
+    "gap": -0.03186605455036451,
+    "fill": 0.32203389830508095,
+    "pos": 0.963636363636358,
+    "relvol": 1.887885703639878,
+    "dist60": -0.06923570969813742,
+    "close": 72.46,
+    "prev_close": 74.06,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": false
+    }
+  }
+]

@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "from": "2025-10-30",
+    "to": "2026-10-30",
+    "n_universe": 593,
+    "n_tickers_with_data": 593,
+    "n_events_total": 3480,
+    "n_sample_60fwd": 2725,
+    "group_counts": {
+      "A": 1170,
+      "B": 626,
+      "C": 426,
+      "D": 503
+    },
+    "group_defs": {
+      "A": "recovery_sessions <= 5",
+      "B": "6..20",
+      "C": "21..60",
+      "D": "not recovered within 60 sessions"
+    },
+    "caveats": [
+      "correlation, not causation",
+      "universe = current top-600 by market cap (survivorship bias)",
+      "price data only: no earnings/news catalyst",
+      "features use data up to and including the gap day only"
+    ]
+  },
+  "group_medians": {
+    "gap_pct": {
+      "A": {
+        "median": -3.8,
+        "n": 1170
+      },
+      "B": {
+        "median": -3.94,
+        "n": 626
+      },
+      "C": {
+        "median": -4.28,
+        "n": 426
+      },
+      "D": {
+        "median": -4.91,
+        "n": 503
+      }
+    },
+    "day_change_pct": {
+      "A": {
+        "median": -2.543,
+        "n": 1170
+      },
+      "B": {
+        "median": -4.444,
+        "n": 626
+      },
+      "C": {
+        "median": -4.724,
+        "n": 426
+      },
+      "D": {
+        "median": -6.421,
+        "n": 503
+      }
+    },
+    "gap_filled_pct": {
+      "A": {
+        "median": 35.428,
+        "n": 1170
+      },
+      "B": {
+        "median": -1.791,
+        "n": 626
+      },
+      "C": {
+        "median": -2.86,
+        "n": 426
+      },
+      "D": {
+        "median": -16.322,
+        "n": 503
+      }
+    },
+    "close_position": {
+      "A": {
+        "median": 0.68,
+        "n": 1170
+      },
+      "B": {
+        "median": 0.499,
+        "n": 626
+      },
+      "C": {
+        "median": 0.487,
+        "n": 426
+      },
+      "D": {
+        "median": 0.399,
+        "n": 503
+      }
+    },
+    "close_vs_open_pct": {
+      "A": {
+        "median": 1.556,
+        "n": 1170
+      },
+      "B": {
+        "median": -0.078,
+        "n": 626
+      },
+      "C": {
+        "median": -0.128,
+        "n": 426
+      },
+      "D": {
+        "median": -1.023,
+        "n": 503
+      }
+    },
+    "rel_volume": {
+      "A": {
+        "median": 1.085,
+        "n": 1170
+      },
+      "B": {
+        "median": 1.227,
+        "n": 625
+      },
+      "C": {
+        "median": 1.35,
+        "n": 426
+      },
+      "D": {
+        "median": 1.512,
+        "n": 503
+      }
+    },
+    "ret_5d_pct": {
+      "A": {
+        "median": 0.0,
+        "n": 1139
+      },
+      "B": {
+        "median": 0.876,
+        "n": 616
+      },
+      "C": {
+        "median": -0.426,
+        "n": 408
+      },
+      "D": {
+        "median": 1.545,
+        "n": 477
+      }
+    },
+    "ret_20d_pct": {
+      "A": {
+        "median": 0.204,
+        "n": 1077
+      },
+      "B": {
+        "median": 3.565,
+        "n": 572
+      },
+      "C": {
+        "median": 0.3,
+        "n": 392
+      },
+      "D": {
+        "median": 3.901,
+        "n": 462
+      }
+    },
+    "distance_from_high60_pct": {
+      "A": {
+        "median": -14.346,
+        "n": 1058
+      },
+      "B": {
+        "median": -10.478,
+        "n": 564
+      },
+      "C": {
+        "median": -11.676,
+        "n": 384
+      },
+      "D": {
+        "median": -7.422,
+        "n": 453
+      }
+    },
+    "volatility_20d_pct": {
+      "A": {
+        "median": 3.803,
+        "n": 1077
+      },
+      "B": {
+        "median": 3.378,
+        "n": 572
+      },
+      "C": {
+        "median": 3.135,
+        "n": 392
+      },
+      "D": {
+        "median": 3.485,
+        "n": 462
+      }
+    },
+    "trend_vs_ma50_pct": {
+      "A": {
+        "median": 1.414,
+        "n": 1018
+      },
+      "B": {
+        "median": 3.872,
+        "n": 539
+      },
+      "C": {
+        "median": 0.582,
+        "n": 382
+      },
+      "D": {
+        "median": 5.756,
+        "n": 439
+      }
+    },
+    "breadth_pct_down": {
+      "A": {
+        "median": 50.0,
+        "n": 1170
+      },
+      "B": {
+        "median": 51.5,
+        "n": 626
+      },
+      "C": {
+        "median": 50.0,
+        "n": 426
+      },
+      "D": {
+        "median": 49.6,
+        "n": 503
+      }
+    },
+    "market_median_ret_pct": {
+      "A": {
+        "median": 0.0,
+        "n": 1170
+      },
+      "B": {
+        "median": -0.08,
+        "n": 626
+      },
+      "C": {
+        "median": 0.0,
+        "n": 426
+      },
+      "D": {
+        "median": -0.0,
+        "n": 503
+      }
+    },
+    "cluster": {
+      "A": {
+        "median": 36.0,
+        "n": 1170
+      },
+      "B": {
+        "median": 32.0,
+        "n": 626
+      },
+      "C": {
+        "median": 34.0,
+        "n": 426
+      },
+      "D": {
+        "median": 28,
+        "n": 503
+      }
+    },
+    "market_cap_b": {
+      "A": {
+        "median": 55.805,
+        "n": 1170
+      },
+      "B": {
+        "median": 64.325,
+        "n": 626
+      },
+      "C": {
+        "median": 61.5,
+        "n": 426
+      },
+      "D": {
+        "median": 51.19,
+        "n": 503
+      }
+    },
+    "prev_close": {
+      "A": {
+        "median": 134.175,
+        "n": 1170
+      },
+      "B": {
+        "median": 133.98,
+        "n": 626
+      },
+      "C": {
+        "median": 115.75,
+        "n": 426
+      },
+      "D": {
+        "median": 134.76,
+        "n": 503
+      }
+    }
+  },
+  "A_vs_D_ranking": [
+    {
+      "feature": "day_change_pct",
+      "median_A": -2.543,
+      "median_D": -6.421,
+      "diff_A_minus_D": 3.878,
+      "iqr_all": 4.632,
+      "effect_size": 0.837
+    },
+    {
+      "feature": "close_vs_open_pct",
+      "median_A": 1.556,
+      "median_D": -1.023,
+      "diff_A_minus_D": 2.579,
+      "iqr_all": 4.113,
+      "effect_size": 0.627
+    },
+    {
+      "feature": "gap_filled_pct",
+      "median_A": 35.428,
+      "median_D": -16.322,
+      "diff_A_minus_D": 51.75,
+      "iqr_all": 84.989,
+      "effect_size": 0.609
+    },
+    {
+      "feature": "gap_pct",
+      "median_A": -3.8,
+      "median_D": -4.91,
+      "diff_A_minus_D": 1.11,
+      "iqr_all": 1.94,
+      "effect_size": 0.572
+    },
+    {
+      "feature": "close_position",
+      "median_A": 0.68,
+      "median_D": 0.399,
+      "diff_A_minus_D": 0.281,
+      "iqr_all": 0.522,
+      "effect_size": 0.538
+    },
+    {
+      "feature": "rel_volume",
+      "median_A": 1.085,
+      "median_D": 1.512,
+      "diff_A_minus_D": -0.427,
+      "iqr_all": 0.829,
+      "effect_size": -0.515
+    },
+    {
+      "feature": "distance_from_high60_pct",
+      "median_A": -14.346,
+      "median_D": -7.422,
+      "diff_A_minus_D": -6.924,
+      "iqr_all": 16.333,
+      "effect_size": -0.424
+    },
+    {
+      "feature": "trend_vs_ma50_pct",
+      "median_A": 1.414,
+      "median_D": 5.756,
+      "diff_A_minus_D": -4.342,
+      "iqr_all": 18.867,
+      "effect_size": -0.23
+    },
+    {
+      "feature": "ret_20d_pct",
+      "median_A": 0.204,
+      "median_D": 3.901,
+      "diff_A_minus_D": -3.697,
+      "iqr_all": 20.034,
+      "effect_size": -0.185
+    },
+    {
+      "feature": "cluster",
+      "median_A": 36.0,
+      "median_D": 28,
+      "diff_A_minus_D": 8.0,
+      "iqr_all": 49.0,
+      "effect_size": 0.163
+    },
+    {
+      "feature": "ret_5d_pct",
+      "median_A": 0.0,
+      "median_D": 1.545,
+      "diff_A_minus_D": -1.545,
+      "iqr_all": 9.597,
+      "effect_size": -0.161
+    },
+    {
+      "feature": "volatility_20d_pct",
+      "median_A": 3.803,
+      "median_D": 3.485,
+      "diff_A_minus_D": 0.318,
+      "iqr_all": 2.492,
+      "effect_size": 0.128
+    },
+    {
+      "feature": "market_cap_b",
+      "median_A": 55.805,
+      "median_D": 51.19,
+      "diff_A_minus_D": 4.615,
+      "iqr_all": 101.4,
+      "effect_size": 0.046
+    },
+    {
+      "feature": "breadth_pct_down",
+      "median_A": 50.0,
+      "median_D": 49.6,
+      "diff_A_minus_D": 0.4,
+      "iqr_all": 24.2,
+      "effect_size": 0.017
+    },
+    {
+      "feature": "prev_close",
+      "median_A": 134.175,
+      "median_D": 134.76,
+      "diff_A_minus_D": -0.585,
+      "iqr_all": 199.14,
+      "effect_size": -0.003
+    },
+    {
+      "feature": "market_median_ret_pct",
+      "median_A": 0.0,
+      "median_D": -0.0,
+      "diff_A_minus_D": 0.0,
+      "iqr_all": 0.97,
+      "effect_size": 0.0
+    }
+  ],
+  "buckets": {
+    "gap_pct": [
+      {
+        "bucket": "≤ −10%",
+        "n": 112,
+        "pct_recovered_within_20": 26.8,
+        "pct_group_D": 44.6,
+        "median_recovery_sessions": 21.5,
+        "small_sample": false
+      },
+      {
+        "bucket": "−10…−8%",
+        "n": 116,
+        "pct_recovered_within_20": 37.1,
+        "pct_group_D": 37.9,
+        "median_recovery_sessions": 13.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−8…−5%",
+        "n": 569,
+        "pct_recovered_within_20": 58.7,
+        "pct_group_D": 25.0,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "−5…−4%",
+        "n": 573,
+        "pct_recovered_within_20": 69.3,
+        "pct_group_D": 15.9,
+        "median_recovery_sessions": 4.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−4…−3%",
+        "n": 1327,
+        "pct_recovered_within_20": 73.5,
+        "pct_group_D": 12.6,
+        "median_recovery_sessions": 4.0,
+        "small_sample": false
+      }
+    ],
+    "gap_filled_pct": [
+      {
+        "bucket": "< 0% (đóng dưới giá mở cửa)",
+        "n": 1223,
+        "pct_recovered_within_20": 55.6,
+        "pct_group_D": 26.1,
+        "median_recovery_sessions": 8.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "0…30%",
+        "n": 509,
+        "pct_recovered_within_20": 60.7,
+        "pct_group_D": 18.9,
+        "median_recovery_sessions": 7,
+        "small_sample": false
+      },
+      {
+        "bucket": "30…60%",
+        "n": 408,
+        "pct_recovered_within_20": 67.6,
+        "pct_group_D": 16.9,
+        "median_recovery_sessions": 4,
+        "small_sample": false
+      },
+      {
+        "bucket": "60…100%",
+        "n": 295,
+        "pct_recovered_within_20": 85.4,
+        "pct_group_D": 5.1,
+        "median_recovery_sessions": 2.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "> 100% (đóng trên mức trước gap)",
+        "n": 290,
+        "pct_recovered_within_20": 96.2,
+        "pct_group_D": 1.4,
+        "median_recovery_sessions": 1.0,
+        "small_sample": false
+      }
+    ],
+    "close_position": [
+      {
+        "bucket": "0–0,2 (đóng sát đáy)",
+        "n": 523,
+        "pct_recovered_within_20": 54.3,
+        "pct_group_D": 28.3,
+        "median_recovery_sessions": 8,
+        "small_sample": false
+      },
+      {
+        "bucket": "0,2–0,4",
+        "n": 450,
+        "pct_recovered_within_20": 56.9,
+        "pct_group_D": 23.6,
+        "median_recovery_sessions": 7.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "0,4–0,6",
+        "n": 483,
+        "pct_recovered_within_20": 64.2,
+        "pct_group_D": 19.0,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "0,6–0,8",
+        "n": 597,
+        "pct_recovered_within_20": 72.5,
+        "pct_group_D": 12.9,
+        "median_recovery_sessions": 4.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "0,8–1,0 (đóng sát đỉnh)",
+        "n": 672,
+        "pct_recovered_within_20": 76.3,
+        "pct_group_D": 11.9,
+        "median_recovery_sessions": 2.0,
+        "small_sample": false
+      }
+    ],
+    "rel_volume": [
+      {
+        "bucket": "< 1x",
+        "n": 886,
+        "pct_recovered_within_20": 77.0,
+        "pct_group_D": 11.1,
+        "median_recovery_sessions": 3.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "1–1,5x",
+        "n": 920,
+        "pct_recovered_within_20": 68.6,
+        "pct_group_D": 16.3,
+        "median_recovery_sessions": 5.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "1,5–2,5x",
+        "n": 574,
+        "pct_recovered_within_20": 62.5,
+        "pct_group_D": 21.1,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "2,5–4x",
+        "n": 244,
+        "pct_recovered_within_20": 39.8,
+        "pct_group_D": 35.2,
+        "median_recovery_sessions": 14.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "> 4x",
+        "n": 100,
+        "pct_recovered_within_20": 26.0,
+        "pct_group_D": 48.0,
+        "median_recovery_sessions": 19.5,
+        "small_sample": false
+      }
+    ],
+    "ret_5d_pct": [
+      {
+        "bucket": "< −10%",
+        "n": 221,
+        "pct_recovered_within_20": 84.6,
+        "pct_group_D": 6.8,
+        "median_recovery_sessions": 2.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−10…−5%",
+        "n": 340,
+        "pct_recovered_within_20": 69.1,
+        "pct_group_D": 12.9,
+        "median_recovery_sessions": 5.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−5…0%",
+        "n": 697,
+        "pct_recovered_within_20": 60.3,
+        "pct_group_D": 18.7,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "0…+5%",
+        "n": 676,
+        "pct_recovered_within_20": 64.3,
+        "pct_group_D": 21.2,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "> +5%",
+        "n": 706,
+        "pct_recovered_within_20": 67.7,
+        "pct_group_D": 20.5,
+        "median_recovery_sessions": 5,
+        "small_sample": false
+      }
+    ],
+    "ret_20d_pct": [
+      {
+        "bucket": "< −15%",
+        "n": 294,
+        "pct_recovered_within_20": 83.7,
+        "pct_group_D": 7.8,
+        "median_recovery_sessions": 2,
+        "small_sample": false
+      },
+      {
+        "bucket": "−15…−7%",
+        "n": 348,
+        "pct_recovered_within_20": 64.7,
+        "pct_group_D": 17.2,
+        "median_recovery_sessions": 5.5,
+        "small_sample": false
+      },
+      {
+        "bucket": "−7…0%",
+        "n": 477,
+        "pct_recovered_within_20": 60.4,
+        "pct_group_D": 18.2,
+        "median_recovery_sessions": 6.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "0…+7%",
+        "n": 478,
+        "pct_recovered_within_20": 58.2,
+        "pct_group_D": 23.6,
+        "median_recovery_sessions": 7,
+        "small_sample": false
+      },
+      {
+        "bucket": "> +7%",
+        "n": 906,
+        "pct_recovered_within_20": 67.5,
+        "pct_group_D": 19.8,
+        "median_recovery_sessions": 5,
+        "small_sample": false
+      }
+    ],
+    "distance_from_high60_pct": [
+      {
+        "bucket": "< −30% (sâu dưới đỉnh)",
+        "n": 285,
+        "pct_recovered_within_20": 82.8,
+        "pct_group_D": 8.8,
+        "median_recovery_sessions": 2.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−30…−20%",
+        "n": 398,
+        "pct_recovered_within_20": 70.1,
+        "pct_group_D": 13.6,
+        "median_recovery_sessions": 4.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−20…−12%",
+        "n": 545,
+        "pct_recovered_within_20": 67.5,
+        "pct_group_D": 15.4,
+        "median_recovery_sessions": 5,
+        "small_sample": false
+      },
+      {
+        "bucket": "−12…−6%",
+        "n": 491,
+        "pct_recovered_within_20": 59.5,
+        "pct_group_D": 19.3,
+        "median_recovery_sessions": 6.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "−6…0% (gần đỉnh)",
+        "n": 740,
+        "pct_recovered_within_20": 60.4,
+        "pct_group_D": 26.4,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      }
+    ],
+    "breadth_pct_down": [
+      {
+        "bucket": "< 35% mã giảm (ngày yên tĩnh)",
+        "n": 309,
+        "pct_recovered_within_20": 68.3,
+        "pct_group_D": 19.4,
+        "median_recovery_sessions": 6,
+        "small_sample": false
+      },
+      {
+        "bucket": "35–50%",
+        "n": 995,
+        "pct_recovered_within_20": 63.7,
+        "pct_group_D": 20.6,
+        "median_recovery_sessions": 4.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "50–65%",
+        "n": 767,
+        "pct_recovered_within_20": 67.4,
+        "pct_group_D": 19.0,
+        "median_recovery_sessions": 5,
+        "small_sample": false
+      },
+      {
+        "bucket": "65–80%",
+        "n": 636,
+        "pct_recovered_within_20": 66.2,
+        "pct_group_D": 14.2,
+        "median_recovery_sessions": 5.0,
+        "small_sample": false
+      },
+      {
+        "bucket": "> 80% (ngày bán tháo diện rộng)",
+        "n": 18,
+        "pct_recovered_within_20": 72.2,
+        "pct_group_D": 11.1,
+        "median_recovery_sessions": 10.0,
+        "small_sample": true
+      }
+    ]
+  },
+  "extreme_strong": {
+    "counts": {
+      "n": 799,
+      "n_rec_le20": 408,
+      "n_not_rec_le20": 391,
+      "n_rec_le60": 563,
+      "n_dead_D": 236,
+      "n_extreme": 229,
+      "n_strong": 570
+    },
+    "medians": {
+      "gap_pct": {
+        "median_rec_le20": -6.02,
+        "median_not_rec_le20": -7.09,
+        "median_rec_le60": -6.24,
+        "median_dead_D": -7.2
+      },
+      "day_change_pct": {
+        "median_rec_le20": -5.469,
+        "median_not_rec_le20": -8.319,
+        "median_rec_le60": -5.854,
+        "median_dead_D": -8.535
+      },
+      "gap_filled_pct": {
+        "median_rec_le20": 20.122,
+        "median_not_rec_le20": -7.522,
+        "median_rec_le60": 11.584,
+        "median_dead_D": -9.313
+      },
+      "close_position": {
+        "median_rec_le20": 0.67,
+        "median_not_rec_le20": 0.443,
+        "median_rec_le60": 0.633,
+        "median_dead_D": 0.423
+      },
+      "close_vs_open_pct": {
+        "median_rec_le20": 1.415,
+        "median_not_rec_le20": -0.655,
+        "median_rec_le60": 0.912,
+        "median_dead_D": -1.054
+      },
+      "rel_volume": {
+        "median_rec_le20": 1.455,
+        "median_not_rec_le20": 2.029,
+        "median_rec_le60": 1.569,
+        "median_dead_D": 1.997
+      },
+      "ret_5d_pct": {
+        "median_rec_le20": 0.073,
+        "median_not_rec_le20": 1.36,
+        "median_rec_le60": -0.123,
+        "median_dead_D": 2.623
+      },
+      "ret_20d_pct": {
+        "median_rec_le20": 3.127,
+        "median_not_rec_le20": 4.764,
+        "median_rec_le60": 3.061,
+        "median_dead_D": 6.304
+      },
+      "distance_from_high60_pct": {
+        "median_rec_le20": -12.319,
+        "median_not_rec_le20": -7.917,
+        "median_rec_le60": -11.927,
+        "median_dead_D": -5.72
+      },
+      "volatility_20d_pct": {
+        "median_rec_le20": 4.235,
+        "median_not_rec_le20": 3.577,
+        "median_rec_le60": 4.015,
+        "median_dead_D": 3.701
+      },
+      "trend_vs_ma50_pct": {
+        "median_rec_le20": 3.97,
+        "median_not_rec_le20": 5.999,
+        "median_rec_le60": 3.607,
+        "median_dead_D": 8.215
+      },
+      "breadth_pct_down": {
+        "median_rec_le20": 50.0,
+        "median_not_rec_le20": 49.7,
+        "median_rec_le60": 50.0,
+        "median_dead_D": 49.6
+      },
+      "market_median_ret_pct": {
+        "median_rec_le20": -0.0,
+        "median_not_rec_le20": 0.0,
+        "median_rec_le60": -0.0,
+        "median_dead_D": -0.0
+      },
+      "cluster": {
+        "median_rec_le20": 37.0,
+        "median_not_rec_le20": 26,
+        "median_rec_le60": 34,
+        "median_dead_D": 26.0
+      },
+      "market_cap_b": {
+        "median_rec_le20": 61.37,
+        "median_not_rec_le20": 51.51,
+        "median_rec_le60": 61.25,
+        "median_dead_D": 50.81
+      },
+      "prev_close": {
+        "median_rec_le20": 142.225,
+        "median_not_rec_le20": 131.55,
+        "median_rec_le60": 133.61,
+        "median_dead_D": 161.005
+      }
+    },
+    "ranking_rec60_vs_D": [
+      {
+        "feature": "day_change_pct",
+        "median_rec_le60": -5.854,
+        "median_dead_D": -8.535,
+        "effect_size": 0.496
+      },
+      {
+        "feature": "close_vs_open_pct",
+        "median_rec_le60": 0.912,
+        "median_dead_D": -1.054,
+        "effect_size": 0.41
+      },
+      {
+        "feature": "distance_from_high60_pct",
+        "median_rec_le60": -11.927,
+        "median_dead_D": -5.72,
+        "effect_size": -0.395
+      },
+      {
+        "feature": "close_position",
+        "median_rec_le60": 0.633,
+        "median_dead_D": 0.423,
+        "effect_size": 0.375
+      },
+      {
+        "feature": "gap_pct",
+        "median_rec_le60": -6.24,
+        "median_dead_D": -7.2,
+        "effect_size": 0.358
+      },
+      {
+        "feature": "gap_filled_pct",
+        "median_rec_le60": 11.584,
+        "median_dead_D": -9.313,
+        "effect_size": 0.334
+      },
+      {
+        "feature": "ret_5d_pct",
+        "median_rec_le60": -0.123,
+        "median_dead_D": 2.623,
+        "effect_size": -0.277
+      },
+      {
+        "feature": "rel_volume",
+        "median_rec_le60": 1.569,
+        "median_dead_D": 1.997,
+        "effect_size": -0.26
+      },
+      {
+        "feature": "trend_vs_ma50_pct",
+        "median_rec_le60": 3.607,
+        "median_dead_D": 8.215,
+        "effect_size": -0.22
+      },
+      {
+        "feature": "cluster",
+        "median_rec_le60": 34,
+        "median_dead_D": 26.0,
+        "effect_size": 0.182
+      },
+      {
+        "feature": "ret_20d_pct",
+        "median_rec_le60": 3.061,
+        "median_dead_D": 6.304,
+        "effect_size": -0.16
+      },
+      {
+        "feature": "prev_close",
+        "median_rec_le60": 133.61,
+        "median_dead_D": 161.005,
+        "effect_size": -0.121
+      },
+      {
+        "feature": "volatility_20d_pct",
+        "median_rec_le60": 4.015,
+        "median_dead_D": 3.701,
+        "effect_size": 0.113
+      },
+      {
+        "feature": "market_cap_b",
+        "median_rec_le60": 61.25,
+        "median_dead_D": 50.81,
+        "effect_size": 0.099
+      },
+      {
+        "feature": "breadth_pct_down",
+        "median_rec_le60": 50.0,
+        "median_dead_D": 49.6,
+        "effect_size": 0.018
+      },
+      {
+        "feature": "market_median_ret_pct",
+        "median_rec_le60": -0.0,
+        "median_dead_D": -0.0,
+        "effect_size": 0.0
+      }
+    ]
+  }
+}

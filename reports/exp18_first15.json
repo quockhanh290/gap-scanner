@@ -1,0 +1,158 @@
+{
+ "train": {
+  "B0": {
+   "n": 440,
+   "win_pct": 56.1,
+   "mean_pct": 0.575,
+   "median_pct": 0.612
+  },
+  "M1": {
+   "rule": {
+    "n": 229,
+    "win_pct": 55.9,
+    "mean_pct": 0.424,
+    "median_pct": 0.541
+   },
+   "matched_B0": {
+    "n": 229,
+    "win_pct": 70.3,
+    "mean_pct": 2.093,
+    "median_pct": 1.96
+   }
+  },
+  "M2": {
+   "rule": {
+    "n": 235,
+    "win_pct": 56.2,
+    "mean_pct": 0.677,
+    "median_pct": 0.782
+   },
+   "matched_B0": {
+    "n": 235,
+    "win_pct": 65.1,
+    "mean_pct": 1.655,
+    "median_pct": 1.665
+   }
+  },
+  "M3": {
+   "rule": {
+    "n": 168,
+    "win_pct": 57.1,
+    "mean_pct": 0.671,
+    "median_pct": 0.45
+   },
+   "matched_B0": {
+    "n": 168,
+    "win_pct": 61.3,
+    "mean_pct": 1.145,
+    "median_pct": 0.963
+   }
+  },
+  "M4": {
+   "rule": {
+    "n": 178,
+    "win_pct": 53.4,
+    "mean_pct": 0.306,
+    "median_pct": 0.272
+   },
+   "matched_B0": {
+    "n": 178,
+    "win_pct": 73.0,
+    "mean_pct": 2.378,
+    "median_pct": 2.013
+   }
+  },
+  "M5": {
+   "rule": {
+    "n": 156,
+    "win_pct": 53.8,
+    "mean_pct": 0.441,
+    "median_pct": 0.308
+   },
+   "matched_B0": {
+    "n": 156,
+    "win_pct": 73.1,
+    "mean_pct": 2.665,
+    "median_pct": 2.246
+   }
+  }
+ },
+ "test": {
+  "B0": {
+   "n": 593,
+   "win_pct": 45.5,
+   "mean_pct": -0.346,
+   "median_pct": -0.438
+  },
+  "M1": {
+   "rule": {
+    "n": 268,
+    "win_pct": 45.9,
+    "mean_pct": -0.337,
+    "median_pct": -0.293
+   },
+   "matched_B0": {
+    "n": 268,
+    "win_pct": 62.3,
+    "mean_pct": 1.117,
+    "median_pct": 0.991
+   }
+  },
+  "M2": {
+   "rule": {
+    "n": 324,
+    "win_pct": 41.0,
+    "mean_pct": -0.656,
+    "median_pct": -0.622
+   },
+   "matched_B0": {
+    "n": 324,
+    "win_pct": 53.4,
+    "mean_pct": 0.365,
+    "median_pct": 0.225
+   }
+  },
+  "M3": {
+   "rule": {
+    "n": 229,
+    "win_pct": 45.0,
+    "mean_pct": -0.357,
+    "median_pct": -0.445
+   },
+   "matched_B0": {
+    "n": 229,
+    "win_pct": 49.8,
+    "mean_pct": 0.066,
+    "median_pct": -0.029
+   }
+  },
+  "M4": {
+   "rule": {
+    "n": 181,
+    "win_pct": 46.4,
+    "mean_pct": -0.183,
+    "median_pct": -0.267
+   },
+   "matched_B0": {
+    "n": 181,
+    "win_pct": 68.5,
+    "mean_pct": 1.809,
+    "median_pct": 1.739
+   }
+  },
+  "M5": {
+   "rule": {
+    "n": 159,
+    "win_pct": 47.8,
+    "mean_pct": -0.257,
+    "median_pct": -0.21
+   },
+   "matched_B0": {
+    "n": 159,
+    "win_pct": 72.3,
+    "mean_pct": 1.887,
+    "median_pct": 1.739
+   }
+  }
+ }
+}

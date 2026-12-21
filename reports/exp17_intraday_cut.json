@@ -1,0 +1,122 @@
+{
+ "train": {
+  "B0": {
+   "n": 440,
+   "win_pct": 56.1,
+   "mean_pct": 0.575,
+   "median_pct": 0.612
+  },
+  "X1": {
+   "n": 440,
+   "win_pct": 43.6,
+   "mean_pct": 0.373,
+   "median_pct": -0.545
+  },
+  "X2": {
+   "n": 440,
+   "win_pct": 42.0,
+   "mean_pct": 0.332,
+   "median_pct": -0.548
+  },
+  "X1_detail": {
+   "cut": {
+    "n": 173,
+    "win_pct": 0.0,
+    "mean_pct": -2.336,
+    "median_pct": -1.966
+   },
+   "cut_if_held": {
+    "n": 173,
+    "win_pct": 31.8,
+    "mean_pct": -1.821,
+    "median_pct": -1.514
+   },
+   "kept_b0": {
+    "n": 267,
+    "win_pct": 71.9,
+    "mean_pct": 2.128,
+    "median_pct": 2.03
+   }
+  },
+  "X2_detail": {
+   "cut": {
+    "n": 185,
+    "win_pct": 0.0,
+    "mean_pct": -2.443,
+    "median_pct": -2.013
+   },
+   "cut_if_held": {
+    "n": 185,
+    "win_pct": 33.5,
+    "mean_pct": -1.864,
+    "median_pct": -1.514
+   },
+   "kept_b0": {
+    "n": 255,
+    "win_pct": 72.5,
+    "mean_pct": 2.345,
+    "median_pct": 2.081
+   }
+  }
+ },
+ "test": {
+  "B0": {
+   "n": 593,
+   "win_pct": 45.5,
+   "mean_pct": -0.346,
+   "median_pct": -0.438
+  },
+  "X1": {
+   "n": 593,
+   "win_pct": 32.5,
+   "mean_pct": -0.398,
+   "median_pct": -0.954
+  },
+  "X2": {
+   "n": 593,
+   "win_pct": 33.4,
+   "mean_pct": -0.516,
+   "median_pct": -0.883
+  },
+  "X1_detail": {
+   "cut": {
+    "n": 293,
+    "win_pct": 0.0,
+    "mean_pct": -2.207,
+    "median_pct": -1.722
+   },
+   "cut_if_held": {
+    "n": 293,
+    "win_pct": 26.3,
+    "mean_pct": -2.102,
+    "median_pct": -1.924
+   },
+   "kept_b0": {
+    "n": 300,
+    "win_pct": 64.3,
+    "mean_pct": 1.369,
+    "median_pct": 1.109
+   }
+  },
+  "X2_detail": {
+   "cut": {
+    "n": 278,
+    "win_pct": 0.0,
+    "mean_pct": -2.492,
+    "median_pct": -1.902
+   },
+   "cut_if_held": {
+    "n": 278,
+    "win_pct": 25.9,
+    "mean_pct": -2.13,
+    "median_pct": -1.907
+   },
+   "kept_b0": {
+    "n": 315,
+    "win_pct": 62.9,
+    "mean_pct": 1.229,
+    "median_pct": 1.072
+   }
+  }
+ }
+}

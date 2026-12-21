@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "VRTX",
+    "gap": -0.08441466354676308,
+    "fill": 0.379462410751786,
+    "pos": 0.9726658476658482,
+    "relvol": 1.6027966241932814,
+    "dist60": -0.06502842151289889,
+    "close": 534.57,
+    "prev_close": 564.12,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": false
+    }
+  },
+  {
+    "symbol": "PANW",
+    "gap": -0.03566013365530407,
+    "fill": 1.8362204724409459,
+    "pos": 0.9825723248518647,
+    "relvol": 0.5564417126679639,
+    "dist60": -0.1516665510142715,
+    "close": 366.76,
+    "prev_close": 356.14,
+    "pass": true,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]

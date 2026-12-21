@@ -1,0 +1,42 @@
+{
+  "date": "12/08/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "T",
+      "name": "AT&T Inc.",
+      "market_cap": 154164194514.0,
+      "sector": "",
+      "date": "12/08/2026",
+      "prev_close": 22.98,
+      "open": 21.87,
+      "high": 22.92,
+      "low": 21.76,
+      "close": 22.89,
+      "gap_pct": -4.83,
+      "day_change_pct": -0.39,
+      "gap_filled_pct": 91.9,
+      "volume": 76110000.0,
+      "rel_volume": 1.77,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "MELI",
+      "name": "MercadoLibre, Inc. Common Stock",
+      "market_cap": 74990456034.0,
+      "sector": "",
+      "date": "12/08/2026",
+      "prev_close": 1467.1,
+      "open": 1417.5,
+      "high": 1482.02,
+      "low": 1414.37,
+      "close": 1479.13,
+      "gap_pct": -3.38,
+      "day_change_pct": 0.82,
+      "gap_filled_pct": 124.3,
+      "volume": 509028.0,
+      "rel_volume": 0.94,
+      "tier": "WATCH"
+    }
+  ]
+}

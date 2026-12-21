@@ -1,0 +1,56 @@
+[
+  {
+    "symbol": "NTES",
+    "gap": -0.05539137042978981,
+    "fill": -1.056402439024391,
+    "pos": 0.0035587188612100965,
+    "relvol": 2.6415610127174847,
+    "dist60": -0.19647779479326188,
+    "close": 104.94,
+    "prev_close": 118.43,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "WSM",
+    "gap": -0.06497750778576639,
+    "fill": -1.333136094674558,
+    "pos": 0.11790102955828577,
+    "relvol": 4.290011861938607,
+    "dist60": -0.19599198396793582,
+    "close": 220.66,
+    "prev_close": 260.09,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "WMT",
+    "gap": -0.028894472361808976,
+    "fill": 0.6413043478260881,
+    "pos": 0.7527173913043492,
+    "relvol": 1.379556381056759,
+    "dist60": -0.04384767106660592,
+    "close": 126.04,
+    "prev_close": 127.36,
+    "pass": false,
+    "gates": {
+      "gap": false,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": true,
+      "dist<=-10%": false
+    }
+  }
+]

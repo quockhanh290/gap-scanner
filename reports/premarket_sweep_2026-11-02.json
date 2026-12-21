@@ -1,0 +1,105 @@
+{
+  "checked": 581,
+  "hits": [
+    {
+      "symbol": "LITE",
+      "name": "Lumentum Holdings Inc. Common Stock",
+      "market_cap": 76153007039.0,
+      "sector": "",
+      "prev_close": 840.7,
+      "pre_last": 795.93,
+      "pre_gap_pct": -5.33,
+      "tier": "STRONG"
+    },
+    {
+      "symbol": "GH",
+      "name": "Guardant Health, Inc. Common Stock",
+      "market_cap": 23994275196.0,
+      "sector": "",
+      "prev_close": 178.8,
+      "pre_last": 172.25,
+      "pre_gap_pct": -3.66,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "ORCL",
+      "name": "Oracle Corporation Common Stock",
+      "market_cap": 395111583120.0,
+      "sector": "",
+      "prev_close": 130.67,
+      "pre_last": 126.1,
+      "pre_gap_pct": -3.5,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "MRVL",
+      "name": "Marvell Technology, Inc. Common Stock",
+      "market_cap": 172223160000.0,
+      "sector": "",
+      "prev_close": 196.4,
+      "pre_last": 189.72,
+      "pre_gap_pct": -3.4,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "VG",
+      "name": "Venture Global, Inc. Class A common stock",
+      "market_cap": 36976373266.0,
+      "sector": "",
+      "prev_close": 14.79,
+      "pre_last": 14.31,
+      "pre_gap_pct": -3.25,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "TEVA",
+      "name": "Teva Pharmaceutical Industries Limited Ordinary Shares",
+      "market_cap": 49047312176.0,
+      "sector": "",
+      "prev_close": 42.09,
+      "pre_last": 40.79,
+      "pre_gap_pct": -3.09,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "LNG",
+      "name": "Cheniere Energy, Inc. Common Stock",
+      "market_cap": 67452636872.0,
+      "sector": "",
+      "prev_close": 330.32,
+      "pre_last": 320.16,
+      "pre_gap_pct": -3.08,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "IMO",
+      "name": "Imperial Oil Limited Common Stock",
+      "market_cap": 66784193300.0,
+      "sector": "",
+      "prev_close": 138.1,
+      "pre_last": 133.86,
+      "pre_gap_pct": -3.07,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "TMUS",
+      "name": "T-Mobile US, Inc. Common Stock",
+      "market_cap": 165712601007.0,
+      "sector": "",
+      "prev_close": 156.44,
+      "pre_last": 151.68,
+      "pre_gap_pct": -3.04,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "CBOE",
+      "name": "Cboe Global Markets, Inc. Common Stock",
+      "market_cap": 37518545188.0,
+      "sector": "",
+      "prev_close": 335.53,
+      "pre_last": 325.42,
+      "pre_gap_pct": -3.01,
+      "tier": "WATCH"
+    }
+  ]
+}

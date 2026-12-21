@@ -1,0 +1,26 @@
+{
+  "date": "12/04/2026",
+  "candidates": [
+    {
+      "symbol": "FTNT",
+      "prev_close": 164.58,
+      "open": 171.17,
+      "close": 178.25,
+      "gap_pct": 4.0
+    },
+    {
+      "symbol": "RELX",
+      "prev_close": 40.32,
+      "open": 41.92,
+      "close": 41.98,
+      "gap_pct": 3.97
+    },
+    {
+      "symbol": "CPRT",
+      "prev_close": 27.77,
+      "open": 28.79,
+      "close": 28.38,
+      "gap_pct": 3.67
+    }
+  ]
+}

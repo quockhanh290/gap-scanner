@@ -1,0 +1,135 @@
+{
+ "events": 1033,
+ "no_cache": 0,
+ "bad": 0,
+ "halfday": 0,
+ "rules": {},
+ "train": {
+  "B0_all": {
+   "n": 440,
+   "win_pct": 56.1,
+   "mean_pct": 0.575,
+   "median_pct": 0.612
+  },
+  "R1": {
+   "rule": {
+    "n": 267,
+    "win_pct": 54.3,
+    "mean_pct": 0.062,
+    "median_pct": 0.334
+   },
+   "matched_B0": {
+    "n": 267,
+    "win_pct": 71.9,
+    "mean_pct": 2.128,
+    "median_pct": 2.03
+   }
+  },
+  "R2": {
+   "rule": {
+    "n": 106,
+    "win_pct": 53.8,
+    "mean_pct": -0.054,
+    "median_pct": 0.129
+   },
+   "matched_B0": {
+    "n": 106,
+    "win_pct": 82.1,
+    "mean_pct": 4.233,
+    "median_pct": 4.092
+   }
+  },
+  "R3": {
+   "rule": {
+    "n": 75,
+    "win_pct": 49.3,
+    "mean_pct": -0.306,
+    "median_pct": -0.009
+   },
+   "matched_B0": {
+    "n": 75,
+    "win_pct": 78.7,
+    "mean_pct": 3.078,
+    "median_pct": 3.056
+   }
+  },
+  "R4": {
+   "rule": {
+    "n": 412,
+    "win_pct": 55.6,
+    "mean_pct": 0.492,
+    "median_pct": 0.549
+   },
+   "matched_B0": {
+    "n": 412,
+    "win_pct": 55.6,
+    "mean_pct": 0.492,
+    "median_pct": 0.549
+   }
+  }
+ },
+ "test": {
+  "B0_all": {
+   "n": 593,
+   "win_pct": 45.5,
+   "mean_pct": -0.346,
+   "median_pct": -0.438
+  },
+  "R1": {
+   "rule": {
+    "n": 300,
+    "win_pct": 39.7,
+    "mean_pct": -0.518,
+    "median_pct": -0.637
+   },
+   "matched_B0": {
+    "n": 300,
+    "win_pct": 64.3,
+    "mean_pct": 1.369,
+    "median_pct": 1.109
+   }
+  },
+  "R2": {
+   "rule": {
+    "n": 117,
+    "win_pct": 35.9,
+    "mean_pct": -1.049,
+    "median_pct": -1.026
+   },
+   "matched_B0": {
+    "n": 117,
+    "win_pct": 78.6,
+    "mean_pct": 2.719,
+    "median_pct": 2.439
+   }
+  },
+  "R3": {
+   "rule": {
+    "n": 95,
+    "win_pct": 31.6,
+    "mean_pct": -1.356,
+    "median_pct": -1.211
+   },
+   "matched_B0": {
+    "n": 95,
+    "win_pct": 73.7,
+    "mean_pct": 1.842,
+    "median_pct": 1.774
+   }
+  },
+  "R4": {
+   "rule": {
+    "n": 577,
+    "win_pct": 45.9,
+    "mean_pct": -0.348,
+    "median_pct": -0.418
+   },
+   "matched_B0": {
+    "n": 577,
+    "win_pct": 45.9,
+    "mean_pct": -0.348,
+    "median_pct": -0.418
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+  "date": "11/13/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "BTSGU",
+      "name": "BrightSpring Health Services, Inc. Tangible Equity Unit",
+      "market_cap": 46174379215.0,
+      "sector": "",
+      "date": "11/13/2026",
+      "prev_close": 236.03,
+      "open": 226.34,
+      "high": 233.51,
+      "low": 226.34,
+      "close": 233.51,
+      "gap_pct": -4.11,
+      "day_change_pct": -1.07,
+      "gap_filled_pct": 74.0,
+      "volume": 6004.0,
+      "rel_volume": 0.11,
+      "tier": "WATCH"
+    },
+    {
+      "symbol": "NBIS",
+      "name": "Nebius Group N.V. Class A Ordinary Shares",
+      "market_cap": 33941530691.0,
+      "sector": "",
+      "date": "11/13/2026",
+      "prev_close": 128.64,
+      "open": 123.55,
+      "high": 123.97,
+      "low": 109.0,
+      "close": 115.88,
+      "gap_pct": -3.96,
+      "day_change_pct": -9.92,
+      "gap_filled_pct": -150.7,
+      "volume": 48811120.0,
+      "rel_volume": 1.6,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "($0.61)",
+        "eps_actual": "$0.30",
+        "surprise_pct": "149.18"
+      }
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc. Common Stock",
+      "market_cap": 875904997269.0,
+      "sector": "",
+      "date": "11/13/2026",
+      "prev_close": 585.3,
+      "open": 566.785,
+      "high": 571.14,
+      "low": 520.01,
+      "close": 534.06,
+      "gap_pct": -3.16,
+      "day_change_pct": -8.75,
+      "gap_filled_pct": -176.7,
+      "volume": 49387600.0,
+      "rel_volume": 1.04,
+      "tier": "WATCH"
+    }
+  ]
+}

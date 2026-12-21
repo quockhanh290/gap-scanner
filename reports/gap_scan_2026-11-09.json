@@ -1,0 +1,42 @@
+{
+  "date": "11/09/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation Common Stock",
+      "market_cap": 4305947000000.0,
+      "sector": "",
+      "date": "11/09/2026",
+      "prev_close": 186.64,
+      "open": 173.065,
+      "high": 179.92,
+      "low": 170.24,
+      "close": 178.67,
+      "gap_pct": -7.27,
+      "day_change_pct": -4.27,
+      "gap_filled_pct": 41.3,
+      "volume": 462719300.0,
+      "rel_volume": 3.4,
+      "tier": "STRONG"
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy Inc Common Stock Class A",
+      "market_cap": 53043515093.0,
+      "sector": "",
+      "date": "11/09/2026",
+      "prev_close": 128.93,
+      "open": 124.45,
+      "high": 129.365,
+      "low": 122.48,
+      "close": 125.59,
+      "gap_pct": -3.47,
+      "day_change_pct": -2.59,
+      "gap_filled_pct": 25.4,
+      "volume": 15441480.0,
+      "rel_volume": 0.91,
+      "tier": "WATCH"
+    }
+  ]
+}

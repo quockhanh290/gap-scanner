@@ -1,0 +1,38 @@
+[
+  {
+    "symbol": "NVDA",
+    "gap": -0.07313544792113147,
+    "fill": 0.41611721611721525,
+    "pos": 0.870867768595041,
+    "relvol": 3.3567467727208857,
+    "dist60": -0.2658503513169249,
+    "close": 178.67,
+    "prev_close": 186.64,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": true,
+      "pos>=0.6": true,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "MSTR",
+    "gap": -0.03474753742340808,
+    "fill": 0.25446428571428564,
+    "pos": 0.4513788098693758,
+    "relvol": 0.8997213009490259,
+    "dist60": -0.2663706992230854,
+    "close": 125.59,
+    "prev_close": 128.93,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]

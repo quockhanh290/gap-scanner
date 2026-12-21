@@ -1,0 +1,29 @@
+{
+  "date": "12/01/2026",
+  "checked": 591,
+  "hits": [
+    {
+      "symbol": "CPRT",
+      "name": "Copart, Inc. (DE) Common Stock",
+      "market_cap": 28004407424.0,
+      "sector": "",
+      "date": "12/01/2026",
+      "prev_close": 31.95,
+      "open": 30.37,
+      "high": 31.3,
+      "low": 29.96,
+      "close": 30.23,
+      "gap_pct": -4.95,
+      "day_change_pct": -5.38,
+      "gap_filled_pct": -8.9,
+      "volume": 21299780.0,
+      "rel_volume": 2.04,
+      "tier": "WATCH",
+      "earnings": {
+        "eps_forecast": "$0.40",
+        "eps_actual": "$0.37",
+        "surprise_pct": "-7.5"
+      }
+    }
+  ]
+}

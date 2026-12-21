@@ -1,0 +1,56 @@
+[
+  {
+    "symbol": "NBIS",
+    "gap": -0.03917910447761186,
+    "fill": -1.5317460317460339,
+    "pos": 0.4595858383433531,
+    "relvol": 1.5821232612176095,
+    "dist60": -0.5457467659741277,
+    "close": 115.88,
+    "prev_close": 128.64,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": false,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "AMD",
+    "gap": -0.03162480779087651,
+    "fill": -1.7682333873581866,
+    "pos": 0.27478975161353325,
+    "relvol": 1.030280382492944,
+    "dist60": -0.18899957480410623,
+    "close": 534.06,
+    "prev_close": 585.3,
+    "pass": false,
+    "gates": {
+      "gap": true,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  },
+  {
+    "symbol": "MRNA",
+    "gap": -0.026150853684892894,
+    "fill": -0.31900826446281194,
+    "pos": 0.17305699481865439,
+    "relvol": 0.7423006462281799,
+    "dist60": -0.204522792022792,
+    "close": 223.37,
+    "prev_close": 231.35,
+    "pass": false,
+    "gates": {
+      "gap": false,
+      "fill>=30": false,
+      "pos>=0.6": false,
+      "relvol<=1.5": true,
+      "dist<=-10%": true
+    }
+  }
+]
