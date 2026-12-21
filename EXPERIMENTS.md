@@ -294,3 +294,11 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
   - Bracket SL = open − 1×ATR14: train +0,69% · test **−0,05%** (median −0,84/−2,41; ~46–50% lệnh dính SL, 100 lệnh dính ngay trong ngày vào).
   - Bracket SL gương (open − gap): train +0,73% · test +0,16% (median +1,24/+0,03; tệ nhất −16/−21%).
   - **Đọc:** mã gap-down thường lún thêm trước khi hồi; stop gần bị quét rồi giá mới đi lên. Bracket cắt đuôi lỗ (tệ nhất −21% thay vì −40%) nhưng trả bằng gần hết lãi trung bình. Nhãn THĂM DÒ — chỉ dùng để chọn cấu hình cho sổ paper forward, không phải bằng chứng.
+
+## EXP-27 — Kết hợp mọi thông tin có tại 09:30 để chọn mã gap-down mua ở giá mở · ĐĂNG KÝ 2026-12-21 trước khi tính · `ĐANG CHẠY`
+- **Câu hỏi (Khanh):** gộp hết thông tin thì có lợi thế không? Kết quả cơ sở N (mua mọi gap ở giá mở, giữ 5 phiên) đã nhìn thấy → câu hỏi ở đây là CÓ CHỌN ĐƯỢC tập con tốt hơn N không, đo trên nửa test chưa dùng để học.
+- **Mục tiêu:** lãi ròng giữ 5 phiên mua ở giá mở (như N, phí 0,15%/chiều).
+- **12 đặc trưng, tất cả biết trước 09:30 (đóng băng):** gap%; pm_gap (giá nến cuối trước 09:30 / prev_close − 1); open_vs_pm (open / giá đó − 1); pm_trend (giá cuối trước 09:30 / open nến premarket đầu tiên − 1); log(khối lượng $ premarket + 1); dist_high60; dist_low60; ret5 (prev_close / close 5 phiên trước − 1); relvol_prev (vol phiên trước / TB 10 phiên trước đó); atr_pct (ATR14 / prev_close); breadth (số sự kiện cùng ngày); spy_gap (SPY open / close hôm trước − 1).
+- **Một mô hình duy nhất:** hồi quy ridge (λ = 10) trên đặc trưng chuẩn hoá bằng trung bình/độ lệch của TRAIN, mục tiêu cắt ±30%, học trên train. Ngưỡng "top 1/3" = phân vị 2/3 điểm số trên train; áp nguyên cho test.
+- **Chuẩn phán ghi trước:** `ỨNG VIÊN` chỉ khi ở TEST: TB nhóm top > TB mọi sự kiện test (N) VÀ khoảng tin cậy 90% của chênh lệch (bootstrap theo NGÀY, 2.000 lần) nằm trọn trên 0 VÀ TB nhóm top theo ngày > 0. Mô tả phụ (không phán): bảng 3 nhóm cho từng đặc trưng riêng lẻ (ngưỡng từ train), hệ số mô hình.
+- **Ngoài phạm vi (vòng sau nếu cần):** loại tin tức, cổ tức, biến động ngầm định — không có dữ liệu lịch sử trong tay.
