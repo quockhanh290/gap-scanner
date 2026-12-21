@@ -51,7 +51,6 @@ def consensus(symbol: str, http=requests) -> dict | None:
         session = http.Session() if hasattr(http, "Session") else http
         headers = {"User-Agent": "Mozilla/5.0 gap-scanner/1.0"}
         cookie_response = session.get("https://fc.yahoo.com", headers=headers, timeout=10)
-        cookie_response.raise_for_status()
         crumb_response = session.get("https://query1.finance.yahoo.com/v1/test/getcrumb",
                                      headers=headers, timeout=10)
         crumb_response.raise_for_status()

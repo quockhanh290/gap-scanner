@@ -4,7 +4,6 @@ import argparse
 import datetime as dt
 import json
 from pathlib import Path
-import time
 from zoneinfo import ZoneInfo
 
 from ib_async import IB, Stock
@@ -83,7 +82,7 @@ def _error(cfg, now_et, exc, exits_today=None):
 
 def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                   yahoo_pm_dollar_volume=yahoo.pm_dollar_volume,
-                  consensus_fn=yahoo.consensus, sleep=time.sleep,
+                  consensus_fn=yahoo.consensus, sleep=None,
                   clock=lambda: dt.datetime.now(ET)) -> dict:
     now_et = (now_et or dt.datetime.now(ET)).astimezone(ET)
     windows = {"0900": (dt.time(8, 55), dt.time(9, 20)),
@@ -113,6 +112,7 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
         symbols = list(dict.fromkeys([*universe, "SPY"]))
         ib = ib_factory()
         ib.connect(cfg.ib_host, cfg.ib_port, clientId=cfg.ib_client_id, readonly=True)
+        wait = sleep if sleep is not None else ib.sleep
         ib.reqMarketDataType(1)
         contracts = _contracts(ib, symbols, Path(cfg.home))
         snaps = {}
@@ -126,7 +126,7 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                                  "prev_close": getattr(ticker, "close", None),
                                  "last_trade": getattr(ticker, "lastTimestamp", None)}
             if offset + 50 < len(ordered):
-                sleep(1.5)
+                wait(1.5)
         watchlist = premarket.build_watchlist(snaps, universe, now_et)
         if mode == "0900":
             watchlist["exits_today"] = exits_today
@@ -145,7 +145,7 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                 break
             contract = contracts[item["symbol"]]
             stream = ib.reqMktData(contract, "165,236,456", False, False)
-            sleep(3)
+            wait(3)
             dividends = getattr(stream, "dividends", None)
             ext = {"high13": getattr(stream, "high13week", None),
                    "low13": getattr(stream, "low13week", None),
