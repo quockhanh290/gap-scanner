@@ -83,8 +83,19 @@ def enrich(item, ext, daily_bars, pm_dollar_volume, today, consensus=None) -> di
 
 def render(watchlist, mode) -> str:
     lines = [f"Pre-market watchlist: {watchlist['market']} ({watchlist['breadth']} gap-downs)"]
+    exits_today = watchlist.get("exits_today") or []
+    if exits_today:
+        lines.append("EXIT TODAY — sell at the close")
+        for exit_entry in exits_today:
+            details = [f"- {exit_entry['symbol']} {exit_entry['date']} entry {exit_entry['entry']:.2f}"]
+            if exit_entry["picked"]:
+                details.append("PICKED")
+            if exit_entry["B_status"] == "closed":
+                details.append("bracket already closed")
+            lines.append(" ".join(details))
     if not watchlist["items"]:
-        return lines[0] + "\nno gap-downs"
+        lines.append("no gap-downs")
+        return "\n".join(lines)
     for item in watchlist["items"]:
         lines.extend(["", f"{item['symbol']} {item['pm_gap_pct']:.1f}% at {item['pm_last']:.2f}"])
         ranges = item.get("range") or {}

@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from . import calendar
 from .reasons import validate
 
 
@@ -15,6 +16,19 @@ def _save(path: Path, book) -> None:
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(book, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     temporary.replace(path)
+
+
+def exits_due(book, today) -> list:
+    entries = book.get("entries", []) if isinstance(book, dict) else (book or [])
+    today = today.isoformat() if hasattr(today, "isoformat") else today
+    due = [
+        {"id": entry["id"], "symbol": entry["symbol"], "date": entry["date"],
+         "entry": entry["entry"], "picked": entry["picked"],
+         "B_status": entry["B"]["status"]}
+        for entry in entries
+        if calendar.nth_session_after(entry["date"], 5) == today
+    ]
+    return sorted(due, key=lambda entry: (not entry["picked"], entry["symbol"]))
 
 
 def record_entries(home, open_result):

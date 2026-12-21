@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from ib_async import IB, Stock
 
-from . import calendar, news, orders, premarket, yahoo
+from . import calendar, news, orders, paper_open, premarket, yahoo
 from .config import load_config
 from .notify import send
 from .universe import load_universe
@@ -62,10 +62,18 @@ def _date_string(value):
     return str(value) if value is not None else None
 
 
-def _error(cfg, now_et, exc):
+def _error(cfg, now_et, exc, exits_today=None):
     message = str(exc) or type(exc).__name__
+    body = message
+    if exits_today:
+        reminder = premarket.render(
+            {"market": "unavailable", "breadth": 0, "items": [],
+             "exits_today": exits_today},
+            "0900",
+        ).splitlines()
+        body += "\n" + "\n".join(reminder[1:-1])
     try:
-        send(cfg, "error", "Pre-market scan failed", message, now_et)
+        send(cfg, "error", "Pre-market scan failed", body, now_et)
     except Exception:
         pass
     return {"status": "error", "date": now_et.date().isoformat(), "error": message}
@@ -91,7 +99,13 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
             start_day = now_et.date() - dt.timedelta(days=120)
             return yahoo.fetch_bars(symbol, start_day.isoformat(), yesterday.isoformat(), cfg.home)[0]
     ib = None
+    exits_today = []
     try:
+        if mode == "0900":
+            book_path = Path(cfg.home) / "reports" / "paper_open_book.json"
+            book = (json.loads(book_path.read_text(encoding="utf-8"))
+                    if book_path.is_file() else [])
+            exits_today = paper_open.exits_due(book, today)
         universe = load_universe(Path(cfg.home) / "universe_2025_2026.txt")
         symbols = list(dict.fromkeys([*universe, "SPY"]))
         ib = ib_factory()
@@ -112,8 +126,10 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
             if offset + 50 < len(ordered):
                 sleep(1.5)
         watchlist = premarket.build_watchlist(snaps, universe, now_et)
+        if mode == "0900":
+            watchlist["exits_today"] = exits_today
         if watchlist["spy_pm_gap_pct"] is None:
-            return _error(cfg, now_et, "no pre-market trading seen")
+            return _error(cfg, now_et, "no pre-market trading seen", exits_today)
         enriched = []
         previous = _previous_session(now_et.date())
         since = dt.datetime.combine(previous, dt.time(16), tzinfo=ET).astimezone(UTC)
@@ -151,7 +167,7 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
              premarket.render(watchlist, mode), now_et, payload=watchlist)
         return watchlist
     except Exception as exc:
-        return _error(cfg, now_et, exc)
+        return _error(cfg, now_et, exc, exits_today)
     finally:
         if ib is not None:
             try:
