@@ -1,0 +1,325 @@
+{
+ "drops": {
+  "open_mismatch_gt1pct": 29,
+  "no_0930_bar": 9,
+  "not_gap_down_3pct_or_px_lt10": 1,
+  "bracket_entry_at_or_above_tp": 2,
+  "bracket_unresolved_40": 4,
+  "bracket_unresolved_30": 4
+ },
+ "events_clean": 1005,
+ "events_by_split": {
+  "test": 578,
+  "train": 427
+ },
+ "arms": {
+  "N_all_open_T5": {
+   "train": {
+    "n": 427,
+    "dates": 94,
+    "mean": 1.485,
+    "median": 0.419,
+    "win": 52.5,
+    "worst": -26.62,
+    "best": 50.07,
+    "top5_share_of_total": 0.29,
+    "date_mean": 0.419
+   },
+   "test": {
+    "n": 578,
+    "dates": 102,
+    "mean": 1.382,
+    "median": 1.032,
+    "win": 53.8,
+    "worst": -40.35,
+    "best": 42.64,
+    "top5_share_of_total": 0.23,
+    "date_mean": 0.206
+   }
+  },
+  "fill40_hold5": {
+   "train": {
+    "n": 200,
+    "dates": 62,
+    "mean": 1.258,
+    "median": -0.3,
+    "win": 48.5,
+    "worst": -28.45,
+    "best": 46.51,
+    "top5_share_of_total": 0.66,
+    "date_mean": 0.227
+   },
+   "test": {
+    "n": 208,
+    "dates": 69,
+    "mean": -0.73,
+    "median": -0.352,
+    "win": 47.6,
+    "worst": -32.49,
+    "best": 37.62,
+    "top5_share_of_total": null,
+    "date_mean": -0.723
+   },
+   "entry_minute_after_open_median": 21.0,
+   "triggered_share_of_events": 0.406
+  },
+  "fill40_M_open_same_events": {
+   "train": {
+    "n": 200,
+    "dates": 62,
+    "mean": 4.587,
+    "median": 2.758,
+    "win": 70.0,
+    "worst": -26.62,
+    "best": 50.07,
+    "top5_share_of_total": 0.2,
+    "date_mean": 3.592
+   },
+   "test": {
+    "n": 208,
+    "dates": 69,
+    "mean": 2.417,
+    "median": 2.477,
+    "win": 61.1,
+    "worst": -30.77,
+    "best": 41.34,
+    "top5_share_of_total": 0.31,
+    "date_mean": 2.474
+   }
+  },
+  "fill40_bracket": {
+   "train": {
+    "n": 199,
+    "dates": 61,
+    "mean": -0.153,
+    "median": 1.648,
+    "win": 54.8,
+    "worst": -11.23,
+    "best": 14.64,
+    "top5_share_of_total": null,
+    "date_mean": -0.138
+   },
+   "test": {
+    "n": 205,
+    "dates": 67,
+    "mean": -0.896,
+    "median": -1.138,
+    "win": 49.3,
+    "worst": -22.89,
+    "best": 10.3,
+    "top5_share_of_total": null,
+    "date_mean": -0.52
+   },
+   "exit_reasons": {
+    "test:sl": 56,
+    "test:sl_d0": 26,
+    "test:sl_gap": 18,
+    "test:time": 9,
+    "test:tp": 37,
+    "test:tp_d0": 45,
+    "test:tp_gap": 14,
+    "train:sl": 36,
+    "train:sl_d0": 26,
+    "train:sl_gap": 12,
+    "train:time": 25,
+    "train:tp": 36,
+    "train:tp_at_entry": 1,
+    "train:tp_d0": 50,
+    "train:tp_gap": 13
+   }
+  },
+  "fill40_hold3_descr": {
+   "train": {
+    "n": 200,
+    "dates": 62,
+    "mean": 1.285,
+    "median": 0.212,
+    "win": 50.0,
+    "worst": -26.02,
+    "best": 26.28,
+    "top5_share_of_total": 0.47,
+    "date_mean": 0.168
+   },
+   "test": {
+    "n": 208,
+    "dates": 69,
+    "mean": -2.175,
+    "median": -1.689,
+    "win": 42.3,
+    "worst": -26.07,
+    "best": 28.9,
+    "top5_share_of_total": null,
+    "date_mean": -1.465
+   }
+  },
+  "fill40_hold10_descr": {
+   "train": {
+    "n": 200,
+    "dates": 62,
+    "mean": 4.125,
+    "median": 1.081,
+    "win": 53.0,
+    "worst": -39.42,
+    "best": 70.94,
+    "top5_share_of_total": 0.34,
+    "date_mean": 1.917
+   },
+   "test": {
+    "n": 208,
+    "dates": 69,
+    "mean": -0.798,
+    "median": -0.595,
+    "win": 48.6,
+    "worst": -35.41,
+    "best": 43.56,
+    "top5_share_of_total": null,
+    "date_mean": -0.901
+   }
+  },
+  "fill30_hold5": {
+   "train": {
+    "n": 245,
+    "dates": 65,
+    "mean": 1.265,
+    "median": 0.094,
+    "win": 50.6,
+    "worst": -28.0,
+    "best": 46.51,
+    "top5_share_of_total": 0.55,
+    "date_mean": 0.697
+   },
+   "test": {
+    "n": 277,
+    "dates": 80,
+    "mean": -0.277,
+    "median": -0.096,
+    "win": 49.5,
+    "worst": -31.93,
+    "best": 37.62,
+    "top5_share_of_total": null,
+    "date_mean": -0.741
+   },
+   "entry_minute_after_open_median": 15.0,
+   "triggered_share_of_events": 0.519
+  },
+  "fill30_M_open_same_events": {
+   "train": {
+    "n": 245,
+    "dates": 65,
+    "mean": 4.054,
+    "median": 2.691,
+    "win": 67.8,
+    "worst": -26.62,
+    "best": 50.07,
+    "top5_share_of_total": 0.19,
+    "date_mean": 3.448
+   },
+   "test": {
+    "n": 277,
+    "dates": 80,
+    "mean": 2.372,
+    "median": 2.019,
+    "win": 59.6,
+    "worst": -30.77,
+    "best": 41.34,
+    "top5_share_of_total": 0.25,
+    "date_mean": 2.039
+   }
+  },
+  "fill30_bracket": {
+   "train": {
+    "n": 244,
+    "dates": 64,
+    "mean": -0.178,
+    "median": -0.139,
+    "win": 50.0,
+    "worst": -10.92,
+    "best": 15.49,
+    "top5_share_of_total": null,
+    "date_mean": -0.157
+   },
+   "test": {
+    "n": 274,
+    "dates": 78,
+    "mean": -0.929,
+    "median": -3.091,
+    "win": 41.6,
+    "worst": -22.51,
+    "best": 12.34,
+    "top5_share_of_total": null,
+    "date_mean": -0.828
+   },
+   "exit_reasons": {
+    "test:sl": 73,
+    "test:sl_d0": 57,
+    "test:sl_gap": 24,
+    "test:time": 16,
+    "test:tp": 43,
+    "test:tp_d0": 44,
+    "test:tp_gap": 17,
+    "train:sl": 54,
+    "train:sl_d0": 38,
+    "train:sl_gap": 15,
+    "train:time": 33,
+    "train:tp": 39,
+    "train:tp_at_entry": 1,
+    "train:tp_d0": 49,
+    "train:tp_gap": 15
+   }
+  },
+  "fill30_hold3_descr": {
+   "train": {
+    "n": 245,
+    "dates": 65,
+    "mean": 1.178,
+    "median": -0.002,
+    "win": 49.8,
+    "worst": -25.74,
+    "best": 26.28,
+    "top5_share_of_total": 0.43,
+    "date_mean": 0.543
+   },
+   "test": {
+    "n": 277,
+    "dates": 80,
+    "mean": -1.719,
+    "median": -1.308,
+    "win": 44.4,
+    "worst": -25.71,
+    "best": 28.9,
+    "top5_share_of_total": null,
+    "date_mean": -1.478
+   }
+  },
+  "fill30_hold10_descr": {
+   "train": {
+    "n": 245,
+    "dates": 65,
+    "mean": 3.836,
+    "median": 0.929,
+    "win": 52.7,
+    "worst": -39.04,
+    "best": 70.94,
+    "top5_share_of_total": 0.31,
+    "date_mean": 2.337
+   },
+   "test": {
+    "n": 277,
+    "dates": 80,
+    "mean": -0.824,
+    "median": -0.568,
+    "win": 48.0,
+    "worst": -43.59,
+    "best": 43.56,
+    "top5_share_of_total": null,
+    "date_mean": -0.62
+   }
+  }
+ },
+ "verdicts": {
+  "fill40_hold5": "FAIL",
+  "fill40_bracket": "FAIL",
+  "fill30_hold5": "FAIL",
+  "fill30_bracket": "FAIL"
+ }
+}
