@@ -122,3 +122,156 @@ gapscan-close.service/.timer (Mon..Fri 17:30 America/New_York), install.sh (venv
 ## Acceptance
 tests/ (written by the reviewer, not the implementer) must pass: python -m pytest tests -q. Add requirements.txt
 (ib_async, requests, pytest).
+
+## Round 3 (2026-12-21) — pre-open watchlist, order suggestions, open-entry paper book, on-demand news
+
+Why (measured, see EXPERIMENTS.md EXP-25..29): waiting for an intraday recovery gives the edge away; the only
+promising (exploratory, not forward-tested) rule is "buy gap-downs at the open, hold 5 sessions". So the owner
+decides BEFORE 09:30 with news in hand, enters at the open in Questrade, and a paper book tracks every name.
+Brackets: only "no stop" (A) and "TP prev close / SL open x 0.90" (B) are tracked. No 40%-recovery alerts.
+
+Hard constraints unchanged (read-only IBKR, no orders, no reqHistoricalData, nothing under /home/raits/raits).
+Every timestamp handled in ET via zoneinfo; IBKR news times are naive UTC.
+
+### gapscan/calendar.py
+- `NYSE_HOLIDAYS`: frozenset of ISO dates for 2026 and 2027 (full-day closures):
+  2026-01-01 01-19 02-16 04-03 05-25 06-19 07-03 09-07 11-26 12-25;
+  2027-01-01 01-18 02-15 03-26 05-31 06-18 07-05 09-06 11-25 12-24.
+- `is_session_day(date) -> bool`: weekday and not in NYSE_HOLIDAYS.
+- `nth_session_after(date, n) -> str`: the n-th session day strictly after date (n >= 1).
+
+### gapscan/premarket.py (pure)
+- `build_watchlist(snaps, universe, now_et, min_gap=-3.0, min_price=10.0) -> dict`
+  snaps: {symbol: {"last", "bid", "ask", "prev_close", "last_trade": aware datetime or None}}.
+  A snapshot is FRESH when last_trade is today (ET) at or after 04:00 ET and last, prev_close are finite > 0.
+  pm_gap_pct = (last / prev_close - 1) * 100. spread_pct = (ask - bid) / ((ask + bid) / 2) * 100 when both > 0,
+  else None. Items: fresh, prev_close >= min_price, pm_gap_pct <= min_gap (SPY never an item), sorted by
+  pm_gap_pct ascending then symbol. Each item: symbol, prev_close, pm_last, pm_gap_pct, spread_pct.
+  Result: {"date", "items", "breadth": len(items), "fresh": n_fresh, "universe_n",
+  "spy_pm_gap_pct": SPY's pm gap if SPY fresh else None,
+  "market": "stock-specific" if breadth <= 5 else "market-wide"}.
+- `enrich(item, ext, daily_bars, pm_dollar_volume, today) -> dict` (returns a new dict):
+  ext: {"high13","low13","high26","low26","high52","low52","halted","ex_div_date","ex_div_amount"} (any may be None).
+  daily_bars: Yahoo daily bars strictly before today (ascending). Adds:
+  "range": {"high52","low52","high26","low26","high13","low13"} copied from ext,
+  "pct_above_low52" = (pm_last / low52 - 1) * 100 or None, "dist_high60_pct" = (prev_close / max(high of last 60
+  bars) - 1) * 100 (None if < 30 bars), "relvol_prev" = volume of last bar / mean of the 10 non-zero volumes
+  before it (None if unavailable), "ret5_pct" = (last close / close 5 bars earlier - 1) * 100 (None if < 6 bars),
+  "pm_dollar_volume", and "flags": list in this order, each only when true:
+  "HIGH_PREV_VOLUME" (relvol_prev > 2), "HEAVY_PREMARKET" (pm_dollar_volume > 100_000_000),
+  "EX_DIVIDEND_TODAY" (ex_div_date == today), "WIDE_SPREAD" (spread_pct > 0.5), "HALTED" (halted truthy and != 0).
+- `render(watchlist, mode) -> str`: one block per item. Must contain for each item: the symbol, pm_gap_pct with one
+  decimal and a "%" (e.g. "-7.9%"), the line prefix "range: 52w" when low52/high52 known, the flags joined by
+  spaces, and the headlines under a line containing "news before". First line contains the market label.
+  In mode "0925" each item also contains the order line from orders.render_order (see below).
+
+### gapscan/orders.py (pure)
+- `suggest_order(ref_price, prev_close, today, account=40000.0, alloc=0.15, stop_frac=0.10) -> dict`:
+  {"limit": round(ref_price, 2), "shares": floor(account * alloc / ref_price), "notional": round(shares*ref,2),
+  "exit_date": calendar.nth_session_after(today, 5), "tp": round(prev_close, 2),
+  "sl": round(ref_price * (1 - stop_frac), 2)}.
+- `render_order(order) -> str` contains "BUY LMT {limit:.2f}", "{shares} sh", "TP {tp:.2f}", "SL {sl:.2f}",
+  and the exit_date.
+
+### gapscan/news.py
+- `clean_headline(text) -> str`: drop a leading "{...}" block and a leading "!" then strip.
+- `window(items, since_utc, before_utc) -> list`: keep items with since_utc < time < before_utc (item time naive
+  UTC or aware); return [{"utc": "YYYY-MM-DD HH:MM", "prov", "title"(cleaned), "article_id"}] oldest first.
+  This is the point-in-time guard: an item at or after before_utc is never returned.
+- `fetch(ib, con_id, since_utc, before_utc, n=20) -> list`: one ib.reqHistoricalNews(con_id,
+  "DJ-N+DJ-RTG+DJ-RTPRO+BRFG+BRFUPDN", start, end, n) where start = before_utc formatted
+  "%Y-%m-%d %H:%M:%S.0" and end = before_utc + 1 minute (IBKR returns the newest n items BEFORE start); then window().
+- `fetch_bodies(ib, items, limit=5) -> list`: ib.reqNewsArticle(prov, article_id) for at most `limit` items.
+
+### gapscan/premarket_run.py (runtime; `python -m gapscan.premarket_run 0900|0925`)
+`run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=..., yahoo_pm_dollar_volume=..., sleep=time.sleep)`
+- Allowed windows: mode "0900" 08:55–09:20 ET, mode "0925" 09:20–09:29 ET; outside -> RuntimeError (like open_scan).
+- Not a session day (calendar) -> {"status":"not_session"}, no connection, nothing written.
+- Connect readonly with cfg.ib_client_id; reqMarketDataType(1); cached conIds as in open_scan; snapshots for the
+  universe AND SPY via ib.reqTickers in batches of 50 (sleep 1.5 between batches). From each ticker read last, bid,
+  ask, close (prev close) and lastTimestamp (aware or None) into the snaps dict.
+- SPY not fresh -> status "error" ("no pre-market trading seen"), notify error, nothing else written.
+- For watchlist items ONLY: ib.reqMktData(contract, "165,236,456", False, False); sleep(3); read
+  high13week/low13week/high26week/low26week/high52week/low52week/halted/dividends(nextDate, nextAmount);
+  ib.cancelMktData(contract). Never stream for non-items.
+- For each item: news.fetch(ib, conId, since = previous session 16:00 ET in UTC, before = now in UTC, n=20);
+  yahoo_daily(symbol) -> bars; yahoo_pm_dollar_volume(symbol, today) -> float or None; enrich().
+- Write reports/premarket_{date}_{mode}.json (watchlist incl. enrichment; mode "0925" adds "order" per item from
+  orders.suggest_order(pm_last, prev_close, today, cfg.account_usd, cfg.alloc, cfg.stop_frac)).
+- notify.send(cfg, "watchlist", title, render(watchlist, mode), now_et, payload=watchlist). Zero items is still
+  a message ("no gap-downs").
+- Any exception -> status "error", notify error, never raise, always disconnect.
+
+### open_scan changes
+- Allowed window becomes 09:31–09:55 ET. deploy timer 09:31.
+- On status "ok": for every gap-down hit write the paper entries (paper_open.record_entries) and send one
+  notify level "confirm" whose body contains, per hit, the symbol, the real gap and orders.render_order
+  computed from the real open.
+
+### gapscan/paper_open.py
+- `record_entries(home, open_result)`: append to reports/paper_open_book.json entries
+  {"id": f"{date}-{symbol}", "symbol", "date", "entry": open, "prev_close", "picked": False, "reason": None,
+  "A": {"status": "open"}, "B": {"status": "open", "tp": round(prev_close,2), "sl": round(open*0.90, 2)}}.
+  Ids already present are not duplicated.
+- `settle(entry, day0_minutes, later_days, fee=0.0015) -> dict` returns {"A": ..., "B": ...}.
+  A: exit at close of later_days[4] (the 5th session after entry); fewer than 5 days -> {"status":"open"}.
+  B: day0_minutes are all 1-minute bars of the entry day from 09:30 to 15:59 (aware ET, ascending) — None means
+  not available yet -> {"status":"open","note":"no_day0_minutes"}. On each day0 bar: low <= sl -> exit at sl
+  ("sl_d0"), checked before high >= tp -> exit at tp ("tp_d0"). Days 1..5 (later_days): open <= sl -> exit at
+  open ("sl_gap"); open >= tp -> exit at open ("tp_gap"); low <= sl -> sl ("sl"); high >= tp -> tp ("tp");
+  day 5 without a hit -> close ("time"); fewer than 5 days without a hit -> {"status":"open"}.
+  Closed results: {"status":"closed","exit_date","exit_price","reason","net_pct"} with
+  net_pct = round((exit/entry - 1 - 2*fee) * 100, 4).
+- `update_book(book, minutes_by_id, daily_by_symbol, reasons, picks) -> book`: for each entry, settle variants
+  still open (closed ones are never recomputed); later_days = bars after entry date (ascending);
+  set "reason" from reasons[id] when present; set picked=True when id in picks.
+- `settle_from_disk(home, today, minute_fetch, daily_fetch)`: loads the book, fetches what open entries need
+  (minute_fetch(symbol, date) -> list|None; daily_fetch(symbol) -> bars), ingests reasons
+  (inbox/reasons/*.json, validated by reasons.validate) and picks (inbox/picks/*.json: {"ids": [...]}),
+  saves, returns the book. close_run must call settle_from_disk.
+
+### gapscan/reasons.py
+- CATALYST_TYPES (12, as orb_stocks/classify_catalysts.py), SUBSTANCE, MAGNITUDE enums.
+- `validate(obj) -> (ok: bool, error: str|None)`: requires "id" str, catalyst_type in CATALYST_TYPES,
+  is_idiosyncratic bool, catalyst_substance in SUBSTANCE, magnitude_signal in MAGNITUDE; if is_idiosyncratic is
+  False, catalyst_type must be "macro_or_sector_wide". Never deletes inbox files.
+
+### gapscan/more_news.py (Jarvis "read more news" button; `python -m gapscan.more_news SYMBOL LEVEL`)
+`run_more_news(cfg, symbol, level, now_et=None, ib_factory=IB, state_dir=None) -> dict` printed as JSON by main().
+- level: "body" (bodies of the latest overnight headlines, max 5 articles), "back3d" (headlines since 3 calendar
+  days before now, n=50).
+- `blocked(now_et) -> str|None`: returns a reason inside Track 1 windows (ET): 09:29–09:36, 09:58–10:05,
+  10:18–12:32, 13:43–15:57, 23:18–02:02 (crosses midnight); else None. Blocked -> {"status":"blocked","reason"}.
+- Daily cap 20 calls per ET date, counted in state_dir/more_news_{date}.count; over cap -> {"status":"capped"}.
+- Connects readonly with cfg.more_news_client_id (default 558). Never qualifies more than the one symbol.
+- Result {"status":"ok","symbol","level","headlines":[...],"bodies":[...]}.
+- deploy/jarvis_more_news.md documents an authorized_keys line with
+  command="/home/raits/gap-scanner/.venv/bin/python -m gapscan.more_news $SSH_ORIGINAL_COMMAND",no-pty,
+  no-port-forwarding,no-agent-forwarding,no-X11-forwarding (the wrapper must validate SYMBOL ^[A-Z.]{1,6}$ and
+  LEVEL in {body, back3d} before anything else).
+
+### notify / config / deploy
+- notify.send(cfg, level, title, body, when_et, payload=None): payload (if given) stored under "payload".
+- Config adds: account_usd=40000.0, alloc=0.15, stop_frac=0.10, more_news_client_id=558, sec_contact=None
+  (.env: ACCOUNT_USD, ALLOC, STOP_FRAC, MORE_NEWS_CLIENT_ID, SEC_CONTACT).
+- deploy: gapscan-premarket-0900.{service,timer} (Mon..Fri 09:00 ET), gapscan-premarket-0925 (09:25),
+  gapscan-open.timer 09:31, close 17:30; all Persistent=false; install.sh installs all.
+
+### Analyst consensus (added 2026-12-21, owner request)
+- `yahoo.consensus(symbol, http=requests) -> dict|None`: Yahoo quoteSummary modules recommendationTrend,financialData
+  (cookie from https://fc.yahoo.com + crumb from /v1/test/getcrumb, one session reused). Returns
+  {"key", "mean", "n", "target_mean", "now": {strongBuy,buy,hold,sell,strongSell} (period "0m"),
+  "prev": same for "-1m"}; any failure -> None (never raises). Unofficial endpoint: losing it must not break a run.
+- premarket_run passes consensus(symbol) to enrich (new keyword argument consensus=None); enrich stores it under
+  "consensus". render prints a line starting "consensus:" with key upper-case, mean, n and target when present.
+  No flag is derived from consensus (unmeasured).
+
+### Round 3 clarifications (binding for the tests)
+- `run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=..., yahoo_pm_dollar_volume=..., consensus_fn=yahoo.consensus, sleep=time.sleep)`.
+  The universe is read from cfg.home/universe_2025_2026.txt; SPY is always added to the snapshot request.
+  Streaming fields are read from the ticker returned by reqMktData after the injected sleep.
+- `run_more_news` validates first: symbol must match ^[A-Z][A-Z.]{0,5}$ and level must be "body" or "back3d",
+  otherwise {"status":"invalid"} with no connection. Then blocked(), then the cap, then connect.
+- `yahoo.pm_dollar_volume(symbol, today)`: Yahoo chart 1m includePrePost=true range=1d, sum of close*volume for
+  bars 04:00–09:29 ET of today; None on failure. Default for yahoo_pm_dollar_volume.
+- Default yahoo_daily(symbol) = fetch_bars(symbol, today-120 days, yesterday, cfg.home) bars (errors -> []).
