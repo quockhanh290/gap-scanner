@@ -313,3 +313,8 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 - **Chuẩn phán ghi trước:** `ỨNG VIÊN` chỉ khi TB(MỀM) > TB(CỨNG) ở CẢ train và test, VÀ TB(MỀM) ở test > 0 với khoảng tin cậy 90% bootstrap theo ngày nằm trọn trên 0. Mô tả phụ: bảng theo từng loại; nhóm khối lượng premarket > $106M (gợi ý từ EXP-27) cắt chéo với CỨNG/MỀM.
 - **Dừng ở bước tải tin (chưa phân loại, chưa tính lãi):** thử 10 sự kiện + dò độ sâu kho tin. Kho Dow Jones của IBKR (DJ-N, DJ-RTG) trả **0 tin** cho các ngày tháng 1–5/2026; lần dò trước thấy tin BMY sớm nhất 2026-08-07 → kho chỉ giữ ~4 tháng. Briefing chỉ còn vài dòng nâng/hạ hạng rải rác. Trong 335 sự kiện chỉ 94 nằm trong cửa sổ đó, toàn bộ ở nửa test → không làm được phép so train/test đã đăng ký. Không có lỗi hạn mức trong 10 + 12 yêu cầu đã gửi.
 - **Hệ quả:** tin IBKR dùng được cho VẬN HÀNH (tin báo hằng ngày) và sổ paper forward, không dùng được để kiểm lùi một năm. Nguồn kiểm lùi khả dĩ: hồ sơ 8-K SEC EDGAR (miễn phí, đủ năm, chỉ bắt "tin cứng" do công ty nộp; cần email liên hệ) hoặc kho tin Polygon (cần key riêng).
+
+## EXP-29 — "Giá mở trừ 10%" (thăm dò) · ĐĂNG KÝ 2026-12-21 trước khi tính
+- **(a) Bracket SL = open × 0,90:** như EXP-26 (vào giá mở, TP = prev_close, giữ tối đa 5 phiên, chạm SL tính trước, mở cửa xuyên mức thì ra ở giá mở), chỉ đổi SL.
+- **(b) Lệnh mua giới hạn = open × 0,90, hiệu lực trong ngày gap (09:30–15:59):** khớp ở giá giới hạn tại nến 1 phút đầu tiên có low ≤ mức đó; giữ tới đóng cửa phiên thứ 5 sau ngày gap, không stop. Báo tỉ lệ khớp.
+- Cùng 1.005 sự kiện, phí 0,15%/chiều, train/test như cũ. Nhãn THĂM DÒ — không dùng làm bằng chứng.
