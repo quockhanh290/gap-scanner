@@ -325,3 +325,13 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 - **Kết quả 5%** (`reports/exp29_open_minus5.json`, script = exp29_open_minus10.py với 0,95):
   - (a) SL −5%: train +0,53% · test **+0,005%** (median −0,31 / **−4,35**; thắng 49,6 / 43,8%). SL bị chạm 41% / 50% lệnh, phần lớn ngay ngày vào. Tệ hơn cả −10% lẫn không stop — stop càng gần càng bị quét trước cú hồi.
   - (b) Mua giới hạn −5%: khớp 80/427 (19%) · 118/578 (20%). TB +1,10% / +3,47% (median +1,98 / +0,43; thắng 60 / 52%; tệ nhất −18 / −25%). Train thấp hơn mua tất cả ở giá mở (+1,49), test cao hơn (+1,38) nhưng trung bình theo ngày chỉ +0,03 → dồn vào vài ngày. Không nhất quán.
+
+## EXP-31 — Sổ $50k, $7.500 mỗi lệnh: giới hạn chỗ và biến thể A/B ở mức danh mục (thăm dò) · ĐĂNG KÝ 2026-12-21 ~23:15 ET trước khi tính
+- **Vì sao:** Khanh đặt vốn $50k, 15%/lệnh = $7.500, sổ giấy đếm chỗ (6 chỗ = 50k/7,5k, chiếm chỗ khi B còn mở). EXP-25/26/29 chỉ đo theo từng lệnh; chưa ai đo ở mức danh mục, nơi giới hạn chỗ bỏ bớt lệnh — và EXP-27 gợi ý ngày nhiều mã cùng gap lại là ngày tốt, đúng những ngày giới hạn chỗ cắt nhiều nhất.
+- **Nhãn trung thực:** `THĂM DÒ`. Mọi lệnh đơn của dữ liệu này đã được nhìn (EXP-25/26/29), nên kết quả chỉ dùng để chọn cấu hình cho sổ giấy forward, không phải bằng chứng lợi thế.
+- **Sự kiện (đóng băng):** đúng 1.005 sự kiện sạch của EXP-25 (gap ≤ −3% lúc mở, prev_close ≥ $10, cùng luật loại bỏ), vào ở open nến 09:30. Phí 0,15%/chiều. Train ≤ 2026-04-30 / test ≥ 2026-05-01.
+- **Biến thể lệnh:** A = giữ tới đóng cửa phiên thứ 5, không stop. B = TP prev_close, SL open × 0,90, tối đa 5 phiên, luật chạm như EXP-29(a) (kể cả nến 09:30, chạm SL tính trước, mở cửa xuyên mức ra ở giá mở).
+- **Danh mục:** mỗi lệnh $7.500 cố định. 6 nhánh = {A, B} × {4 chỗ, 6 chỗ, không giới hạn (chỉ để so, cần thêm vốn)}. Trong một ngày, mã gap sâu nhất lấy chỗ trước (như máy quét). Lệnh chiếm chỗ từ ngày vào tới ngày ra; chỗ trống lại từ phiên SAU ngày ra (sáng hôm sau máy quét mới biết lệnh đã đóng). Mỗi nhánh chạy liên tục cả kỳ; số train/test tách theo ngày vào.
+- **Báo cho mỗi nhánh, train/test/cả kỳ:** số lệnh vào, số lệnh bị bỏ vì hết chỗ, tổng lãi ròng $, % trên $50k, TB mỗi lệnh, sụt giảm lớn nhất của vốn đánh giá theo giá đóng cửa hằng ngày ($ và % trên $50k), ngày tệ nhất, số tháng dương. Mốc so: SPY mua-giữ $50k cùng kỳ.
+- **Cách đọc ghi trước:** giữ cấu hình hiện tại (B, 6 chỗ) trừ khi một nhánh khác có tổng lãi $ cao hơn ở CẢ train và test VÀ sụt giảm lớn nhất không quá 1,5 lần của (B, 6 chỗ). Nhánh "không giới hạn" không được chọn (vượt vốn), chỉ để thấy giới hạn chỗ cắt bao nhiêu.
+- **Giới hạn đã biết:** giả định khớp ở giá mở (fill thật chưa kiểm — EXP-25: ~nửa số mã không quay lại giá mở sau 09:36); 1 năm dữ liệu, thị trường đi lên.
