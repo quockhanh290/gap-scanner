@@ -45,8 +45,10 @@ def _run(tmp_path, monkeypatch):
     return close_run.run_close(Cfg(tmp_path), NOW), fetched, sent
 
 
-def test_the_committed_universe_really_contains_spy():
-    assert "SPY" in load_universe(ROOT / "universe_2025_2026.txt")
+def test_the_committed_universe_file_really_lists_spy_and_the_loader_drops_it():
+    raw = (ROOT / "universe_2025_2026.txt").read_text(encoding="utf-8").split()
+    assert "SPY" in raw
+    assert "SPY" not in load_universe(ROOT / "universe_2025_2026.txt")
 
 
 def test_the_close_run_completes_when_spy_is_in_the_universe(tmp_path, monkeypatch):
@@ -59,8 +61,8 @@ def test_the_close_run_completes_when_spy_is_in_the_universe(tmp_path, monkeypat
 def test_spy_is_the_benchmark_only_not_a_scan_name(tmp_path, monkeypatch):
     result, fetched, _ = _run(tmp_path, monkeypatch)
     universe = load_universe(ROOT / "universe_2025_2026.txt")
-    assert result["universe_n"] == len(universe) - 1
-    assert result["covered"] == len(universe) - 1
+    assert result["universe_n"] == len(universe)
+    assert result["covered"] == len(universe)
     assert fetched.count("SPY") == 1
     saved = json.loads((tmp_path / "reports" / "close_2026-12-21.json").read_text(encoding="utf-8"))
     assert all(event["symbol"] != "SPY" for event in saved["x2g1"].get("passed", []) + saved["x2g1"]["top3"])

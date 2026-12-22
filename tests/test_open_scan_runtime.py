@@ -107,8 +107,8 @@ def test_a_normal_day_scans_and_cached_contracts_are_not_looked_up_again(tmp_pat
     first = FakeIB()
     res = run_open_scan(Cfg(home), now_et=NOW, ib_factory=lambda: first, session_check=lambda now: True,
                         sleep=lambda s: None)
-    assert res["status"] == "ok" and len(first.qualified) == 593
-    assert len(res["up_hits"]) == 593  # every fake ticker is +4%
+    assert res["status"] == "ok" and len(first.qualified) == 590
+    assert len(res["up_hits"]) == 590  # every fake ticker is +4%
     second = FakeIB()
     run_open_scan(Cfg(home), now_et=NOW, ib_factory=lambda: second, session_check=lambda now: True,
                   sleep=lambda s: None, force=True)

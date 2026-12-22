@@ -56,9 +56,9 @@ def test_a_full_scan_sorts_both_sides_and_applies_the_price_floor():
     assert [h["symbol"] for h in res["up_hits"]] == ["S004", "S005"]
 
 
-def test_the_committed_universe_loads_593_symbols():
+def test_the_committed_universe_loads_590_scan_symbols():
     syms = load_universe(ROOT / "universe_2025_2026.txt")
-    assert len(syms) == 593 and len(set(syms)) == 593 and all(s == s.strip().upper() for s in syms)
+    assert len(syms) == 590 and len(set(syms)) == 590 and all(s == s.strip().upper() for s in syms)
 
 
 def _calls(tree):

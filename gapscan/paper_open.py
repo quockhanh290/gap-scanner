@@ -155,10 +155,31 @@ def _real_result(entry, minute_bars, details):
             cutoff = whole_minute if cutoff == whole_minute else whole_minute + dt.timedelta(minutes=1)
         first_touch, low_after_order, verdict = _price_check(entry["entry"], minute_bars, cutoff)
     price = details["price"]
-    return {"order_time": order_time, "price": price, "qty": details["qty"],
+    result = {"order_time": order_time, "price": price, "qty": details["qty"],
             "vs_entry_pct": round((price / entry["entry"] - 1) * 100, 4),
             "first_touch": first_touch, "low_after_order": low_after_order,
             "verdict": verdict}
+    sold = details.get("sold")
+    if sold is not None:
+        sold_qty = sold["qty"]
+        sold_price = sold["price_total"] / sold_qty
+        if sold_qty > details["qty"]:
+            realized_usd = realized_pct = None
+            status = "oversold"
+        else:
+            realized_usd = round(
+                sold_qty * (sold_price - price) - sold["fees"]
+                - details["buy_fees"] * sold_qty / details["qty"],
+                2,
+            )
+            realized_pct = round(realized_usd / (price * sold_qty) * 100, 4)
+            status = "closed" if sold_qty == details["qty"] else "partial"
+        result["sold"] = {
+            "qty": sold_qty, "price": sold_price, "last_date": sold["last_date"],
+            "status": status, "realized_usd": realized_usd,
+            "realized_pct": realized_pct,
+        }
+    return result
 
 
 def settle(entry, day0_minutes, later_days, fee=0.0015, position_usd=POSITION_USD) -> dict:
@@ -260,22 +281,30 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch, position_usd=POSITI
                 reason_map[obj["id"]] = obj
         except (OSError, json.JSONDecodeError):
             continue
-    picks, pick_details = set(), {}
+    picks, pick_details, sell_fills = set(), {}, []
     for file in sorted((home / "inbox" / "picks").glob("*.json")):
         try:
             obj = json.loads(file.read_text(encoding="utf-8"))
             if isinstance(obj.get("ids"), list):
                 picks.update(value for value in obj["ids"] if isinstance(value, str))
             for fill in obj.get("fills", []):
-                if not isinstance(fill, dict) or str(fill.get("side", "")).lower() != "buy":
+                if not isinstance(fill, dict):
+                    continue
+                side = str(fill.get("side", "")).lower()
+                if side == "sell":
+                    sell_fills.append(fill)
+                    continue
+                if side != "buy":
                     continue
                 entry_id = f"{fill['date']}-{fill['symbol']}"
                 qty, price = fill["qty"], fill["price"]
                 detail = pick_details.setdefault(
-                    entry_id, {"order_time": None, "price_total": 0.0, "qty": 0}
+                    entry_id, {"order_time": None, "price_total": 0.0, "qty": 0,
+                               "buy_fees": 0.0}
                 )
                 detail["price_total"] += qty * price
                 detail["qty"] += qty
+                detail["buy_fees"] += fill.get("fee", 0.0)
                 order_time = fill.get("order_time")
                 if order_time is not None and (detail["order_time"] is None or
                                                dt.time.fromisoformat(order_time) <
@@ -283,6 +312,26 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch, position_usd=POSITI
                     detail["order_time"] = order_time
         except (OSError, json.JSONDecodeError, AttributeError):
             continue
+    entry_by_id = {entry["id"]: entry for entry in entries}
+    bought_entries = [entry_by_id[entry_id] for entry_id in pick_details
+                      if entry_id in entry_by_id]
+    unmatched_sells = []
+    for fill in sell_fills:
+        candidates = [entry for entry in bought_entries
+                      if entry["symbol"] == fill["symbol"] and entry["date"] <= fill["date"]]
+        if not candidates:
+            unmatched_sells.append({key: fill[key] for key in ("date", "symbol", "qty", "price")})
+            continue
+        matched = max(candidates, key=lambda entry: entry["date"])
+        sold = pick_details[matched["id"]].setdefault(
+            "sold", {"qty": 0, "price_total": 0.0, "fees": 0.0,
+                     "last_date": fill["date"]}
+        )
+        sold["qty"] += fill["qty"]
+        sold["price_total"] += fill["qty"] * fill["price"]
+        sold["fees"] += fill.get("fee", 0.0)
+        sold["last_date"] = max(sold["last_date"], fill["date"])
+    book["unmatched_sells"] = unmatched_sells
     for detail in pick_details.values():
         detail["price"] = detail.pop("price_total") / detail["qty"]
     minutes = {}

@@ -183,13 +183,15 @@ def test_the_read_key_gets_the_whole_book_and_the_last_close_date(tmp_path):
     before = sorted(p.as_posix() for p in tmp_path.rglob("*"))
     code, out = ssh(tmp_path, "read")
     assert code == 0
-    assert out == {"status": "ok", "entries": book["entries"], "last_close": "2026-12-22"}
+    assert out == {"status": "ok", "entries": book["entries"], "last_close": "2026-12-22",
+                   "unmatched_sells": []}
     assert sorted(p.as_posix() for p in tmp_path.rglob("*")) == before
     json.dumps(out)
 
 
 def test_an_empty_scanner_home_returns_an_empty_book_not_an_error(tmp_path):
-    assert ssh(tmp_path, "read") == (0, {"status": "ok", "entries": [], "last_close": None})
+    assert ssh(tmp_path, "read") == (0, {"status": "ok", "entries": [], "last_close": None,
+                                         "unmatched_sells": []})
 
 
 def test_a_corrupt_book_is_an_error_not_an_empty_book(tmp_path):
