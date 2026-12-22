@@ -171,7 +171,8 @@ def run_open_scan(
         result = evaluate_open(ticks, universe, now_et)
         _write_report(Path(cfg.home), result)
         if result["status"] == "ok":
-            record_entries(Path(cfg.home), result)
+            alert_at = max(now_et, dt.datetime.now(ET)).astimezone(ET)
+            record_entries(Path(cfg.home), result, alert_at=alert_at)
             (Path(cfg.home) / "reports" / ".gapscan_last_open").write_text(
                 result["date"] + "\n", encoding="utf-8")
             lines = []

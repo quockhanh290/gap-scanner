@@ -1,10 +1,17 @@
 """Persistent paper book for opening gap-down entries."""
 
+import datetime as dt
 import json
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from . import calendar
 from .reasons import validate
+
+
+ET = ZoneInfo("America/New_York")
+POSITION_USD = 6000.0
+FINAL_FILL_VERDICTS = {"sure", "touch_only", "no_fill"}
 
 
 def _entries(book):
@@ -31,7 +38,7 @@ def exits_due(book, today) -> list:
     return sorted(due, key=lambda entry: (not entry["picked"], entry["symbol"]))
 
 
-def record_entries(home, open_result):
+def record_entries(home, open_result, alert_at=None):
     path = Path(home) / "reports" / "paper_open_book.json"
     if path.is_file():
         try:
@@ -47,11 +54,14 @@ def record_entries(home, open_result):
         if entry_id in existing:
             continue
         entry, previous = hit["open"], hit["prev_close"]
-        entries.append({"id": entry_id, "symbol": hit["symbol"], "date": open_result["date"],
-                        "entry": entry, "prev_close": previous, "picked": False, "reason": None,
-                        "A": {"status": "open"},
-                        "B": {"status": "open", "tp": round(previous, 2),
-                              "sl": round(entry * 0.90, 2)}})
+        added = {"id": entry_id, "symbol": hit["symbol"], "date": open_result["date"],
+                 "entry": entry, "prev_close": previous, "picked": False, "reason": None,
+                 "A": {"status": "open"},
+                 "B": {"status": "open", "tp": round(previous, 2),
+                       "sl": round(entry * 0.90, 2)}}
+        if alert_at is not None:
+            added["fill"] = {"alert_at": alert_at.isoformat()}
+        entries.append(added)
         existing.add(entry_id)
     entries.sort(key=lambda item: (item["date"], item["symbol"]))
     _save(path, book)
@@ -59,8 +69,51 @@ def record_entries(home, open_result):
 
 
 def _closed(entry, date, price, reason, fee):
+    net_pct = round((price / entry["entry"] - 1 - 2 * fee) * 100, 4)
     return {"status": "closed", "exit_date": date, "exit_price": price, "reason": reason,
-            "net_pct": round((price / entry["entry"] - 1 - 2 * fee) * 100, 4)}
+            "net_pct": net_pct, "net_usd": round(POSITION_USD * net_pct / 100, 2)}
+
+
+def _fill_result(entry, minute_bars):
+    fill = entry.get("fill")
+    alert_value = fill.get("alert_at") if isinstance(fill, dict) else None
+    assumed = alert_value is None
+    if assumed:
+        alert_at = dt.datetime.combine(dt.date.fromisoformat(entry["date"]), dt.time(9, 36), ET)
+    else:
+        alert_at = dt.datetime.fromisoformat(alert_value)
+        if alert_at.tzinfo is None:
+            alert_at = alert_at.replace(tzinfo=ET)
+        alert_at = alert_at.astimezone(ET)
+
+    result = {"alert_at": alert_at.isoformat()}
+    if assumed:
+        result["alert_assumed"] = True
+
+    cutoff = alert_at.replace(second=0, microsecond=0)
+    if alert_at != cutoff:
+        cutoff += dt.timedelta(minutes=1)
+    eligible = []
+    for bar in minute_bars or []:
+        bar_time = bar["time"]
+        if bar_time.tzinfo is None:
+            bar_time = bar_time.replace(tzinfo=ET)
+        else:
+            bar_time = bar_time.astimezone(ET)
+        if bar_time >= cutoff:
+            eligible.append((bar_time, bar))
+    eligible.sort(key=lambda item: item[0])
+
+    if not eligible:
+        result.update(first_touch=None, low_after_alert=None, verdict="unknown")
+        return result
+    low_after_alert = min(bar["low"] for _, bar in eligible)
+    first_touch = next((bar_time.strftime("%H:%M") for bar_time, bar in eligible
+                        if bar["low"] <= entry["entry"]), None)
+    verdict = ("sure" if low_after_alert < entry["entry"] else
+               "touch_only" if low_after_alert == entry["entry"] else "no_fill")
+    result.update(first_touch=first_touch, low_after_alert=low_after_alert, verdict=verdict)
+    return result
 
 
 def settle(entry, day0_minutes, later_days, fee=0.0015) -> dict:
@@ -99,14 +152,40 @@ def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks):
             entry["reason"] = reasons[entry["id"]]
         if entry["id"] in picks:
             entry["picked"] = True
+        fill = entry.get("fill")
+        if not isinstance(fill, dict) or fill.get("verdict") not in FINAL_FILL_VERDICTS:
+            entry["fill"] = _fill_result(entry, minutes_by_id.get(entry["id"]))
         if entry["A"].get("status") != "open" and entry["B"].get("status") != "open":
+            for variant in ("A", "B"):
+                for key in list(entry[variant]):
+                    if key.startswith(("mark_", "unrealized_")):
+                        del entry[variant][key]
             continue
         bars = sorted(daily_by_symbol.get(entry["symbol"], []), key=lambda bar: bar["date"])
         result = settle(entry, minutes_by_id.get(entry["id"]),
                         [bar for bar in bars if bar["date"] > entry["date"]])
         for variant in ("A", "B"):
             if entry[variant].get("status") == "open":
-                entry[variant] = result[variant]
+                if result[variant].get("status") == "open":
+                    entry[variant].update(result[variant])
+                else:
+                    entry[variant] = result[variant]
+            if entry[variant].get("status") == "closed":
+                for key in list(entry[variant]):
+                    if key.startswith(("mark_", "unrealized_")):
+                        del entry[variant][key]
+
+        mark_bars = [bar for bar in bars if bar["date"] >= entry["date"]]
+        if mark_bars:
+            mark = mark_bars[-1]
+            unrealized_pct = round((mark["close"] / entry["entry"] - 1 - 2 * 0.0015) * 100, 4)
+            for variant in ("A", "B"):
+                if entry[variant].get("status") == "open":
+                    entry[variant].update(
+                        mark_date=mark["date"], mark_close=mark["close"],
+                        unrealized_pct=unrealized_pct,
+                        unrealized_usd=round(POSITION_USD * unrealized_pct / 100, 2),
+                    )
     return book
 
 
@@ -121,7 +200,9 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch):
     daily = {symbol: daily_fetch(symbol) for symbol in symbols}
     minutes = {}
     for entry in entries:
-        if entry["B"].get("status") == "open":
+        fill = entry.get("fill")
+        fill_is_final = isinstance(fill, dict) and fill.get("verdict") in FINAL_FILL_VERDICTS
+        if entry["B"].get("status") == "open" or not fill_is_final:
             minutes[entry["id"]] = minute_fetch(entry["symbol"], entry["date"])
     reason_map = {}
     for file in sorted((home / "inbox" / "reasons").glob("*.json")):

@@ -194,25 +194,46 @@ def _picks(stdin_bytes: bytes, home: Path) -> tuple[int, dict]:
     return _result("ok", dates=sorted(by_date))
 
 
+def _book(home: Path) -> tuple[int, dict]:
+    reports = home / "reports"
+    book_path = reports / "paper_open_book.json"
+    try:
+        if book_path.is_file():
+            book = json.loads(book_path.read_text(encoding="utf-8"))
+            entries = book.get("entries", []) if isinstance(book, dict) else book
+            if not isinstance(entries, list):
+                raise ValueError("paper_open_book.json entries must be a list")
+        else:
+            entries = []
+        close_path = reports / ".gapscan_last_close"
+        last_close = close_path.read_text(encoding="utf-8").strip() if close_path.is_file() else None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+        return _result("error", error=str(exc) or type(exc).__name__)
+    return _result("ok", entries=entries, last_close=last_close)
+
+
 def dispatch(role: str, command: str, stdin_bytes: bytes, cfg, news_fn=None, now_et=None) -> tuple[int, dict]:
     """Validate and run one command from a forced SSH key."""
     if role not in {"read", "write"}:
         return _result("invalid")
     tokens = command.split()
-    if not tokens or tokens[0] not in {"ping", "news", "reason", "picks"}:
+    if not tokens or tokens[0] not in {"ping", "news", "reason", "picks", "book"}:
         return _result("invalid")
-    expected = {"ping": 1, "news": 3, "reason": 1, "picks": 1}
+    expected = {"ping": 1, "news": 3, "reason": 1, "picks": 1, "book": 1}
     if len(tokens) != expected[tokens[0]]:
         return _result("invalid")
 
     name = tokens[0]
-    allowed = {"ping": {"read", "write"}, "news": {"read"}, "reason": {"write"}, "picks": {"write"}}
+    allowed = {"ping": {"read", "write"}, "news": {"read"}, "reason": {"write"},
+               "picks": {"write"}, "book": {"read"}}
     if role not in allowed[name]:
         return _result("forbidden")
     current = now_et or dt.datetime.now(ET)
 
     if name == "ping":
         return _result("ok", role=role, et=current.isoformat())
+    if name == "book":
+        return _book(Path(cfg.home))
     if name == "news":
         symbol, level = tokens[1:]
         if not SYMBOL.fullmatch(symbol) or level not in {"body", "back3d"}:
