@@ -341,7 +341,24 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
   - B 4 chỗ: +2.001 / +4.560 / +6.560 · sụt −10.144 (20%) · 209 lệnh.
   - **B 6 chỗ (hiện tại): +4.572 / −4.809 / −237** · sụt −11.300 (23%) · 296 lệnh, bỏ 709.
   - Không giới hạn (chỉ để so, cần tới 69 vị thế cùng lúc): A +107.480, B +33.560. TB mỗi lệnh khớp EXP-25 N (A 1,49/1,38%) và EXP-29a (B 0,56/0,36%) → mô phỏng nhất quán với các lần đo trước.
-  - SPY mua-giữ $50k: +2.683 / +3.380 / +3.734.
+  - SPY mua-giữ $50k: +2.683 (31/10→30/4) / +3.380 (1/5→29/10) / +3.734 (31/10→5/11, kéo tới ngày ra lệnh cuối; SPY −4,7% trong 29/10→5/11). Ba cửa sổ khác nhau nên không cộng được; đối chiếu: 1,0537 × 1,0028 × 1,0676 × 0,9527 = 1,0747 khớp cả kỳ (phiên VPS phát hiện lệch, 21/12).
 - **Theo cách đọc ghi trước:** không nhánh giới hạn nào thắng (B, 6 chỗ) ở cả hai nửa → giữ cấu hình hiện tại. Nhưng chính (B, 6 chỗ) lỗ ở nửa test và cả kỳ ≈ 0; các nhánh giới hạn đổi thứ hạng giữa hai nửa → khác biệt giữa chúng là nhiễu.
 - **Cơ chế (mô tả, từ sự kiện của EXP-27):** 60% sự kiện (599/988) rơi vào ngày có ≥ 7 mã cùng gap, và đó là nhóm lãi TB cao nhất (train +2,56%, test +1,82%/lệnh, giữ 5 phiên). Sổ 6 chỗ đầy ngay trong những ngày đó nên bỏ phần lớn chúng; TB mỗi lệnh của nhánh giới hạn chỉ còn 0,2–1,2% so với 1,43% khi lấy hết. Giới hạn chỗ cắt đúng phần lãi.
 - **Verdict:** `THĂM DÒ` — với $7.500/lệnh và 6 chỗ, sổ giấy không có lợi thế đo được trên năm dữ liệu này (cả kỳ: B 6 chỗ −$237, A 6 chỗ +$6.542 với sụt 26%; SPY +$3.734). Hướng đáng đăng ký tiếp (chưa tính): chia vốn theo số mã trong ngày thay vì $7.500 cố định, để không bỏ ngày nhiều mã.
+
+## EXP-32 — Grid điều kiện chọn mã khi sổ chỉ có 6 chỗ (thăm dò, có hàng rào chọn-theo-may) · ĐĂNG KÝ 2026-12-22 ~00:00 ET trước khi tính
+- **Vì sao:** EXP-31: sổ 6 chỗ × $7.500 bỏ phần lớn ngày nhiều mã; ưu tiên hiện tại (gap sâu nhất) không có cơ sở (gap đổi chiều giữa hai nửa ở EXP-27). Khanh yêu cầu grid search điều kiện chọn tín hiệu.
+- **Nhãn:** `THĂM DÒ`. Mọi đặc trưng đã được nhìn ở EXP-27 trên chính dữ liệu này. Cấp cao nhất có thể đạt: ỨNG VIÊN cho sổ giấy forward.
+- **Sự kiện, lệnh, danh mục:** như EXP-31 (1.005 sự kiện; A giữ 5 phiên; B TP prev_close / SL open×0,90; $7.500/lệnh; **6 chỗ**; chỗ trống từ phiên sau ngày ra; phí 0,15%/chiều). Chỉ dùng sự kiện có đủ 12 đặc trưng của EXP-27 (ghép theo mã + ngày; báo số bị loại).
+- **Đặc trưng:** đúng 12 đặc trưng của EXP-27 (đều biết trước 09:30), không thêm.
+- **Grid (đóng băng), mỗi cấu hình chạy cho cả A và B:**
+  - G1 — thứ tự ưu tiên: 12 đặc trưng × 2 chiều (tăng/giảm) = 24 cách xếp hạng; hoà thì theo mã.
+  - G2 — điều kiện lọc: 12 đặc trưng × 3 nhóm (dưới / giữa / trên 1/3, ngưỡng tính trên TRAIN) = 36 bộ lọc; mã không qua lọc thì không vào sổ; trong ngày ưu tiên gap sâu nhất như hiện tại.
+  - Mốc: cấu hình hiện tại (lọc không gì, ưu tiên gap sâu nhất).
+  - Tổng 60 cấu hình × 2 biến thể = 120.
+- **Chọn:** với mỗi biến thể, cấu hình có tổng lãi $ cao nhất ở TRAIN. TEST chỉ đọc cho cấu hình được chọn.
+- **Hai phép so ngẫu nhiên (đóng băng):**
+  - (R) ưu tiên ngẫu nhiên: 200 lần xáo thứ tự trong ngày, không lọc → dải phân vị của tổng lãi test.
+  - (S) chọn-theo-may: 200 lần, xáo giá trị đặc trưng giữa các sự kiện (giữ nguyên kết quả lệnh), chạy lại cả grid, lấy cấu hình tốt nhất ở train, ghi lãi test của nó → phân phối "tốt nhất trong 60 khi không có tín hiệu".
+- **Chuẩn phán ghi trước:** `ỨNG VIÊN` chỉ khi cấu hình được chọn có lãi test > phân vị 95% của (R) VÀ > phân vị 95% của (S) VÀ lãi test > lãi test của cấu hình hiện tại VÀ sụt vốn cả kỳ không quá 1,5 lần cấu hình hiện tại. Thiếu một điều → không đổi cấu hình máy quét.
+- **Báo:** bảng 60 cấu hình × 2 biến thể (train/test $, số lệnh), cấu hình được chọn, hai dải ngẫu nhiên, phân vị của cấu hình được chọn trong mỗi dải.
