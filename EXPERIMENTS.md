@@ -335,3 +335,13 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 - **Báo cho mỗi nhánh, train/test/cả kỳ:** số lệnh vào, số lệnh bị bỏ vì hết chỗ, tổng lãi ròng $, % trên $50k, TB mỗi lệnh, sụt giảm lớn nhất của vốn đánh giá theo giá đóng cửa hằng ngày ($ và % trên $50k), ngày tệ nhất, số tháng dương. Mốc so: SPY mua-giữ $50k cùng kỳ.
 - **Cách đọc ghi trước:** giữ cấu hình hiện tại (B, 6 chỗ) trừ khi một nhánh khác có tổng lãi $ cao hơn ở CẢ train và test VÀ sụt giảm lớn nhất không quá 1,5 lần của (B, 6 chỗ). Nhánh "không giới hạn" không được chọn (vượt vốn), chỉ để thấy giới hạn chỗ cắt bao nhiêu.
 - **Giới hạn đã biết:** giả định khớp ở giá mở (tỉ lệ khớp thật sau giờ báo chưa đo trên dữ liệu lịch sử); 1 năm dữ liệu, thị trường đi lên.
+- **Kết quả** (`exp31_portfolio.py`, `reports/exp31_portfolio.json`; 1.005 sự kiện, tự kiểm đạt; dùng cache Yahoo, không tải mới). Lãi ròng $ (train / test / cả kỳ), sụt vốn lớn nhất cả kỳ:
+  - A 4 chỗ: +950 / +7.227 / +8.177 · sụt −11.551 (23% của $50k) · 156 lệnh, bỏ 849.
+  - A 6 chỗ: +3.804 / +2.739 / +6.542 · sụt −13.027 (26%) · 230 lệnh, bỏ 775.
+  - B 4 chỗ: +2.001 / +4.560 / +6.560 · sụt −10.144 (20%) · 209 lệnh.
+  - **B 6 chỗ (hiện tại): +4.572 / −4.809 / −237** · sụt −11.300 (23%) · 296 lệnh, bỏ 709.
+  - Không giới hạn (chỉ để so, cần tới 69 vị thế cùng lúc): A +107.480, B +33.560. TB mỗi lệnh khớp EXP-25 N (A 1,49/1,38%) và EXP-29a (B 0,56/0,36%) → mô phỏng nhất quán với các lần đo trước.
+  - SPY mua-giữ $50k: +2.683 / +3.380 / +3.734.
+- **Theo cách đọc ghi trước:** không nhánh giới hạn nào thắng (B, 6 chỗ) ở cả hai nửa → giữ cấu hình hiện tại. Nhưng chính (B, 6 chỗ) lỗ ở nửa test và cả kỳ ≈ 0; các nhánh giới hạn đổi thứ hạng giữa hai nửa → khác biệt giữa chúng là nhiễu.
+- **Cơ chế (mô tả, từ sự kiện của EXP-27):** 60% sự kiện (599/988) rơi vào ngày có ≥ 7 mã cùng gap, và đó là nhóm lãi TB cao nhất (train +2,56%, test +1,82%/lệnh, giữ 5 phiên). Sổ 6 chỗ đầy ngay trong những ngày đó nên bỏ phần lớn chúng; TB mỗi lệnh của nhánh giới hạn chỉ còn 0,2–1,2% so với 1,43% khi lấy hết. Giới hạn chỗ cắt đúng phần lãi.
+- **Verdict:** `THĂM DÒ` — với $7.500/lệnh và 6 chỗ, sổ giấy không có lợi thế đo được trên năm dữ liệu này (cả kỳ: B 6 chỗ −$237, A 6 chỗ +$6.542 với sụt 26%; SPY +$3.734). Hướng đáng đăng ký tiếp (chưa tính): chia vốn theo số mã trong ngày thay vì $7.500 cố định, để không bỏ ngày nhiều mã.

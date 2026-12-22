@@ -1,0 +1,335 @@
+{
+  "arms": {
+    "A_cap4": {
+      "all": {
+        "max_drawdown_pct": 23.102,
+        "max_drawdown_usd": 11550.77,
+        "max_open_positions": 4,
+        "mean_net_usd_per_trade": 52.41,
+        "months_positive": 6,
+        "months_total": 14,
+        "pct_on_50k": 16.353,
+        "skipped_full": 849,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 156,
+        "total_net_usd": 8176.72,
+        "worst_day_usd": -2198.73
+      },
+      "test": {
+        "mean_net_usd_per_trade": 91.48,
+        "pct_on_50k": 14.453,
+        "skipped_full": 499,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 79,
+        "total_net_usd": 7226.71
+      },
+      "train": {
+        "mean_net_usd_per_trade": 12.34,
+        "pct_on_50k": 1.9,
+        "skipped_full": 350,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 77,
+        "total_net_usd": 950.01
+      }
+    },
+    "A_cap6": {
+      "all": {
+        "max_drawdown_pct": 26.054,
+        "max_drawdown_usd": 13026.78,
+        "max_open_positions": 6,
+        "mean_net_usd_per_trade": 28.44,
+        "months_positive": 7,
+        "months_total": 14,
+        "pct_on_50k": 13.084,
+        "skipped_full": 775,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 230,
+        "total_net_usd": 6542.04,
+        "worst_day_usd": -3690.65
+      },
+      "test": {
+        "mean_net_usd_per_trade": 23.41,
+        "pct_on_50k": 5.477,
+        "skipped_full": 461,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 117,
+        "total_net_usd": 2738.51
+      },
+      "train": {
+        "mean_net_usd_per_trade": 33.66,
+        "pct_on_50k": 7.607,
+        "skipped_full": 314,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 113,
+        "total_net_usd": 3803.53
+      }
+    },
+    "A_capunlimited": {
+      "all": {
+        "max_drawdown_pct": 68.461,
+        "max_drawdown_usd": 34230.66,
+        "max_open_positions": 69,
+        "mean_net_usd_per_trade": 106.94,
+        "months_positive": 6,
+        "months_total": 14,
+        "pct_on_50k": 214.959,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 1005,
+        "total_net_usd": 107479.7,
+        "worst_day_usd": -20907.0
+      },
+      "test": {
+        "mean_net_usd_per_trade": 103.69,
+        "pct_on_50k": 119.863,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 578,
+        "total_net_usd": 59931.27
+      },
+      "train": {
+        "mean_net_usd_per_trade": 111.35,
+        "pct_on_50k": 95.097,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 427,
+        "total_net_usd": 47548.43
+      }
+    },
+    "B_cap4": {
+      "all": {
+        "max_drawdown_pct": 20.289,
+        "max_drawdown_usd": 10144.46,
+        "max_open_positions": 4,
+        "mean_net_usd_per_trade": 31.39,
+        "months_positive": 8,
+        "months_total": 14,
+        "pct_on_50k": 13.121,
+        "skipped_full": 796,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 209,
+        "total_net_usd": 6560.41,
+        "worst_day_usd": -2153.05
+      },
+      "test": {
+        "mean_net_usd_per_trade": 41.08,
+        "pct_on_50k": 9.12,
+        "skipped_full": 467,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 111,
+        "total_net_usd": 4559.79
+      },
+      "train": {
+        "mean_net_usd_per_trade": 20.41,
+        "pct_on_50k": 4.001,
+        "skipped_full": 329,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 98,
+        "total_net_usd": 2000.62
+      }
+    },
+    "B_cap6": {
+      "all": {
+        "max_drawdown_pct": 22.6,
+        "max_drawdown_usd": 11300.03,
+        "max_open_positions": 6,
+        "mean_net_usd_per_trade": -0.8,
+        "months_positive": 6,
+        "months_total": 14,
+        "pct_on_50k": -0.474,
+        "skipped_full": 709,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 296,
+        "total_net_usd": -237.02,
+        "worst_day_usd": -2949.84
+      },
+      "test": {
+        "mean_net_usd_per_trade": -30.24,
+        "pct_on_50k": -9.617,
+        "skipped_full": 419,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 159,
+        "total_net_usd": -4808.75
+      },
+      "train": {
+        "mean_net_usd_per_trade": 33.37,
+        "pct_on_50k": 9.143,
+        "skipped_full": 290,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 137,
+        "total_net_usd": 4571.73
+      }
+    },
+    "B_capunlimited": {
+      "all": {
+        "max_drawdown_pct": 64.263,
+        "max_drawdown_usd": 32131.41,
+        "max_open_positions": 62,
+        "mean_net_usd_per_trade": 33.39,
+        "months_positive": 7,
+        "months_total": 14,
+        "pct_on_50k": 67.121,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-11-05",
+          "net_usd": 3734.28,
+          "pct_on_50k": 7.469,
+          "start_date": "2025-10-31"
+        },
+        "taken": 1005,
+        "total_net_usd": 33560.38,
+        "worst_day_usd": -14645.56
+      },
+      "test": {
+        "mean_net_usd_per_trade": 27.03,
+        "pct_on_50k": 31.247,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-10-29",
+          "net_usd": 3379.59,
+          "pct_on_50k": 6.759,
+          "start_date": "2026-05-01"
+        },
+        "taken": 578,
+        "total_net_usd": 15623.64
+      },
+      "train": {
+        "mean_net_usd_per_trade": 42.01,
+        "pct_on_50k": 35.873,
+        "skipped_full": 0,
+        "spy_buy_hold": {
+          "end_date": "2026-04-30",
+          "net_usd": 2683.05,
+          "pct_on_50k": 5.366,
+          "start_date": "2025-10-31"
+        },
+        "taken": 427,
+        "total_net_usd": 17936.74
+      }
+    }
+  },
+  "clean_events": 1005,
+  "config": {
+    "fee_each_way": 0.0015,
+    "split": "2026-04-30",
+    "starting_equity_usd": 50000.0,
+    "trade_usd": 7500.0
+  },
+  "drops": {
+    "no_0930_bar": 9,
+    "not_gap_down_3pct_or_px_lt10": 1,
+    "open_mismatch_gt1pct": 29
+  },
+  "exit_reasons_B": {
+    "test:sl": 118,
+    "test:sl_d0": 17,
+    "test:sl_gap": 9,
+    "test:time": 195,
+    "test:tp": 138,
+    "test:tp_d0": 47,
+    "test:tp_gap": 54,
+    "train:sl": 44,
+    "train:sl_d0": 12,
+    "train:sl_gap": 13,
+    "train:time": 203,
+    "train:tp": 81,
+    "train:tp_d0": 52,
+    "train:tp_gap": 22
+  },
+  "outcome_events": {
+    "A": 1005,
+    "B": 1005
+  },
+  "self_check": {
+    "all_checks_pass": true,
+    "clean_events_about_1005": 1005,
+    "taken_plus_skipped_equals_outcomes": {
+      "A_cap4": true,
+      "A_cap6": true,
+      "A_capunlimited": true,
+      "B_cap4": true,
+      "B_cap6": true,
+      "B_capunlimited": true
+    },
+    "unlimited_cap_skipped_full_zero": true,
+    "unlimited_trade_sum_equals_total": {
+      "A_capunlimited": true,
+      "B_capunlimited": true
+    }
+  }
+}
