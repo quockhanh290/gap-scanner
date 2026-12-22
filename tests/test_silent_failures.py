@@ -188,3 +188,54 @@ def test_premarket_logs_when_the_error_report_cannot_be_written(tmp_path, monkey
     assert out["status"] == "error"
     text = " ".join(r.getMessage() + (r.exc_text or "") for r in caplog.records)
     assert "disk full" in text, "the failed error report itself must be logged"
+
+
+# ---------- a hanging Jarvis costs at most one attempt per send ----------
+
+class Hang:
+    def __init__(self, ok_first=0):
+        self.calls, self.ok_first = [], ok_first
+
+    def __call__(self, url, json=None, headers=None, timeout=None):
+        self.calls.append((json["title"], timeout))
+        if len(self.calls) <= self.ok_first:
+            class Response:
+                status_code = 200
+
+                def raise_for_status(self):
+                    pass
+            return Response()
+        raise TimeoutError("read timed out")
+
+
+def seed_backlog(tmp_path, monkeypatch, n):
+    monkeypatch.setattr(notify.requests, "post", Post(fail=True))
+    for i in range(n):
+        notify.send(cfg(tmp_path), "info", f"old {i:02d}", "x", T1)
+    assert notify.unsent_count(cfg(tmp_path)) == n
+
+
+def test_with_jarvis_hanging_one_send_makes_one_attempt_and_keeps_everything_in_order(tmp_path, monkeypatch):
+    seed_backlog(tmp_path, monkeypatch, 20)
+    hang = Hang()
+    monkeypatch.setattr(notify.requests, "post", hang)
+    assert notify.send(cfg(tmp_path), "error", "new", "y", T2) is False
+    assert len(hang.calls) == 1 and hang.calls[0][0] == "old 00"
+    assert [m["title"] for m in unsent(tmp_path)] == [f"old {i:02d}" for i in range(20)] + ["new"]
+
+
+def test_backlog_delivery_stops_at_the_first_failure(tmp_path, monkeypatch):
+    seed_backlog(tmp_path, monkeypatch, 5)
+    hang = Hang(ok_first=2)
+    monkeypatch.setattr(notify.requests, "post", hang)
+    assert notify.send(cfg(tmp_path), "error", "new", "y", T2) is False
+    assert [c[0] for c in hang.calls] == ["old 00", "old 01", "old 02"]
+    assert [m["title"] for m in unsent(tmp_path)] == ["old 02", "old 03", "old 04", "new"]
+
+
+def test_posts_use_a_short_connect_timeout(tmp_path, monkeypatch):
+    hang = Hang(ok_first=1)
+    monkeypatch.setattr(notify.requests, "post", hang)
+    notify.send(cfg(tmp_path), "info", "x", "y", T1)
+    timeout = hang.calls[0][1]
+    assert isinstance(timeout, tuple) and timeout[0] <= 3 and timeout[1] <= 10

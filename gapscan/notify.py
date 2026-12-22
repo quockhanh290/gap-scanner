@@ -15,7 +15,7 @@ def _post(cfg, message: dict) -> bool:
     try:
         response = requests.post(
             cfg.jarvis_url, json=message,
-            headers={"Authorization": f"Bearer {cfg.jarvis_token or ''}"}, timeout=10,
+            headers={"Authorization": f"Bearer {cfg.jarvis_token or ''}"}, timeout=(3, 10),
         )
         response.raise_for_status()
     except Exception as exc:
@@ -70,9 +70,13 @@ def send(cfg, level: str, title: str, body: str, when_et, payload=None) -> bool:
         return True
 
     backlog_path = outbox / "unsent.jsonl"
-    remaining = [pending for pending in _read_backlog(backlog_path) if not _post(cfg, pending)]
+    backlog = _read_backlog(backlog_path)
+    for index, pending in enumerate(backlog):
+        if not _post(cfg, pending):
+            _write_backlog(backlog_path, backlog[index:] + [message])
+            return False
+
     delivered = _post(cfg, message)
-    if not delivered:
-        remaining.append(message)
+    remaining = [] if delivered else [message]
     _write_backlog(backlog_path, remaining)
     return delivered
