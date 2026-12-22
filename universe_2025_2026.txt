@@ -1,6 +1,7 @@
 # Scanner universe — top 600 by market cap (Nasdaq screener), cap >= $2B, price >= $10
 # Snapshot: symbols present in data_cache_2025_2026/ (cache ends 2026-10-29)
 # Count: 593
+# 2026-12-22: removed KVUE (no Yahoo bars, gone from the Nasdaq list) and ROKU (last bar 2026-11-06, gone from the Nasdaq list)
 A
 AAPL
 ABBV
@@ -307,7 +308,6 @@ KMI
 KO
 KOF
 KR
-KVUE
 L
 LH
 LHX
@@ -446,7 +446,6 @@ RL
 RMD
 ROIV
 ROK
-ROKU
 ROP
 ROST
 RPRX

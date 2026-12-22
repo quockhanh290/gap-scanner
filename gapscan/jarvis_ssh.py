@@ -208,15 +208,16 @@ def _book(home: Path) -> tuple[int, dict]:
         if book_path.is_file():
             book = json.loads(book_path.read_text(encoding="utf-8"))
             entries = book.get("entries", []) if isinstance(book, dict) else book
+            unmatched = book.get("unmatched_sells", []) if isinstance(book, dict) else []
             if not isinstance(entries, list):
                 raise ValueError("paper_open_book.json entries must be a list")
         else:
-            entries = []
+            entries, unmatched = [], []
         close_path = reports / ".gapscan_last_close"
         last_close = close_path.read_text(encoding="utf-8").strip() if close_path.is_file() else None
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         return _result("error", error=str(exc) or type(exc).__name__)
-    return _result("ok", entries=entries, last_close=last_close)
+    return _result("ok", entries=entries, last_close=last_close, unmatched_sells=unmatched)
 
 
 def dispatch(role: str, command: str, stdin_bytes: bytes, cfg, news_fn=None, now_et=None) -> tuple[int, dict]:
