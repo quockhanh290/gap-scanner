@@ -2,12 +2,14 @@
 
 import datetime as dt
 import json
+import logging
 from pathlib import Path
+import sys
 from zoneinfo import ZoneInfo
 
 from .config import load_config
 from .g0b import rebuild_book
-from .notify import send
+from .notify import send, unsent_count
 from .paper_open import settle_from_disk
 from .sessions import sessions_from_bars
 from .universe import load_universe
@@ -15,6 +17,7 @@ from .x2g1 import screen_session
 from .yahoo import fetch_bars, minute_bars
 
 ET = ZoneInfo("America/New_York")
+LOG = logging.getLogger(__name__)
 
 
 def _entry_keys(book: dict, cutoff: str = "2026-12-11") -> set[tuple[str, str]]:
@@ -120,15 +123,20 @@ def run_close(cfg, now_et: dt.datetime | None = None) -> dict:
         message = str(exc) or type(exc).__name__
         error_time = now_et if isinstance(now_et, dt.datetime) and now_et.tzinfo else dt.datetime.now(ET)
         error_time = error_time.astimezone(ET)
+        LOG.error("Close scan failed: %s", message)
         try:
             send(cfg, "error", "Close scan failed", message, error_time)
-        except Exception:
-            pass
+        except Exception as notify_exc:
+            LOG.exception("Failed to report close scan error: %s", notify_exc)
         return {"status": "error", "date": error_time.date().isoformat(), "error": message}
 
 
 def main() -> None:
-    run_close(load_config())
+    logging.basicConfig(level=logging.INFO)
+    cfg = load_config()
+    result = run_close(cfg)
+    if result.get("status") == "error" or unsent_count(cfg) > 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

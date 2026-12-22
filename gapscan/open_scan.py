@@ -3,21 +3,24 @@
 import argparse
 import datetime as dt
 import json
+import logging
 import math
 from pathlib import Path
+import sys
 import time
 from zoneinfo import ZoneInfo
 
 from ib_async import IB, Stock
 
 from .config import load_config
-from .notify import send
+from .notify import send, unsent_count
 from .orders import render_order, suggest_order
 from .paper_open import record_entries
 from .universe import load_universe
 from .yahoo import spy_traded_today
 
 ET = ZoneInfo("America/New_York")
+LOG = logging.getLogger(__name__)
 
 
 def _valid_last(value: object) -> bool:
@@ -103,11 +106,12 @@ def _write_report(home: Path, result: dict) -> None:
 def _error_result(cfg, now_et: dt.datetime, exc: object) -> dict:
     message = str(exc) or type(exc).__name__
     result = {"status": "error", "date": now_et.date().isoformat(), "error": message}
+    LOG.error("Opening gap scan failed: %s", message)
     try:
         send(cfg, "error", "Opening gap scan failed", message, now_et)
-    except Exception:
+    except Exception as notify_exc:
         # The scan result must still reach its caller if the durable outbox itself is unavailable.
-        pass
+        LOG.exception("Failed to report opening gap scan error: %s", notify_exc)
     return result
 
 
@@ -206,10 +210,14 @@ def run_open_scan(
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.INFO)
     parser = argparse.ArgumentParser(description="Run the read-only IBKR opening-gap scan")
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
-    run_open_scan(load_config(), force=args.force)
+    cfg = load_config()
+    result = run_open_scan(cfg, force=args.force)
+    if result.get("status") == "error" or unsent_count(cfg) > 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

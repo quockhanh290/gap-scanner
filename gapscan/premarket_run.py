@@ -3,18 +3,21 @@
 import argparse
 import datetime as dt
 import json
+import logging
 from pathlib import Path
+import sys
 from zoneinfo import ZoneInfo
 
 from ib_async import IB, Stock
 
 from . import calendar, news, orders, paper_open, premarket, yahoo
 from .config import load_config
-from .notify import send
+from .notify import send, unsent_count
 from .universe import load_universe
 
 ET = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
+LOG = logging.getLogger(__name__)
 
 
 def _previous_session(day: dt.date) -> dt.date:
@@ -65,6 +68,7 @@ def _date_string(value):
 
 def _error(cfg, now_et, exc, exits_today=None):
     message = str(exc) or type(exc).__name__
+    LOG.error("Pre-market scan failed: %s", message)
     body = message
     if exits_today:
         reminder = premarket.render(
@@ -75,8 +79,8 @@ def _error(cfg, now_et, exc, exits_today=None):
         body += "\n" + "\n".join(reminder[1:-1])
     try:
         send(cfg, "error", "Pre-market scan failed", body, now_et)
-    except Exception:
-        pass
+    except Exception as notify_exc:
+        LOG.exception("Failed to report pre-market scan error: %s", notify_exc)
     return {"status": "error", "date": now_et.date().isoformat(), "error": message}
 
 
@@ -185,10 +189,14 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
 
 
 def main() -> None:
+    logging.basicConfig(level=logging.INFO)
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=("0900", "0925"))
     args = parser.parse_args()
-    run_premarket(load_config(), args.mode)
+    cfg = load_config()
+    result = run_premarket(cfg, args.mode)
+    if result.get("status") == "error" or unsent_count(cfg) > 0:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
