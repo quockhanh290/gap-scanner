@@ -1,0 +1,330 @@
+{
+  "clean_events": 1005,
+  "config": {
+    "cap": 6,
+    "fee_each_way": 0.0015,
+    "split": "2026-04-30",
+    "starting_equity_usd": 50000.0,
+    "trade_usd": 7500.0
+  },
+  "drops": {
+    "no_0930_bar": 9,
+    "not_gap_down_3pct_or_px_lt10": 1,
+    "open_mismatch_gt1pct": 29
+  },
+  "exit_reasons_B": {
+    "test:sl": 118,
+    "test:sl_d0": 17,
+    "test:sl_gap": 9,
+    "test:time": 195,
+    "test:tp": 138,
+    "test:tp_d0": 47,
+    "test:tp_gap": 54,
+    "train:sl": 44,
+    "train:sl_d0": 12,
+    "train:sl_gap": 13,
+    "train:time": 203,
+    "train:tp": 81,
+    "train:tp_d0": 52,
+    "train:tp_gap": 22
+  },
+  "outcome_events": {
+    "A": 1005,
+    "B": 1005
+  },
+  "self_check": {
+    "all_checks_pass": true,
+    "evict_off_reproduces_exp31_cap6": {
+      "A": {
+        "test": true,
+        "train": true
+      },
+      "B": {
+        "test": true,
+        "train": true
+      }
+    },
+    "evict_on_max_open_at_most_6": {
+      "A": true,
+      "B": true
+    },
+    "taken_plus_skipped_equals_events": {
+      "A_evict_on": true,
+      "A_exp31_cap6": true,
+      "A_exp31_unlimited": true,
+      "B_evict_on": true,
+      "B_exp31_cap6": true,
+      "B_exp31_unlimited": true
+    }
+  },
+  "variants": {
+    "A": {
+      "evict_on": {
+        "all": {
+          "evicted_mean_actual_net_usd": -4.08,
+          "evicted_mean_original_net_usd": 42.98,
+          "evictions": 591,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 28.728,
+          "max_drawdown_usd": 14363.91,
+          "max_open_positions": 6,
+          "mean_net_usd_per_trade": 1.9,
+          "pct_on_50k": 2.388,
+          "skipped_full": 378,
+          "taken": 627,
+          "total_net_usd": 1193.88
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": -24.23,
+          "evicted_mean_original_net_usd": 34.08,
+          "evictions": 338,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 29.084,
+          "max_drawdown_usd": 14542.11,
+          "mean_net_usd_per_trade": -29.04,
+          "pct_on_50k": -20.33,
+          "skipped_full": 228,
+          "taken": 350,
+          "total_net_usd": -10164.99
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": 22.84,
+          "evicted_mean_original_net_usd": 54.87,
+          "evictions": 253,
+          "max_drawdown_date": "2025-12-17",
+          "max_drawdown_pct": 15.672,
+          "max_drawdown_usd": 7835.84,
+          "mean_net_usd_per_trade": 41.01,
+          "pct_on_50k": 22.718,
+          "skipped_full": 150,
+          "taken": 277,
+          "total_net_usd": 11358.87
+        }
+      },
+      "exp31_cap6": {
+        "all": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-07-20",
+          "max_drawdown_pct": 26.054,
+          "max_drawdown_usd": 13026.78,
+          "max_open_positions": 6,
+          "mean_net_usd_per_trade": 28.44,
+          "pct_on_50k": 13.084,
+          "skipped_full": 775,
+          "taken": 230,
+          "total_net_usd": 6542.04
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-07-20",
+          "max_drawdown_pct": 26.054,
+          "max_drawdown_usd": 13026.78,
+          "mean_net_usd_per_trade": 23.41,
+          "pct_on_50k": 5.477,
+          "skipped_full": 461,
+          "taken": 117,
+          "total_net_usd": 2738.51
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2025-12-17",
+          "max_drawdown_pct": 14.895,
+          "max_drawdown_usd": 7447.33,
+          "mean_net_usd_per_trade": 33.66,
+          "pct_on_50k": 7.607,
+          "skipped_full": 314,
+          "taken": 113,
+          "total_net_usd": 3803.53
+        }
+      },
+      "exp31_unlimited": {
+        "all": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-06-26",
+          "max_drawdown_pct": 68.461,
+          "max_drawdown_usd": 34230.66,
+          "max_open_positions": 69,
+          "mean_net_usd_per_trade": 106.94,
+          "pct_on_50k": 214.959,
+          "skipped_full": 0,
+          "taken": 1005,
+          "total_net_usd": 107479.7
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-06-26",
+          "max_drawdown_pct": 68.461,
+          "max_drawdown_usd": 34230.66,
+          "mean_net_usd_per_trade": 103.69,
+          "pct_on_50k": 119.863,
+          "skipped_full": 0,
+          "taken": 578,
+          "total_net_usd": 59931.27
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-02-05",
+          "max_drawdown_pct": 60.191,
+          "max_drawdown_usd": 30095.44,
+          "mean_net_usd_per_trade": 111.35,
+          "pct_on_50k": 95.097,
+          "skipped_full": 0,
+          "taken": 427,
+          "total_net_usd": 47548.43
+        }
+      },
+      "verdict": {
+        "decision": "NO_CHANGE",
+        "drawdown_at_most_1_5x_exp31_cap6": true,
+        "test_net_higher_than_exp31_cap6": false,
+        "train_net_higher_than_exp31_cap6": true
+      }
+    },
+    "B": {
+      "evict_on": {
+        "all": {
+          "evicted_mean_actual_net_usd": -56.08,
+          "evicted_mean_original_net_usd": -25.37,
+          "evictions": 426,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 39.048,
+          "max_drawdown_usd": 19524.07,
+          "max_open_positions": 6,
+          "mean_net_usd_per_trade": -5.49,
+          "pct_on_50k": -6.88,
+          "skipped_full": 378,
+          "taken": 627,
+          "total_net_usd": -3440.04
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": -65.77,
+          "evicted_mean_original_net_usd": -22.28,
+          "evictions": 247,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 39.486,
+          "max_drawdown_usd": 19742.82,
+          "mean_net_usd_per_trade": -31.44,
+          "pct_on_50k": -22.008,
+          "skipped_full": 228,
+          "taken": 350,
+          "total_net_usd": -11004.22
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": -42.71,
+          "evicted_mean_original_net_usd": -29.62,
+          "evictions": 179,
+          "max_drawdown_date": "2026-02-04",
+          "max_drawdown_pct": 14.88,
+          "max_drawdown_usd": 7440.08,
+          "mean_net_usd_per_trade": 27.31,
+          "pct_on_50k": 15.128,
+          "skipped_full": 150,
+          "taken": 277,
+          "total_net_usd": 7564.18
+        }
+      },
+      "exp31_cap6": {
+        "all": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-06-29",
+          "max_drawdown_pct": 22.6,
+          "max_drawdown_usd": 11300.03,
+          "max_open_positions": 6,
+          "mean_net_usd_per_trade": -0.8,
+          "pct_on_50k": -0.474,
+          "skipped_full": 709,
+          "taken": 296,
+          "total_net_usd": -237.02
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-06-29",
+          "max_drawdown_pct": 22.662,
+          "max_drawdown_usd": 11330.97,
+          "mean_net_usd_per_trade": -30.24,
+          "pct_on_50k": -9.617,
+          "skipped_full": 419,
+          "taken": 159,
+          "total_net_usd": -4808.75
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-03-20",
+          "max_drawdown_pct": 9.587,
+          "max_drawdown_usd": 4793.72,
+          "mean_net_usd_per_trade": 33.37,
+          "pct_on_50k": 9.143,
+          "skipped_full": 290,
+          "taken": 137,
+          "total_net_usd": 4571.73
+        }
+      },
+      "exp31_unlimited": {
+        "all": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 64.263,
+          "max_drawdown_usd": 32131.41,
+          "max_open_positions": 62,
+          "mean_net_usd_per_trade": 33.39,
+          "pct_on_50k": 67.121,
+          "skipped_full": 0,
+          "taken": 1005,
+          "total_net_usd": 33560.38
+        },
+        "test": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-07-02",
+          "max_drawdown_pct": 68.239,
+          "max_drawdown_usd": 34119.44,
+          "mean_net_usd_per_trade": 27.03,
+          "pct_on_50k": 31.247,
+          "skipped_full": 0,
+          "taken": 578,
+          "total_net_usd": 15623.64
+        },
+        "train": {
+          "evicted_mean_actual_net_usd": null,
+          "evicted_mean_original_net_usd": null,
+          "evictions": 0,
+          "max_drawdown_date": "2026-03-20",
+          "max_drawdown_pct": 42.6,
+          "max_drawdown_usd": 21299.76,
+          "mean_net_usd_per_trade": 42.01,
+          "pct_on_50k": 35.873,
+          "skipped_full": 0,
+          "taken": 427,
+          "total_net_usd": 17936.74
+        }
+      },
+      "verdict": {
+        "decision": "NO_CHANGE",
+        "drawdown_at_most_1_5x_exp31_cap6": false,
+        "test_net_higher_than_exp31_cap6": false,
+        "train_net_higher_than_exp31_cap6": true
+      }
+    }
+  }
+}

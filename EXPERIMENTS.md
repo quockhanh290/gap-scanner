@@ -376,3 +376,8 @@ Bias nền áp cho mọi thí nghiệm dùng cache cổ phiếu: vũ trụ = top
 - **Báo** cho A và B: train / test / cả kỳ $, số lệnh, số lần bị bán sớm, lãi TB của lệnh bị bán sớm so với kết quả nếu giữ đủ luật cũ, sụt vốn lớn nhất (đánh dấu theo ngày), so với (biến thể, 6 chỗ) của EXP-31 và với không giới hạn.
 - **Chuẩn phán ghi trước:** `ỨNG VIÊN` chỉ khi lãi $ cao hơn (biến thể, 6 chỗ) ở **cả** train và test VÀ sụt vốn ≤ 1,5× của nó. Thiếu một → không đổi.
 - **Tự kiểm bắt buộc:** tắt luật bán (cờ) phải ra đúng số EXP-31 A_cap6 / B_cap6 trên 1.005 sự kiện; số vị thế mở không bao giờ > 6.
+- **Kết quả** (`exp33_evict_oldest.py`, `reports/exp33_evict_oldest.json`; tự kiểm đạt: tắt luật bán ra đúng EXP-31 từng cent, không lúc nào > 6 vị thế, đếm lệnh khớp; cộng chéo train+test = cả kỳ khớp).
+  - A: +11.359 / **−10.165** / +1.194 (6 chỗ: +3.804 / +2.739 / +6.542); 627 lệnh, 591 lần bán sớm; sụt −14.364 (29%).
+  - B: +7.564 / **−11.004** / −3.440 (6 chỗ: +4.572 / −4.809 / −237); 426 lần bán sớm; sụt −19.524 (39%, quá 1,5×).
+  - Lệnh bị bán sớm: A TB −$4 thực tế so với +$43 nếu giữ; B −$56 so với −$25. Bán ở giá mở phiên sau lấy đi đúng phần hồi phục mà lệnh đang chờ, và cộng thêm một lần phí.
+- **Verdict:** `CHẾT` — thắng ở train, thua nặng ở test cả hai biến thể; sụt vốn tăng. Không đổi.
