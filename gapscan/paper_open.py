@@ -93,6 +93,14 @@ def _fill_result(entry, minute_bars):
     cutoff = alert_at.replace(second=0, microsecond=0)
     if alert_at != cutoff:
         cutoff += dt.timedelta(minutes=1)
+    first_touch, low_after_alert, verdict = _price_check(entry["entry"], minute_bars, cutoff)
+    result.update(first_touch=first_touch, low_after_alert=low_after_alert, verdict=verdict)
+    return result
+
+
+def _price_check(entry_price, minute_bars, cutoff):
+    if cutoff is None:
+        return None, None, "unknown"
     eligible = []
     for bar in minute_bars or []:
         bar_time = bar["time"]
@@ -105,15 +113,36 @@ def _fill_result(entry, minute_bars):
     eligible.sort(key=lambda item: item[0])
 
     if not eligible:
-        result.update(first_touch=None, low_after_alert=None, verdict="unknown")
-        return result
-    low_after_alert = min(bar["low"] for _, bar in eligible)
+        return None, None, "unknown"
+    low_after = min(bar["low"] for _, bar in eligible)
     first_touch = next((bar_time.strftime("%H:%M") for bar_time, bar in eligible
-                        if bar["low"] <= entry["entry"]), None)
-    verdict = ("sure" if low_after_alert < entry["entry"] else
-               "touch_only" if low_after_alert == entry["entry"] else "no_fill")
-    result.update(first_touch=first_touch, low_after_alert=low_after_alert, verdict=verdict)
-    return result
+                        if bar["low"] <= entry_price), None)
+    verdict = ("sure" if low_after < entry_price else
+               "touch_only" if low_after == entry_price else "no_fill")
+    return first_touch, low_after, verdict
+
+
+def _real_result(entry, minute_bars, details):
+    order_time = details["order_time"]
+    previous = entry.get("real")
+    if (isinstance(previous, dict) and previous.get("verdict") in FINAL_FILL_VERDICTS
+            and previous.get("order_time") == order_time):
+        first_touch = previous.get("first_touch")
+        low_after_order = previous.get("low_after_order")
+        verdict = previous["verdict"]
+    else:
+        cutoff = None
+        if order_time is not None:
+            parsed_time = dt.time.fromisoformat(order_time)
+            cutoff = dt.datetime.combine(dt.date.fromisoformat(entry["date"]), parsed_time, ET)
+            whole_minute = cutoff.replace(second=0, microsecond=0)
+            cutoff = whole_minute if cutoff == whole_minute else whole_minute + dt.timedelta(minutes=1)
+        first_touch, low_after_order, verdict = _price_check(entry["entry"], minute_bars, cutoff)
+    price = details["price"]
+    return {"order_time": order_time, "price": price, "qty": details["qty"],
+            "vs_entry_pct": round((price / entry["entry"] - 1) * 100, 4),
+            "first_touch": first_touch, "low_after_order": low_after_order,
+            "verdict": verdict}
 
 
 def settle(entry, day0_minutes, later_days, fee=0.0015) -> dict:
@@ -146,12 +175,19 @@ def settle(entry, day0_minutes, later_days, fee=0.0015) -> dict:
     return {"A": a, "B": b}
 
 
-def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks):
+def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks, pick_details=None):
+    pick_details = pick_details or {}
     for entry in _entries(book):
         if entry["id"] in reasons:
             entry["reason"] = reasons[entry["id"]]
         if entry["id"] in picks:
             entry["picked"] = True
+        if entry["id"] in pick_details:
+            entry["real"] = _real_result(
+                entry, minutes_by_id.get(entry["id"]), pick_details[entry["id"]]
+            )
+        else:
+            entry.pop("real", None)
         fill = entry.get("fill")
         if not isinstance(fill, dict) or fill.get("verdict") not in FINAL_FILL_VERDICTS:
             entry["fill"] = _fill_result(entry, minutes_by_id.get(entry["id"]))
@@ -198,12 +234,6 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch):
     symbols = {entry["symbol"] for entry in entries
                if entry["A"].get("status") == "open" or entry["B"].get("status") == "open"}
     daily = {symbol: daily_fetch(symbol) for symbol in symbols}
-    minutes = {}
-    for entry in entries:
-        fill = entry.get("fill")
-        fill_is_final = isinstance(fill, dict) and fill.get("verdict") in FINAL_FILL_VERDICTS
-        if entry["B"].get("status") == "open" or not fill_is_final:
-            minutes[entry["id"]] = minute_fetch(entry["symbol"], entry["date"])
     reason_map = {}
     for file in sorted((home / "inbox" / "reasons").glob("*.json")):
         try:
@@ -212,14 +242,44 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch):
                 reason_map[obj["id"]] = obj
         except (OSError, json.JSONDecodeError):
             continue
-    picks = set()
+    picks, pick_details = set(), {}
     for file in sorted((home / "inbox" / "picks").glob("*.json")):
         try:
             obj = json.loads(file.read_text(encoding="utf-8"))
             if isinstance(obj.get("ids"), list):
                 picks.update(value for value in obj["ids"] if isinstance(value, str))
+            for fill in obj.get("fills", []):
+                if not isinstance(fill, dict) or str(fill.get("side", "")).lower() != "buy":
+                    continue
+                entry_id = f"{fill['date']}-{fill['symbol']}"
+                qty, price = fill["qty"], fill["price"]
+                detail = pick_details.setdefault(
+                    entry_id, {"order_time": None, "price_total": 0.0, "qty": 0}
+                )
+                detail["price_total"] += qty * price
+                detail["qty"] += qty
+                order_time = fill.get("order_time")
+                if order_time is not None and (detail["order_time"] is None or
+                                               dt.time.fromisoformat(order_time) <
+                                               dt.time.fromisoformat(detail["order_time"])):
+                    detail["order_time"] = order_time
         except (OSError, json.JSONDecodeError, AttributeError):
             continue
-    update_book(book, minutes, daily, reason_map, picks)
+    for detail in pick_details.values():
+        detail["price"] = detail.pop("price_total") / detail["qty"]
+    minutes = {}
+    for entry in entries:
+        fill = entry.get("fill")
+        fill_is_final = isinstance(fill, dict) and fill.get("verdict") in FINAL_FILL_VERDICTS
+        detail = pick_details.get(entry["id"])
+        real = entry.get("real")
+        real_needs_check = bool(
+            detail and detail["order_time"] is not None and
+            (not isinstance(real, dict) or real.get("verdict") not in FINAL_FILL_VERDICTS or
+             real.get("order_time") != detail["order_time"])
+        )
+        if entry["B"].get("status") == "open" or not fill_is_final or real_needs_check:
+            minutes[entry["id"]] = minute_fetch(entry["symbol"], entry["date"])
+    update_book(book, minutes, daily, reason_map, picks, pick_details)
     _save(path, book)
     return book

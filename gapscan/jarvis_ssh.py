@@ -18,6 +18,7 @@ ET = ZoneInfo("America/New_York")
 SYMBOL = re.compile(r"^[A-Z][A-Z.]{0,5}$")
 REASON_ID = re.compile(r"^(\d{4}-\d{2}-\d{2})-([A-Z][A-Z.]{0,5})$")
 MAX_STDIN = 65536
+ORDER_TIME = re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$")
 
 
 def _result(status: str, **values) -> tuple[int, dict]:
@@ -131,6 +132,10 @@ def _normalise_fill(fill):
         return None, "invalid price"
     if "fee" in fill and not _number(fill["fee"], positive=False):
         return None, "invalid fee"
+    if "order_time" in fill:
+        order_time = fill["order_time"]
+        if not isinstance(order_time, str) or not ORDER_TIME.fullmatch(order_time):
+            return None, "invalid order_time"
 
     normalised = {
         "date": fill["date"],
@@ -141,6 +146,8 @@ def _normalise_fill(fill):
     }
     if "fee" in fill:
         normalised["fee"] = fill["fee"]
+    if "order_time" in fill:
+        normalised["order_time"] = fill["order_time"]
     return normalised, None
 
 
