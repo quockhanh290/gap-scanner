@@ -10,7 +10,7 @@ from .reasons import validate
 
 
 ET = ZoneInfo("America/New_York")
-POSITION_USD = 6000.0
+POSITION_USD = 7500.0
 FINAL_FILL_VERDICTS = {"sure", "touch_only", "no_fill"}
 
 
@@ -38,7 +38,7 @@ def exits_due(book, today) -> list:
     return sorted(due, key=lambda entry: (not entry["picked"], entry["symbol"]))
 
 
-def record_entries(home, open_result, alert_at=None):
+def record_entries(home, open_result, alert_at=None, capacity=None):
     path = Path(home) / "reports" / "paper_open_book.json"
     if path.is_file():
         try:
@@ -48,10 +48,22 @@ def record_entries(home, open_result, alert_at=None):
     else:
         book = {"entries": []}
     entries = _entries(book)
-    existing = {entry.get("id") for entry in entries}
+    by_id = {entry.get("id"): entry for entry in entries}
+    hit_ids = {f"{open_result['date']}-{hit['symbol']}"
+               for hit in open_result.get("hits", [])}
+    occupied = sum(
+        entry.get("B", {}).get("status") == "open"
+        and entry.get("slot") != "full"
+        and entry.get("id") not in hit_ids
+        for entry in entries
+    )
     for hit in open_result.get("hits", []):
         entry_id = f"{open_result['date']}-{hit['symbol']}"
-        if entry_id in existing:
+        if entry_id in by_id:
+            existing_entry = by_id[entry_id]
+            if (capacity is not None and existing_entry.get("slot") == "in"
+                    and existing_entry.get("B", {}).get("status") == "open"):
+                occupied += 1
             continue
         entry, previous = hit["open"], hit["prev_close"]
         added = {"id": entry_id, "symbol": hit["symbol"], "date": open_result["date"],
@@ -61,17 +73,21 @@ def record_entries(home, open_result, alert_at=None):
                        "sl": round(entry * 0.90, 2)}}
         if alert_at is not None:
             added["fill"] = {"alert_at": alert_at.isoformat()}
+        if capacity is not None:
+            added["slot"] = "in" if occupied < capacity else "full"
+            if added["slot"] == "in":
+                occupied += 1
         entries.append(added)
-        existing.add(entry_id)
+        by_id[entry_id] = added
     entries.sort(key=lambda item: (item["date"], item["symbol"]))
     _save(path, book)
     return book
 
 
-def _closed(entry, date, price, reason, fee):
+def _closed(entry, date, price, reason, fee, position_usd=POSITION_USD):
     net_pct = round((price / entry["entry"] - 1 - 2 * fee) * 100, 4)
     return {"status": "closed", "exit_date": date, "exit_price": price, "reason": reason,
-            "net_pct": net_pct, "net_usd": round(POSITION_USD * net_pct / 100, 2)}
+            "net_pct": net_pct, "net_usd": round(position_usd * net_pct / 100, 2)}
 
 
 def _fill_result(entry, minute_bars):
@@ -145,37 +161,38 @@ def _real_result(entry, minute_bars, details):
             "verdict": verdict}
 
 
-def settle(entry, day0_minutes, later_days, fee=0.0015) -> dict:
+def settle(entry, day0_minutes, later_days, fee=0.0015, position_usd=POSITION_USD) -> dict:
     days = sorted((bar for bar in later_days if bar.get("date", "") > entry["date"]),
                   key=lambda bar: bar["date"])
-    a = (_closed(entry, days[4]["date"], days[4]["close"], "time", fee)
+    a = (_closed(entry, days[4]["date"], days[4]["close"], "time", fee, position_usd)
          if len(days) >= 5 else {"status": "open"})
     if day0_minutes is None:
         return {"A": a, "B": {"status": "open", "note": "no_day0_minutes"}}
     tp, sl = entry["B"]["tp"], entry["B"]["sl"]
     for bar in sorted(day0_minutes, key=lambda item: item["time"]):
         if bar["low"] <= sl:
-            return {"A": a, "B": _closed(entry, entry["date"], sl, "sl_d0", fee)}
+            return {"A": a, "B": _closed(entry, entry["date"], sl, "sl_d0", fee, position_usd)}
         if bar["high"] >= tp:
-            return {"A": a, "B": _closed(entry, entry["date"], tp, "tp_d0", fee)}
+            return {"A": a, "B": _closed(entry, entry["date"], tp, "tp_d0", fee, position_usd)}
     for bar in days[:5]:
         if bar["open"] <= sl:
-            b = _closed(entry, bar["date"], bar["open"], "sl_gap", fee)
+            b = _closed(entry, bar["date"], bar["open"], "sl_gap", fee, position_usd)
         elif bar["open"] >= tp:
-            b = _closed(entry, bar["date"], bar["open"], "tp_gap", fee)
+            b = _closed(entry, bar["date"], bar["open"], "tp_gap", fee, position_usd)
         elif bar["low"] <= sl:
-            b = _closed(entry, bar["date"], sl, "sl", fee)
+            b = _closed(entry, bar["date"], sl, "sl", fee, position_usd)
         elif bar["high"] >= tp:
-            b = _closed(entry, bar["date"], tp, "tp", fee)
+            b = _closed(entry, bar["date"], tp, "tp", fee, position_usd)
         else:
             continue
         return {"A": a, "B": b}
-    b = (_closed(entry, days[4]["date"], days[4]["close"], "time", fee)
+    b = (_closed(entry, days[4]["date"], days[4]["close"], "time", fee, position_usd)
          if len(days) >= 5 else {"status": "open"})
     return {"A": a, "B": b}
 
 
-def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks, pick_details=None):
+def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks, pick_details=None,
+                position_usd=POSITION_USD):
     pick_details = pick_details or {}
     for entry in _entries(book):
         if entry["id"] in reasons:
@@ -199,7 +216,8 @@ def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks, pick_detai
             continue
         bars = sorted(daily_by_symbol.get(entry["symbol"], []), key=lambda bar: bar["date"])
         result = settle(entry, minutes_by_id.get(entry["id"]),
-                        [bar for bar in bars if bar["date"] > entry["date"]])
+                        [bar for bar in bars if bar["date"] > entry["date"]],
+                        position_usd=position_usd)
         for variant in ("A", "B"):
             if entry[variant].get("status") == "open":
                 if result[variant].get("status") == "open":
@@ -220,12 +238,12 @@ def update_book(book, minutes_by_id, daily_by_symbol, reasons, picks, pick_detai
                     entry[variant].update(
                         mark_date=mark["date"], mark_close=mark["close"],
                         unrealized_pct=unrealized_pct,
-                        unrealized_usd=round(POSITION_USD * unrealized_pct / 100, 2),
+                        unrealized_usd=round(position_usd * unrealized_pct / 100, 2),
                     )
     return book
 
 
-def settle_from_disk(home, today, minute_fetch, daily_fetch):
+def settle_from_disk(home, today, minute_fetch, daily_fetch, position_usd=POSITION_USD):
     home, path = Path(home), Path(home) / "reports" / "paper_open_book.json"
     if not path.is_file():
         return {"entries": []}
@@ -280,6 +298,7 @@ def settle_from_disk(home, today, minute_fetch, daily_fetch):
         )
         if entry["B"].get("status") == "open" or not fill_is_final or real_needs_check:
             minutes[entry["id"]] = minute_fetch(entry["symbol"], entry["date"])
-    update_book(book, minutes, daily, reason_map, picks, pick_details)
+    update_book(book, minutes, daily, reason_map, picks, pick_details,
+                position_usd=position_usd)
     _save(path, book)
     return book

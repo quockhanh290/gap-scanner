@@ -137,7 +137,7 @@ def test_an_open_variant_is_marked_at_the_latest_daily_close_net_of_both_fees():
         assert out[v]["status"] == "open"
         assert out[v]["mark_date"] == "2026-12-23" and out[v]["mark_close"] == 102.0
         assert out[v]["unrealized_pct"] == pytest.approx(1.7)
-        assert out[v]["unrealized_usd"] == pytest.approx(102.0)
+        assert out[v]["unrealized_usd"] == pytest.approx(127.5)
     assert out["B"]["tp"] == 110.0 and out["B"]["sl"] == 90.0
 
 
@@ -145,7 +145,7 @@ def test_on_the_entry_day_the_mark_is_that_days_close():
     out = updated(entry(), [m(9, 37, 100.5, high=101.0)], [d(DAY, 98.0, o=100.0, h=100.9, lo=97.5)])
     assert out["A"]["mark_date"] == DAY and out["A"]["mark_close"] == 98.0
     assert out["A"]["unrealized_pct"] == pytest.approx(-2.3)
-    assert out["A"]["unrealized_usd"] == pytest.approx(-138.0)
+    assert out["A"]["unrealized_usd"] == pytest.approx(-172.5)
 
 
 def test_no_daily_bars_keeps_the_previous_mark_instead_of_erasing_it():
@@ -162,7 +162,7 @@ def test_a_closed_variant_has_net_usd_and_no_mark():
     out = updated(entry(), [m(9, 37, 100.5, high=101.0)], [d(DAY, 101.0)] + daily)
     for v in ("A", "B"):
         assert out[v]["status"] == "closed" and out[v]["net_pct"] == pytest.approx(3.7)
-        assert out[v]["net_usd"] == pytest.approx(222.0)
+        assert out[v]["net_usd"] == pytest.approx(277.5)
         assert not any(k.startswith(("mark_", "unrealized_")) for k in out[v])
 
 

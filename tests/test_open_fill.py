@@ -142,8 +142,8 @@ def test_the_confirm_message_shows_last_price_and_recovery_and_keeps_the_same_or
     assert len(body) == 3 and body[-1] == NOTE
     by_symbol = {line.split()[0]: line for line in body[:-1]}
     assert set(by_symbol) == {a, b}
-    order_a = render_order(suggest_order(45.0, 50.0, "2026-12-22", 40000.0, 0.15, 0.10))
-    order_b = render_order(suggest_order(90.0, 100.0, "2026-12-22", 40000.0, 0.15, 0.10))
+    order_a = render_order(suggest_order(45.0, 50.0, "2026-12-22", 50000.0, 0.15, 0.10))
+    order_b = render_order(suggest_order(90.0, 100.0, "2026-12-22", 50000.0, 0.15, 0.10))
     assert by_symbol[a] == f"{a} real gap -10.00% | last 46.50 | fill 30% (info): {order_a}"
     assert by_symbol[b] == f"{b} real gap -10.00% | last n/a | fill n/a (info): {order_b}"
 

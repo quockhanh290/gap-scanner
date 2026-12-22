@@ -101,6 +101,8 @@ def _run_close(cfg, now_et: dt.datetime) -> dict:
         cfg.home, today,
         lambda symbol, date: minute_bars(symbol, date),
         lambda symbol: bars_by_sym.get(symbol, []),
+        position_usd=round(
+            getattr(cfg, "account_usd", 50000.0) * getattr(cfg, "alloc", 0.15), 2),
     )
     result = {"status": "ok", "date": today, "coverage": coverage, "covered": covered,
               "universe_n": len(universe), "fetch_errors": errors, "x2g1": screen,

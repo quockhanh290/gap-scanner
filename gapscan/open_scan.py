@@ -176,20 +176,30 @@ def run_open_scan(
         _write_report(Path(cfg.home), result)
         if result["status"] == "ok":
             alert_at = max(now_et, dt.datetime.now(ET)).astimezone(ET)
-            record_entries(Path(cfg.home), result, alert_at=alert_at)
+            account_usd = getattr(cfg, "account_usd", 50000.0)
+            position_usd = round(account_usd * getattr(cfg, "alloc", 0.15), 2)
+            capacity = int(account_usd // position_usd)
+            paper_book = record_entries(
+                Path(cfg.home), result, alert_at=alert_at, capacity=capacity)
+            paper_entries = {entry.get("id"): entry
+                             for entry in paper_book.get("entries", [])}
             (Path(cfg.home) / "reports" / ".gapscan_last_open").write_text(
                 result["date"] + "\n", encoding="utf-8")
             lines = []
             for hit in result["hits"]:
                 order = suggest_order(hit["open"], hit["prev_close"], result["date"],
-                                      getattr(cfg, "account_usd", 40000.0),
+                                      account_usd,
                                       getattr(cfg, "alloc", 0.15), getattr(cfg, "stop_frac", 0.10))
                 last = f"{hit['last']:.2f}" if _valid_last(hit["last"]) else "n/a"
                 fill = (f"{hit['gap_filled_pct']:.0f}%"
                         if hit["gap_filled_pct"] is not None else "n/a")
-                lines.append(
+                line = (
                     f"{hit['symbol']} real gap {hit['gap_pct']:.2f}% | last {last} | "
                     f"fill {fill} (info): {render_order(order)}")
+                entry_id = f"{result['date']}-{hit['symbol']}"
+                if paper_entries.get(entry_id, {}).get("slot") == "full":
+                    line += f" | paper slots full ({capacity}/{capacity})"
+                lines.append(line)
             if lines:
                 lines.append(
                     "fill = reference only, not a signal "
