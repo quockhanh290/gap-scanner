@@ -16,6 +16,7 @@ from .config import load_config
 from .notify import send, unsent_count
 from .orders import render_order, suggest_order
 from .paper_open import record_entries
+from .premarket import TOP_N
 from .universe import load_universe
 from .yahoo import spy_traded_today
 
@@ -180,7 +181,8 @@ def run_open_scan(
             (Path(cfg.home) / "reports" / ".gapscan_last_open").write_text(
                 result["date"] + "\n", encoding="utf-8")
             lines = []
-            for hit in result["hits"]:
+            shown_hits = result["hits"][:TOP_N]
+            for hit in shown_hits:
                 order = suggest_order(hit["open"], hit["prev_close"], result["date"],
                                       getattr(cfg, "account_usd", 40000.0),
                                       getattr(cfg, "alloc", 0.15), getattr(cfg, "stop_frac", 0.10))
@@ -191,11 +193,17 @@ def run_open_scan(
                     f"{hit['symbol']} real gap {hit['gap_pct']:.2f}% | last {last} | "
                     f"fill {fill} (info): {render_order(order)}")
             if lines:
+                hidden_count = len(result["hits"]) - len(shown_hits)
+                if hidden_count:
+                    lines.append(f"+{hidden_count} more gap-downs not shown")
                 lines.append(
                     "fill = reference only, not a signal "
                     "(EXP-25: no edge at 30/40% retrace)")
             body = ("\n".join(lines) if lines else "No opening gap-downs")
-            send(cfg, "confirm", "Opening entries to confirm", body, now_et, payload=result)
+            payload = dict(result)
+            payload["hits"] = shown_hits
+            payload["hits_total"] = len(result["hits"])
+            send(cfg, "confirm", "Opening entries to confirm", body, now_et, payload=payload)
         elif result["status"] == "incomplete":
             send(cfg, "error", "Open scan incomplete", f"coverage {result['coverage']:.1%}", now_et)
         return result

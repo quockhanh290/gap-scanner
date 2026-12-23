@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from .orders import render_order
 
 ET = ZoneInfo("America/New_York")
+TOP_N = 20
 
 
 def _positive(value) -> bool:
@@ -98,6 +99,8 @@ def render(watchlist, mode) -> str:
         lines.append("not checked (time): " + " ".join(skipped_for_time))
     if not watchlist["items"]:
         lines.append("no gap-downs")
+        if watchlist.get("not_shown"):
+            lines.append(f"+{len(watchlist['not_shown'])} more gap-downs not shown")
         return "\n".join(lines)
     for item in watchlist["items"]:
         lines.extend(["", f"{item['symbol']} {item['pm_gap_pct']:.1f}% at {item['pm_last']:.2f}"])
@@ -117,4 +120,6 @@ def render(watchlist, mode) -> str:
             lines.append("- none")
         if mode == "0925" and item.get("order"):
             lines.append(render_order(item["order"]))
+    if watchlist.get("not_shown"):
+        lines.append(f"+{len(watchlist['not_shown'])} more gap-downs not shown")
     return "\n".join(lines)

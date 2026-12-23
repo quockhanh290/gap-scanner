@@ -87,8 +87,11 @@ def _error(cfg, now_et, exc, exits_today=None):
 def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
                   yahoo_pm_dollar_volume=yahoo.pm_dollar_volume,
                   consensus_fn=yahoo.consensus, sleep=None,
-                  clock=lambda: dt.datetime.now(ET)) -> dict:
+                  clock=None) -> dict:
+    supplied_now = now_et is not None
     now_et = (now_et or dt.datetime.now(ET)).astimezone(ET)
+    if clock is None:
+        clock = (lambda: now_et) if supplied_now else (lambda: dt.datetime.now(ET))
     windows = {"0900": (dt.time(8, 55), dt.time(9, 20)),
                "0925": (dt.time(9, 20), dt.time(9, 29))}
     if mode not in windows:
@@ -142,7 +145,8 @@ def run_premarket(cfg, mode, now_et=None, ib_factory=IB, yahoo_daily=None,
         since = dt.datetime.combine(previous, dt.time(16), tzinfo=ET).astimezone(UTC)
         before = now_et.astimezone(UTC)
         cutoff = dt.datetime.combine(now_et.date(), dt.time(9, 28), tzinfo=ET)
-        pending = watchlist["items"]
+        pending = watchlist["items"][:premarket.TOP_N]
+        watchlist["not_shown"] = watchlist["items"][premarket.TOP_N:]
         for index, item in enumerate(pending):
             if clock().astimezone(ET) >= cutoff:
                 watchlist["skipped_for_time"] = [value["symbol"] for value in pending[index:]]
